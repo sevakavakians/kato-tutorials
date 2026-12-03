@@ -1,0 +1,39 @@
+// One-click environment for "Beyond the Next Token: KATO Series".
+//
+// Starts KATO and its three stores (../docker-compose.yml) next to a Python
+// workspace, installs the pinned lesson requirements, and opens Lesson 1.
+// Sized for the 2-core / 8 GB Codespaces machine.
+{
+  "name": "KATO Tutorials",
+  "dockerComposeFile": ["../docker-compose.yml", "docker-compose.workspace.yml"],
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/kato-tutorials",
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+
+  // Inside the Compose network KATO is reached by its service name.
+  "remoteEnv": { "KATO_URL": "http://kato:8000" },
+
+  // KATO's interactive API docs, at /docs on the forwarded port.
+  "forwardPorts": ["kato:8000"],
+  "portsAttributes": {
+    "kato:8000": { "label": "KATO API", "onAutoForward": "silent" }
+  },
+
+  "postCreateCommand": "pip install --user --disable-pip-version-check --no-cache-dir -r requirements.txt && pip install --user --disable-pip-version-check --no-deps -e .",
+  // Waits until KATO answers, then learns one pattern and predicts from it.
+  "postStartCommand": "python -m kato_tutorials.doctor --wait 180",
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-toolsai.jupyter"],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "jupyter.askForKernelRestart": false,
+        "notebook.output.scrolling": true
+      }
+    },
+    "codespaces": {
+      "openFiles": ["lessons/01-first-traceable-prediction/lesson.ipynb"]
+    }
+  }
+}

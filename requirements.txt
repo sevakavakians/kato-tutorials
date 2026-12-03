@@ -1,0 +1,10 @@
+# What a lesson notebook needs at run time. Exact pins: a lesson should give the
+# same numbers on every machine. The devcontainer installs these for you.
+requests==2.34.2
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+ipykernel==7.4.0
+# Predictor Operating Characteristic chart, pinned to a commit.
+poc-chart @ git+https://github.com/sevakavakians/poc-chart.git@1060b0db544e4679412a4efe9b2694b324c4cf0a

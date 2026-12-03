@@ -1,0 +1,7 @@
+# For running notebooks outside VS Code, executing them from the command line,
+# and running the helper's tests.
+-r requirements.txt
+jupyterlab==4.6.6
+nbconvert==7.17.2
+nbclient==0.11.0
+pytest==9.2.0

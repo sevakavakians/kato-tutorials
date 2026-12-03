@@ -1,0 +1,13 @@
+# Adds the Python workspace to the lesson stack. Used by devcontainer.json only.
+# Paths here are relative to the first Compose file, ../docker-compose.yml,
+# so "." is the repository root.
+services:
+  workspace:
+    image: mcr.microsoft.com/devcontainers/python:1-3.12-bookworm
+    volumes:
+      - .:/workspaces/kato-tutorials:cached
+    environment:
+      - KATO_URL=http://kato:8000
+    command: sleep infinity
+    depends_on:
+      - kato

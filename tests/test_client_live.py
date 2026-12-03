@@ -1,0 +1,85 @@
+import pytest
+
+from kato_tutorials import KatoError, KatoSession, answer_from_top, answer_from_vote, bare, prefixed, stable
+
+ADELIE = [["island|Torgersen", "sex|male", "mass|3750"], ["species|Adelie"]]
+GENTOO = [["island|Biscoe", "sex|male", "mass|5500"], ["species|Gentoo"]]
+
+
+def test_learn_then_predict_names_the_pattern(kato):
+    name = kato.learn_pattern(ADELIE)
+    assert name.startswith("PTRN|") and len(bare(name)) == 40
+    answer = kato.predict([ADELIE[0]])
+    top = answer["predictions"][0]
+    assert prefixed(top["name"]) == name
+    assert top["future"] == [["species|Adelie"]]
+    assert answer_from_top(answer) == "species|Adelie"
+    assert answer_from_vote(answer) == "species|Adelie"
+
+
+def test_symbols_are_sorted_inside_an_event(kato):
+    kato.learn_pattern([["b", "c", "a"], ["z"]])
+    assert kato.predict([["c", "a", "b"]])["predictions"][0]["present"] == [["a", "b", "c"]]
+
+
+def test_same_events_give_the_same_name_and_count_up(kato):
+    first = kato.learn_pattern(ADELIE)
+    second = kato.learn_pattern(ADELIE)
+    assert first == second
+    assert kato.pattern(first)["frequency"] == 2
+    assert kato.pattern_count() == 1
+
+
+def test_nothing_shared_gives_an_empty_ensemble(kato):
+    kato.learn_pattern(ADELIE)
+    answer = kato.predict([["island|Ross", "mass|30000"]])
+    assert answer["predictions"] == []
+    assert answer["future_potentials"] == []
+    assert answer["chance_posterior"] == 1.0
+    assert answer_from_top(answer) is None and answer_from_vote(answer) is None
+
+
+def test_predicting_does_not_learn(kato):
+    kato.learn_pattern(ADELIE)
+    kato.predict([GENTOO[0]])
+    assert kato.pattern_count() == 1
+
+
+def test_metadata_is_kept_with_the_pattern_and_does_not_change_its_name(kato):
+    plain = kato.learn_pattern(ADELIE)
+    tagged = kato.learn_pattern(ADELIE, metadata={"source_row": 7})
+    assert plain == tagged
+    assert kato.pattern(plain)["metadata"] == {"source_row": ["7"]}
+
+
+def test_retire_hides_a_pattern_and_unretire_brings_it_back(kato):
+    adelie = kato.learn_pattern(ADELIE)
+    kato.learn_pattern(GENTOO)
+    before = stable(kato.predict([ADELIE[0]]))
+    assert kato.retire([adelie])["retired"] == [bare(adelie)]
+    hidden = kato.predict([ADELIE[0]])
+    assert bare(adelie) not in [p["name"] for p in hidden["predictions"]]
+    assert kato.pattern(adelie)["retired"] is True
+    with pytest.raises(KatoError) as refused:
+        kato.learn_pattern(ADELIE)
+    assert refused.value.status == 409
+    assert kato.unretire([adelie])["un_retired"] == [bare(adelie)]
+    assert stable(kato.predict([ADELIE[0]])) == before
+
+
+def test_purge_erases_a_retired_pattern(kato):
+    adelie = kato.learn_pattern(ADELIE)
+    kato.learn_pattern(GENTOO)
+    kato.retire([adelie])
+    answer = kato.purge([adelie])
+    assert answer["purged"] == [bare(adelie)] and answer["remaining"] == 0
+    assert kato.pattern_count() == 1
+
+
+def test_two_sessions_on_one_node_share_patterns_but_not_stm(kato):
+    kato.learn_pattern(ADELIE)
+    with KatoSession(kato.node_id, recall_threshold=0.1) as other:
+        kato.clear_stm()
+        kato.observe(ADELIE[0])
+        assert other.stm() == []
+        assert answer_from_top(other.predict([ADELIE[0]])) == "species|Adelie"

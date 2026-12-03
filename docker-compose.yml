@@ -1,0 +1,129 @@
+# KATO lesson stack for "Beyond the Next Token: KATO Series".
+#
+# Starts KATO and the three stores it needs, pinned to exact releases so a lesson
+# gives the same numbers on every machine. Sized for a 2-core / 8 GB machine
+# (the free GitHub Codespaces size).
+#
+#   docker compose up -d          # start
+#   docker compose down           # stop, keep learned patterns
+#   docker compose down -v        # stop and erase everything KATO learned
+#
+# KATO then answers on http://localhost:8000 (interactive API docs at /docs).
+# The stores are not published to the host: only KATO talks to them.
+
+name: kato-tutorials
+
+services:
+  kato:
+    image: ghcr.io/sevakavakians/kato:7.2.1
+    environment:
+      - SERVICE_NAME=kato
+      - CLICKHOUSE_HOST=clickhouse
+      - CLICKHOUSE_PORT=8123
+      - CLICKHOUSE_DB=kato
+      - CLICKHOUSE_USER=default
+      - CLICKHOUSE_PASSWORD=
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+      - REDIS_URL=redis://redis:6379
+      - REDIS_ENABLED=true
+      - LOG_LEVEL=INFO
+      - SESSION_TTL=3600
+      - SESSION_AUTO_EXTEND=true
+      # Two uvicorn workers: one per core on the machine this stack is sized for.
+      - KATO_WORKERS=${KATO_WORKERS:-2}
+      - REQUEST_TIMEOUT=120.0
+      # Keep KATO's calls to its stores away from any HTTP proxy on the host.
+      - NO_PROXY=clickhouse,redis,qdrant,localhost,127.0.0.1
+      - no_proxy=clickhouse,redis,qdrant,localhost,127.0.0.1
+    ports:
+      - "127.0.0.1:8000:8000"
+    mem_limit: 2g
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5).read()"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 10s
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.11.8.18
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - ./stack/clickhouse/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./stack/clickhouse/users.xml:/etc/clickhouse-server/users.xml:ro
+      - ./stack/clickhouse/logging.xml:/etc/clickhouse-server/config.d/logging.xml:ro
+    environment:
+      - CLICKHOUSE_DB=kato
+      - CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
+      - CLICKHOUSE_PASSWORD=
+    # ClickHouse reads this limit and sizes its own memory use to fit inside it.
+    mem_limit: 2g
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --query 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  redis:
+    image: redis:7.4.12-alpine
+    # Persistence is on, as KATO recommends: pattern frequencies and symbol
+    # statistics live in Redis, and losing them on a restart while ClickHouse
+    # keeps the patterns would leave a knowledge base that no longer adds up.
+    command:
+      - redis-server
+      - /etc/redis/redis.conf
+      - --maxmemory
+      - 1gb
+      # Evict only keys that expire (cached predictions, idle sessions), never
+      # the pattern frequencies, emotives and metadata that have no other copy.
+      - --maxmemory-policy
+      - volatile-lru
+      - --save
+      - "900 1"
+      - --save
+      - "300 10"
+      - --save
+      - "60 10000"
+      - --dbfilename
+      - kato_patterns.rdb
+      - --appendonly
+      - "yes"
+      - --appendfilename
+      - kato_patterns.aof
+      - --appendfsync
+      - everysec
+      - --aof-use-rdb-preamble
+      - "yes"
+    volumes:
+      - redis-data:/data
+      - ./stack/redis.conf:/etc/redis/redis.conf:ro
+    mem_limit: 1536m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.17.1
+    volumes:
+      - qdrant-data:/qdrant/storage
+    mem_limit: 1g
+    restart: unless-stopped
+
+volumes:
+  clickhouse-data:
+  redis-data:
+  qdrant-data:

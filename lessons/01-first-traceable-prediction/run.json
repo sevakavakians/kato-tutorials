@@ -1,0 +1,1285 @@
+{
+  "schema": "kato-tutorials.run/1",
+  "lesson": "01-first-traceable-prediction",
+  "started_at": "2026-12-03T00:56:25+00:00",
+  "finished_at": "2026-12-03T01:02:28+00:00",
+  "environment": {
+    "kato_version_reported": "7.2.1",
+    "kato_image_pinned": "ghcr.io/sevakavakians/kato:7.2.1",
+    "python": "3.12.11",
+    "packages": {
+      "requests": "2.34.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "poc-chart": "0.1.0",
+      "kato-tutorials": "0.1.0"
+    }
+  },
+  "dataset": {
+    "name": "Palmer Penguins (penguins.csv from the palmerpenguins package)",
+    "license": "CC0-1.0",
+    "sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
+    "rows_in_file": 344,
+    "rows_used": 342
+  },
+  "config": {
+    "node_id": "lesson01_penguins",
+    "session_config": {
+      "max_pattern_length": 0,
+      "persistence": 5,
+      "recall_threshold": 0.1,
+      "indexer_type": "VI",
+      "vector_event_mode": "neighbors_plus_self",
+      "vector_search_limit": 3,
+      "return_vector_search_results": false,
+      "max_predictions": 100,
+      "sort_symbols": true,
+      "process_predictions": true,
+      "use_token_matching": true,
+      "fuzzy_token_threshold": 0.0,
+      "stm_mode": "CLEAR",
+      "rank_sort_algo": "potential",
+      "filter_pipeline": [],
+      "jaccard_threshold": 0.3,
+      "jaccard_min_overlap": 2,
+      "minhash_threshold": 0.7,
+      "minhash_bands": 20,
+      "minhash_rows": 5,
+      "minhash_num_hashes": 100,
+      "bloom_false_positive_rate": 0.01,
+      "max_candidates_per_stage": 100000,
+      "enable_filter_metrics": true
+    },
+    "bins": {
+      "bill_length_mm": 2,
+      "bill_depth_mm": 1,
+      "flipper_length_mm": 5,
+      "body_mass_g": 250
+    },
+    "split": {
+      "test_size": 0.3,
+      "random_state": 42,
+      "stratify": "species"
+    }
+  },
+  "beats": {
+    "first_pattern": {
+      "title": "The first learned pattern",
+      "penguin": {
+        "penguin_id": 113,
+        "species": "Adelie",
+        "island": "Biscoe",
+        "sex": "female",
+        "bill_length_mm": 39.7,
+        "bill_depth_mm": 17.7,
+        "flipper_length_mm": 193.0,
+        "body_mass_g": 3200.0
+      },
+      "events": [
+        [
+          "bill_depth_mm|17",
+          "bill_length_mm|38",
+          "body_mass_g|3000",
+          "flipper_length_mm|190",
+          "island|Biscoe",
+          "sex|female"
+        ],
+        [
+          "species|Adelie"
+        ]
+      ],
+      "pattern_name": "PTRN|ed8e7d2057c9a149cf31f8ff4e59e9865a95274b"
+    },
+    "prediction_object": {
+      "title": "The top prediction for the first test penguin",
+      "penguin_id": 132,
+      "true_species": "Adelie",
+      "observed": [
+        "island|Torgersen",
+        "sex|male",
+        "bill_length_mm|42",
+        "bill_depth_mm|19",
+        "flipper_length_mm|195",
+        "body_mass_g|3500"
+      ],
+      "prediction": {
+        "type": "prototypical",
+        "name": "d4cf4cc715c5b11c746daced112f91fb92f54f28",
+        "frequency": 1,
+        "emotives": {},
+        "matches": [
+          "bill_depth_mm|19",
+          "bill_length_mm|42",
+          "flipper_length_mm|195",
+          "island|Torgersen",
+          "sex|male"
+        ],
+        "past": [],
+        "present": [
+          [
+            "bill_depth_mm|19",
+            "bill_length_mm|42",
+            "body_mass_g|4000",
+            "flipper_length_mm|195",
+            "island|Torgersen",
+            "sex|male"
+          ]
+        ],
+        "missing": [
+          [
+            "body_mass_g|4000"
+          ]
+        ],
+        "extras": [
+          [
+            "body_mass_g|3500"
+          ]
+        ],
+        "fuzzy_matches": [],
+        "anomalies": [
+          "body_mass_g|4000",
+          "body_mass_g|3500"
+        ],
+        "potential": 19.089211668924026,
+        "evidence": 0.7142857142857143,
+        "similarity": 0.7692307692307694,
+        "fragmentation": 1.0,
+        "snr": 0.8181818181818182,
+        "confluence": 29.069022612600005,
+        "predictive_information": 2.00306093019465,
+        "sequence": [
+          [
+            "bill_depth_mm|19",
+            "bill_length_mm|42",
+            "body_mass_g|4000",
+            "flipper_length_mm|195",
+            "island|Torgersen",
+            "sex|male"
+          ],
+          [
+            "species|Adelie"
+          ]
+        ],
+        "future": [
+          [
+            "species|Adelie"
+          ]
+        ],
+        "confidence": 0.8333333333333334,
+        "event_cohesion": 0.8333333333333334,
+        "onset_alignment": 0.8333333333333334,
+        "weighted_similarity": null,
+        "weighted_evidence": null,
+        "weighted_confidence": null,
+        "weighted_snr": null,
+        "bayesian_prior": 0.0041841004184100415,
+        "bayesian_likelihood": 17.80143595623452,
+        "good_odds": 9.900569148253773,
+        "bayesian_posterior": 0.5844243814272885,
+        "entropy": 2.807354922057604,
+        "normalized_entropy": 0.4772268006915956,
+        "global_normalized_entropy": 0.49408464059530804,
+        "itfdf_similarity": 0.9997717518850693,
+        "tfidf_score": 0.4894700199872359
+      }
+    },
+    "trace_to_source": {
+      "title": "From the prediction to the penguin it was learned from",
+      "pattern": {
+        "name": "PTRN|d4cf4cc715c5b11c746daced112f91fb92f54f28",
+        "pattern_data": [
+          [
+            "bill_depth_mm|19",
+            "bill_length_mm|42",
+            "body_mass_g|4000",
+            "flipper_length_mm|195",
+            "island|Torgersen",
+            "sex|male"
+          ],
+          [
+            "species|Adelie"
+          ]
+        ],
+        "length": 7,
+        "frequency": 1,
+        "emotives": [],
+        "metadata": {
+          "penguin_id": [
+            "80"
+          ]
+        },
+        "retired": false
+      },
+      "source_penguin_ids": [
+        80
+      ]
+    },
+    "ensemble": {
+      "title": "The ensemble for the first test penguin",
+      "penguin_id": 132,
+      "returned": 100,
+      "top": [
+        {
+          "type": "prototypical",
+          "name": "d4cf4cc715c5b11c746daced112f91fb92f54f28",
+          "frequency": 1,
+          "emotives": {},
+          "matches": [
+            "bill_depth_mm|19",
+            "bill_length_mm|42",
+            "flipper_length_mm|195",
+            "island|Torgersen",
+            "sex|male"
+          ],
+          "past": [],
+          "present": [
+            [
+              "bill_depth_mm|19",
+              "bill_length_mm|42",
+              "body_mass_g|4000",
+              "flipper_length_mm|195",
+              "island|Torgersen",
+              "sex|male"
+            ]
+          ],
+          "missing": [
+            [
+              "body_mass_g|4000"
+            ]
+          ],
+          "extras": [
+            [
+              "body_mass_g|3500"
+            ]
+          ],
+          "fuzzy_matches": [],
+          "anomalies": [
+            "body_mass_g|4000",
+            "body_mass_g|3500"
+          ],
+          "potential": 19.089211668924026,
+          "evidence": 0.7142857142857143,
+          "similarity": 0.7692307692307694,
+          "fragmentation": 1.0,
+          "snr": 0.8181818181818182,
+          "confluence": 29.069022612600005,
+          "predictive_information": 2.00306093019465,
+          "sequence": [
+            [
+              "bill_depth_mm|19",
+              "bill_length_mm|42",
+              "body_mass_g|4000",
+              "flipper_length_mm|195",
+              "island|Torgersen",
+              "sex|male"
+            ],
+            [
+              "species|Adelie"
+            ]
+          ],
+          "future": [
+            [
+              "species|Adelie"
+            ]
+          ],
+          "confidence": 0.8333333333333334,
+          "event_cohesion": 0.8333333333333334,
+          "onset_alignment": 0.8333333333333334,
+          "weighted_similarity": null,
+          "weighted_evidence": null,
+          "weighted_confidence": null,
+          "weighted_snr": null,
+          "bayesian_prior": 0.0041841004184100415,
+          "bayesian_likelihood": 17.80143595623452,
+          "good_odds": 9.900569148253773,
+          "bayesian_posterior": 0.5844243814272885,
+          "entropy": 2.807354922057604,
+          "normalized_entropy": 0.4772268006915956,
+          "global_normalized_entropy": 0.49408464059530804,
+          "itfdf_similarity": 0.9997717518850693,
+          "tfidf_score": 0.4894700199872359
+        },
+        {
+          "type": "prototypical",
+          "name": "985a5727ab3ec1e2178fd711bd7be5b2701addee",
+          "frequency": 1,
+          "emotives": {},
+          "matches": [
+            "bill_depth_mm|19",
+            "body_mass_g|3500",
+            "flipper_length_mm|195",
+            "island|Torgersen",
+            "sex|male"
+          ],
+          "past": [],
+          "present": [
+            [
+              "bill_depth_mm|19",
+              "bill_length_mm|36",
+              "body_mass_g|3500",
+              "flipper_length_mm|195",
+              "island|Torgersen",
+              "sex|male"
+            ]
+          ],
+          "missing": [
+            [
+              "bill_length_mm|36"
+            ]
+          ],
+          "extras": [
+            [
+              "bill_length_mm|42"
+            ]
+          ],
+          "fuzzy_matches": [],
+          "anomalies": [
+            "bill_length_mm|36",
+            "bill_length_mm|42"
+          ],
+          "potential": 18.90842484467441,
+          "evidence": 0.7142857142857143,
+          "similarity": 0.7692307692307694,
+          "fragmentation": 1.0,
+          "snr": 0.8181818181818182,
+          "confluence": 28.453963687132717,
+          "predictive_information": 1.6717812110071995,
+          "sequence": [
+            [
+              "bill_depth_mm|19",
+              "bill_length_mm|36",
+              "body_mass_g|3500",
+              "flipper_length_mm|195",
+              "island|Torgersen",
+              "sex|male"
+            ],
+            [
+              "species|Adelie"
+            ]
+          ],
+          "future": [
+            [
+              "species|Adelie"
+            ]
+          ],
+          "confidence": 0.8333333333333334,
+          "event_cohesion": 0.8333333333333334,
+          "onset_alignment": 0.8333333333333334,
+          "weighted_similarity": null,
+          "weighted_evidence": null,
+          "weighted_confidence": null,
+          "weighted_snr": null,
+          "bayesian_prior": 0.0041841004184100415,
+          "bayesian_likelihood": 17.306671264484947,
+          "good_odds": 9.4058044565042,
+          "bayesian_posterior": 0.41475278681936745,
+          "entropy": 2.807354922057604,
+          "normalized_entropy": 0.4772268006915956,
+          "global_normalized_entropy": 0.5071339300885491,
+          "itfdf_similarity": 0.9998420577061325,
+          "tfidf_score": 0.47765974426785884
+        },
+        {
+          "type": "prototypical",
+          "name": "080a29d3b610aea3e8fe6e48e2546e45d961bb7e",
+          "frequency": 1,
+          "emotives": {},
+          "matches": [
+            "bill_length_mm|42",
+            "flipper_length_mm|195",
+            "island|Torgersen",
+            "sex|male"
+          ],
+          "past": [],
+          "present": [
+            [
+              "bill_depth_mm|17",
+              "bill_length_mm|42",
+              "body_mass_g|4500",
+              "flipper_length_mm|195",
+              "island|Torgersen",
+              "sex|male"
+            ]
+          ],
+          "missing": [
+            [
+              "bill_depth_mm|17",
+              "body_mass_g|4500"
+            ]
+          ],
+          "extras": [
+            [
+              "bill_depth_mm|19",
+              "body_mass_g|3500"
+            ]
+          ],
+          "fuzzy_matches": [],
+          "anomalies": [
+            "bill_depth_mm|17",
+            "body_mass_g|4500",
+            "bill_depth_mm|19",
+            "body_mass_g|3500"
+          ],
+          "potential": 15.417030778587904,
+          "evidence": 0.5714285714285714,
+          "similarity": 0.6153846153846154,
+          "fragmentation": 1.0,
+          "snr": 0.6,
+          "confluence": 28.79691145164705,
+          "predictive_information": 0.05091975001630543,
+          "sequence": [
+            [
+              "bill_depth_mm|17",
+              "bill_length_mm|42",
+              "body_mass_g|4500",
+              "flipper_length_mm|195",
+              "island|Torgersen",
+              "sex|male"
+            ],
+            [
+              "species|Adelie"
+            ]
+          ],
+          "future": [
+            [
+              "species|Adelie"
+            ]
+          ],
+          "confidence": 0.6666666666666666,
+          "event_cohesion": 0.6666666666666666,
+          "onset_alignment": 0.6666666666666666,
+          "weighted_similarity": null,
+          "weighted_evidence": null,
+          "weighted_confidence": null,
+          "weighted_snr": null,
+          "bayesian_prior": 0.0041841004184100415,
+          "bayesian_likelihood": 3.4827382693040327,
+          "good_odds": -4.418128538676716,
+          "bayesian_posterior": 2.8600315448877537e-05,
+          "entropy": 2.807354922057604,
+          "normalized_entropy": 0.4772268006915956,
+          "global_normalized_entropy": 0.49640592945630096,
+          "itfdf_similarity": 0.9994225822331054,
+          "tfidf_score": 0.4876116798887314
+        },
+        {
+          "type": "prototypical",
+          "name": "91e703267e8c0f851f2c911f4079e4079f92eb62",
+          "frequency": 1,
+          "emotives": {},
+          "matches": [
+            "bill_depth_mm|19",
+            "flipper_length_mm|195",
+            "island|Torgersen",
+            "sex|male"
+          ],
+          "past": [],
+          "present": [
+            [
+              "bill_depth_mm|19",
+              "bill_length_mm|40",
+              "body_mass_g|4000",
+              "flipper_length_mm|195",
+              "island|Torgersen",
+              "sex|male"
+            ]
+          ],
+          "missing": [
+            [
+              "bill_length_mm|40",
+              "body_mass_g|4000"
+            ]
+          ],
+          "extras": [
+            [
+              "bill_length_mm|42",
+              "body_mass_g|3500"
+            ]
+          ],
+          "fuzzy_matches": [],
+          "anomalies": [
+            "bill_length_mm|40",
+            "body_mass_g|4000",
+            "bill_length_mm|42",
+            "body_mass_g|3500"
+          ],
+          "potential": 15.146774085819153,
+          "evidence": 0.5714285714285714,
+          "similarity": 0.6153846153846154,
+          "fragmentation": 1.0,
+          "snr": 0.6,
+          "confluence": 28.773566729073835,
+          "predictive_information": 0.03886111637123622,
+          "sequence": [
+            [
+              "bill_depth_mm|19",
+              "bill_length_mm|40",
+              "body_mass_g|4000",
+              "flipper_length_mm|195",
+              "island|Torgersen",
+              "sex|male"
+            ],
+            [
+              "species|Adelie"
+            ]
+          ],
+          "future": [
+            [
+              "species|Adelie"
+            ]
+          ],
+          "confidence": 0.6666666666666666,
+          "event_cohesion": 0.6666666666666666,
+          "onset_alignment": 0.6666666666666666,
+          "weighted_similarity": null,
+          "weighted_evidence": null,
+          "weighted_confidence": null,
+          "weighted_snr": null,
+          "bayesian_prior": 0.0041841004184100415,
+          "bayesian_likelihood": 2.9879735775544525,
+          "good_odds": -4.912893230426296,
+          "bayesian_posterior": 2.02969980604937e-05,
+          "entropy": 2.807354922057604,
+          "normalized_entropy": 0.4772268006915956,
+          "global_normalized_entropy": 0.5009756661983704,
+          "itfdf_similarity": 0.9995896677284619,
+          "tfidf_score": 0.4831818098778005
+        },
+        {
+          "type": "prototypical",
+          "name": "5b67b5e3543553e238789f91d745577d881394fc",
+          "frequency": 1,
+          "emotives": {},
+          "matches": [
+            "bill_length_mm|42",
+            "flipper_length_mm|195",
+            "island|Torgersen",
+            "sex|male"
+          ],
+          "past": [],
+          "present": [
+            [
+              "bill_depth_mm|20",
+              "bill_length_mm|42",
+              "body_mass_g|4500",
+              "flipper_length_mm|195",
+              "island|Torgersen",
+              "sex|male"
+            ]
+          ],
+          "missing": [
+            [
+              "bill_depth_mm|20",
+              "body_mass_g|4500"
+            ]
+          ],
+          "extras": [
+            [
+              "bill_depth_mm|19",
+              "body_mass_g|3500"
+            ]
+          ],
+          "fuzzy_matches": [],
+          "anomalies": [
+            "bill_depth_mm|20",
+            "body_mass_g|4500",
+            "bill_depth_mm|19",
+            "body_mass_g|3500"
+          ],
+          "potential": 15.136696337195726,
+          "evidence": 0.5714285714285714,
+          "similarity": 0.6153846153846154,
+          "fragmentation": 1.0,
+          "snr": 0.6,
+          "confluence": 30.569500955543976,
+          "predictive_information": 0.03847145058404529,
+          "sequence": [
+            [
+              "bill_depth_mm|20",
+              "bill_length_mm|42",
+              "body_mass_g|4500",
+              "flipper_length_mm|195",
+              "island|Torgersen",
+              "sex|male"
+            ],
+            [
+              "species|Adelie"
+            ]
+          ],
+          "future": [
+            [
+              "species|Adelie"
+            ]
+          ],
+          "confidence": 0.6666666666666666,
+          "event_cohesion": 0.6666666666666666,
+          "onset_alignment": 0.6666666666666666,
+          "weighted_similarity": null,
+          "weighted_evidence": null,
+          "weighted_confidence": null,
+          "weighted_snr": null,
+          "bayesian_prior": 0.0041841004184100415,
+          "bayesian_likelihood": 3.4827382693040327,
+          "good_odds": -4.418128538676716,
+          "bayesian_posterior": 2.8600315448877537e-05,
+          "entropy": 2.807354922057604,
+          "normalized_entropy": 0.4772268006915956,
+          "global_normalized_entropy": 0.46184849294621866,
+          "itfdf_similarity": 0.9996132435299936,
+          "tfidf_score": 0.520764554682768
+        },
+        {
+          "type": "prototypical",
+          "name": "5b521e0bf5e6c6f0e8a83174d97c0b746db7f10d",
+          "frequency": 1,
+          "emotives": {},
+          "matches": [
+            "bill_depth_mm|19",
+            "flipper_length_mm|195",
+            "island|Torgersen",
+            "sex|male"
+          ],
+          "past": [],
+          "present": [
+            [
+              "bill_depth_mm|19",
+              "bill_length_mm|40",
+              "body_mass_g|4250",
+              "flipper_length_mm|195",
+              "island|Torgersen",
+              "sex|male"
+            ]
+          ],
+          "missing": [
+            [
+              "bill_length_mm|40",
+              "body_mass_g|4250"
+            ]
+          ],
+          "extras": [
+            [
+              "bill_length_mm|42",
+              "body_mass_g|3500"
+            ]
+          ],
+          "fuzzy_matches": [],
+          "anomalies": [
+            "bill_length_mm|40",
+            "body_mass_g|4250",
+            "bill_length_mm|42",
+            "body_mass_g|3500"
+          ],
+          "potential": 15.107890021592514,
+          "evidence": 0.5714285714285714,
+          "similarity": 0.6153846153846154,
+          "fragmentation": 1.0,
+          "snr": 0.6,
+          "confluence": 28.904811262352087,
+          "predictive_information": 0.03737903954491497,
+          "sequence": [
+            [
+              "bill_depth_mm|19",
+              "bill_length_mm|40",
+              "body_mass_g|4250",
+              "flipper_length_mm|195",
+              "island|Torgersen",
+              "sex|male"
+            ],
+            [
+              "species|Adelie"
+            ]
+          ],
+          "future": [
+            [
+              "species|Adelie"
+            ]
+          ],
+          "confidence": 0.6666666666666666,
+          "event_cohesion": 0.6666666666666666,
+          "onset_alignment": 0.6666666666666666,
+          "weighted_similarity": null,
+          "weighted_evidence": null,
+          "weighted_confidence": null,
+          "weighted_snr": null,
+          "bayesian_prior": 0.0041841004184100415,
+          "bayesian_likelihood": 2.9879735775544525,
+          "good_odds": -4.912893230426296,
+          "bayesian_posterior": 2.02969980604937e-05,
+          "entropy": 2.807354922057604,
+          "normalized_entropy": 0.4772268006915956,
+          "global_normalized_entropy": 0.4963917314303093,
+          "itfdf_similarity": 0.9996086081524879,
+          "tfidf_score": 0.48749822018787625
+        }
+      ],
+      "future_potentials": [
+        {
+          "next_event": [
+            "species|Adelie"
+          ],
+          "probability": 0.987869333766583,
+          "supporting_patterns": 80
+        },
+        {
+          "next_event": [
+            "species|Chinstrap"
+          ],
+          "probability": 0.012092803027640209,
+          "supporting_patterns": 40
+        },
+        {
+          "next_event": [
+            "species|Gentoo"
+          ],
+          "probability": 3.7863205776914605e-05,
+          "supporting_patterns": 44
+        }
+      ],
+      "chance_posterior": 0.0006114487170238341,
+      "ends_here": 0.0
+    },
+    "i_dont_know": {
+      "title": "A bird unlike anything learned",
+      "observed": [
+        "island|Ross",
+        "bill_length_mm|90",
+        "bill_depth_mm|40",
+        "flipper_length_mm|350",
+        "body_mass_g|30000"
+      ],
+      "stranger": {
+        "island": "Ross",
+        "sex": null,
+        "bill_length_mm": 90.0,
+        "bill_depth_mm": 40.0,
+        "flipper_length_mm": 350.0,
+        "body_mass_g": 30000.0
+      },
+      "kato": {
+        "predictions": [],
+        "future_potentials": [],
+        "chance_posterior": 1.0
+      },
+      "baselines": {
+        "Logistic regression": {
+          "answer": "Gentoo",
+          "probabilities": {
+            "Adelie": 0.0,
+            "Chinstrap": 0.0,
+            "Gentoo": 1.0
+          }
+        },
+        "k-NN (k=9)": {
+          "answer": "Gentoo",
+          "probabilities": {
+            "Adelie": 0.0,
+            "Chinstrap": 0.0,
+            "Gentoo": 1.0
+          }
+        }
+      }
+    },
+    "bad_record": {
+      "title": "A mislabeled record flips one answer",
+      "learned": "PTRN|59cdc201aee8c813d3a629f501330bb19cb47d17",
+      "record": {
+        "name": "PTRN|59cdc201aee8c813d3a629f501330bb19cb47d17",
+        "pattern_data": [
+          [
+            "bill_depth_mm|19",
+            "bill_length_mm|42",
+            "body_mass_g|3500",
+            "flipper_length_mm|195",
+            "island|Torgersen",
+            "sex|male"
+          ],
+          [
+            "species|Chinstrap"
+          ]
+        ],
+        "length": 7,
+        "frequency": 1,
+        "emotives": [],
+        "metadata": {
+          "source": [
+            "field entry E-1042"
+          ]
+        },
+        "retired": false
+      },
+      "target_penguin_id": 132,
+      "top_prediction": "species|Chinstrap",
+      "ensemble_vote": "species|Chinstrap",
+      "vote_probability": 0.9867500432170985,
+      "test_answers_changed": [
+        132
+      ]
+    },
+    "retire_and_purge": {
+      "title": "The bad record is removed, and the knowledge base is what it was",
+      "answers_restored_after_retire": true,
+      "responses_identical_after_retire": false,
+      "responses_identical_after_purge": true,
+      "responses_compared": 103,
+      "patterns": 222
+    },
+    "corrected_record": {
+      "title": "The corrected record is learned",
+      "learned": "PTRN|eaa89a4cbbd540184560f3c29012f024154a61d8",
+      "top_prediction": "species|Adelie",
+      "vote_probability": 0.9998374946544245,
+      "other_answers_changed": 0,
+      "patterns": 223
+    }
+  },
+  "metrics": [
+    {
+      "name": "penguins_taught",
+      "value": 239
+    },
+    {
+      "name": "patterns_learned",
+      "value": 222
+    },
+    {
+      "name": "deterministic_same_session",
+      "value": true,
+      "responses_compared": 103
+    },
+    {
+      "name": "deterministic_new_session",
+      "value": true,
+      "responses_compared": 103
+    },
+    {
+      "name": "test_accuracy_validation_chosen_bins_vote",
+      "value": 0.9902912621359223,
+      "bins": {
+        "bill_length_mm": 8.0,
+        "bill_depth_mm": 4.0,
+        "flipper_length_mm": 20.0,
+        "body_mass_g": 1000.0
+      },
+      "wrong": 1
+    },
+    {
+      "name": "test_accuracy_validation_chosen_bins_top",
+      "value": 1.0,
+      "bins": {
+        "bill_length_mm": 8.0,
+        "bill_depth_mm": 4.0,
+        "flipper_length_mm": 20.0,
+        "body_mass_g": 1000.0
+      },
+      "wrong": 0
+    }
+  ],
+  "tables": {
+    "kato_test_scores": [
+      {
+        "read_out": "KATO, top prediction",
+        "n": 103.0,
+        "answered": 103.0,
+        "abstained": 0.0,
+        "correct": 95.0,
+        "wrong": 8.0,
+        "coverage": 1.0,
+        "precision_when_answered": 0.9223300970873787,
+        "accuracy": 0.9223300970873787
+      },
+      {
+        "read_out": "KATO, ensemble vote",
+        "n": 103.0,
+        "answered": 103.0,
+        "abstained": 0.0,
+        "correct": 99.0,
+        "wrong": 4.0,
+        "coverage": 1.0,
+        "precision_when_answered": 0.9611650485436893,
+        "accuracy": 0.9611650485436893
+      }
+    ],
+    "scorecard_test": [
+      {
+        "model": "Logistic regression (C=10)",
+        "correct": 103.0,
+        "wrong": 0.0,
+        "abstained": 0.0,
+        "coverage": 1.0,
+        "precision_when_answered": 1.0,
+        "accuracy": 1.0
+      },
+      {
+        "model": "k-NN (k=9)",
+        "correct": 103.0,
+        "wrong": 0.0,
+        "abstained": 0.0,
+        "coverage": 1.0,
+        "precision_when_answered": 1.0,
+        "accuracy": 1.0
+      },
+      {
+        "model": "KATO, ensemble vote",
+        "correct": 99.0,
+        "wrong": 4.0,
+        "abstained": 0.0,
+        "coverage": 1.0,
+        "precision_when_answered": 0.9611650485436893,
+        "accuracy": 0.9611650485436893
+      },
+      {
+        "model": "KATO, top prediction",
+        "correct": 95.0,
+        "wrong": 8.0,
+        "abstained": 0.0,
+        "coverage": 1.0,
+        "precision_when_answered": 0.9223300970873787,
+        "accuracy": 0.9223300970873787
+      }
+    ],
+    "misses": [
+      {
+        "penguin_id": 336,
+        "island": "Dream",
+        "bill_length_mm": 45.6,
+        "true": "Chinstrap",
+        "top prediction": "Adelie",
+        "ensemble vote": "Chinstrap",
+        "vote probability": 0.685418732535874,
+        "chance_posterior": 0.8710614240306443,
+        "symbols matched by top": "4 of 6"
+      },
+      {
+        "penguin_id": 298,
+        "island": "Dream",
+        "bill_length_mm": 48.5,
+        "true": "Chinstrap",
+        "top prediction": "Adelie",
+        "ensemble vote": "Adelie",
+        "vote probability": 0.6732128774344472,
+        "chance_posterior": 0.8474309952966055,
+        "symbols matched by top": "4 of 6"
+      },
+      {
+        "penguin_id": 54,
+        "island": "Biscoe",
+        "bill_length_mm": 42.0,
+        "true": "Adelie",
+        "top prediction": "Chinstrap",
+        "ensemble vote": "Adelie",
+        "vote probability": 0.5857328747230811,
+        "chance_posterior": 0.6222995772868674,
+        "symbols matched by top": "4 of 6"
+      },
+      {
+        "penguin_id": 143,
+        "island": "Dream",
+        "bill_length_mm": 32.1,
+        "true": "Adelie",
+        "top prediction": "Chinstrap",
+        "ensemble vote": "Adelie",
+        "vote probability": 0.5672679766500834,
+        "chance_posterior": 0.8092383421081094,
+        "symbols matched by top": "4 of 6"
+      },
+      {
+        "penguin_id": 325,
+        "island": "Dream",
+        "bill_length_mm": 51.5,
+        "true": "Chinstrap",
+        "top prediction": "Adelie",
+        "ensemble vote": "Chinstrap",
+        "vote probability": 0.528978478393592,
+        "chance_posterior": 0.8885873422013137,
+        "symbols matched by top": "4 of 6"
+      },
+      {
+        "penguin_id": 152,
+        "island": "Dream",
+        "bill_length_mm": 41.5,
+        "true": "Adelie",
+        "top prediction": "Chinstrap",
+        "ensemble vote": "Chinstrap",
+        "vote probability": 0.9326705094382896,
+        "chance_posterior": 0.0007653808099559114,
+        "symbols matched by top": "5 of 6"
+      },
+      {
+        "penguin_id": 327,
+        "island": "Dream",
+        "bill_length_mm": 48.1,
+        "true": "Chinstrap",
+        "top prediction": "Adelie",
+        "ensemble vote": "Adelie",
+        "vote probability": 0.5390489245233051,
+        "chance_posterior": 0.8474510213501302,
+        "symbols matched by top": "4 of 6"
+      },
+      {
+        "penguin_id": 333,
+        "island": "Dream",
+        "bill_length_mm": 45.2,
+        "true": "Chinstrap",
+        "top prediction": "Adelie",
+        "ensemble vote": "Adelie",
+        "vote probability": 0.5688655531092853,
+        "chance_posterior": 0.8642332201956786,
+        "symbols matched by top": "4 of 6"
+      }
+    ],
+    "same_symbols": [
+      {
+        "model": "k-NN on KATO's symbols (k=1)",
+        "accuracy": 0.941747572815534
+      },
+      {
+        "model": "k-NN on KATO's symbols (k=3)",
+        "accuracy": 0.9320388349514563
+      },
+      {
+        "model": "k-NN on KATO's symbols (k=5)",
+        "accuracy": 0.9611650485436893
+      },
+      {
+        "model": "KATO, ensemble vote",
+        "accuracy": 0.9611650485436893
+      },
+      {
+        "model": "KATO, top prediction",
+        "accuracy": 0.9223300970873787
+      }
+    ],
+    "recall_threshold_sweep": [
+      {
+        "recall_threshold": 0.1,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 99,
+        "wrong": 4,
+        "coverage": 1.0,
+        "precision_when_answered": 0.9611650485436893,
+        "accuracy": 0.9611650485436893
+      },
+      {
+        "recall_threshold": 0.6,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 99,
+        "wrong": 4,
+        "coverage": 1.0,
+        "precision_when_answered": 0.9611650485436893,
+        "accuracy": 0.9611650485436893
+      },
+      {
+        "recall_threshold": 0.75,
+        "answered": 74,
+        "abstained": 29,
+        "correct": 73,
+        "wrong": 1,
+        "coverage": 0.7184466019417476,
+        "precision_when_answered": 0.9864864864864865,
+        "accuracy": 0.7087378640776699
+      },
+      {
+        "recall_threshold": 0.9,
+        "answered": 15,
+        "abstained": 88,
+        "correct": 15,
+        "wrong": 0,
+        "coverage": 0.14563106796116504,
+        "precision_when_answered": 1.0,
+        "accuracy": 0.14563106796116504
+      }
+    ],
+    "poc_chart_points": [
+      {
+        "predictor": "Logistic regression",
+        "precision": 1.0,
+        "accuracy": 1.0,
+        "alpha": 0.6666666666666667,
+        "abstained": 0
+      },
+      {
+        "predictor": "k-NN (k=9)",
+        "precision": 1.0,
+        "accuracy": 1.0,
+        "alpha": 0.6666666666666667,
+        "abstained": 0
+      },
+      {
+        "predictor": "KATO, recall_threshold 0.1",
+        "precision": 0.9611650485436893,
+        "accuracy": 0.9611650485436893,
+        "alpha": 0.6278317152103561,
+        "abstained": 0
+      },
+      {
+        "predictor": "KATO, recall_threshold 0.75",
+        "precision": 0.9864864864864865,
+        "accuracy": 0.7087378640776699,
+        "alpha": 0.6531531531531531,
+        "abstained": 29
+      },
+      {
+        "predictor": "KATO, recall_threshold 0.9",
+        "precision": 1.0,
+        "accuracy": 0.14563106796116504,
+        "alpha": 0.6666666666666667,
+        "abstained": 88
+      }
+    ],
+    "bin_width_validation": [
+      {
+        "bin width": "x0.5",
+        "bill_length bin (mm)": 1.0,
+        "patterns": 167,
+        "validation accuracy, vote": 0.9444444444444444,
+        "validation accuracy, top": 0.9444444444444444,
+        "factor": 0.5
+      },
+      {
+        "bin width": "x1",
+        "bill_length bin (mm)": 2.0,
+        "patterns": 156,
+        "validation accuracy, vote": 0.9444444444444444,
+        "validation accuracy, top": 0.9583333333333334,
+        "factor": 1.0
+      },
+      {
+        "bin width": "x2",
+        "bill_length bin (mm)": 4.0,
+        "patterns": 117,
+        "validation accuracy, vote": 0.9583333333333334,
+        "validation accuracy, top": 0.9583333333333334,
+        "factor": 2.0
+      },
+      {
+        "bin width": "x4",
+        "bill_length bin (mm)": 8.0,
+        "patterns": 55,
+        "validation accuracy, vote": 0.9861111111111112,
+        "validation accuracy, top": 0.9861111111111112,
+        "factor": 4.0
+      },
+      {
+        "bin width": "x8",
+        "bill_length bin (mm)": 16.0,
+        "patterns": 33,
+        "validation accuracy, vote": 0.9444444444444444,
+        "validation accuracy, top": 0.9444444444444444,
+        "factor": 8.0
+      }
+    ],
+    "five_splits": [
+      {
+        "split seed": 42,
+        "KATO, ensemble vote": 0.9611650485436893,
+        "KATO, top prediction": 0.9223300970873787,
+        "KATO coverage": 1.0,
+        "Logistic regression": 1.0,
+        "k-NN": 1.0
+      },
+      {
+        "split seed": 1,
+        "KATO, ensemble vote": 0.941747572815534,
+        "KATO, top prediction": 0.941747572815534,
+        "KATO coverage": 1.0,
+        "Logistic regression": 0.9902912621359223,
+        "k-NN": 0.9805825242718447
+      },
+      {
+        "split seed": 2,
+        "KATO, ensemble vote": 0.970873786407767,
+        "KATO, top prediction": 0.941747572815534,
+        "KATO coverage": 1.0,
+        "Logistic regression": 1.0,
+        "k-NN": 1.0
+      },
+      {
+        "split seed": 3,
+        "KATO, ensemble vote": 0.9514563106796117,
+        "KATO, top prediction": 0.9514563106796117,
+        "KATO coverage": 1.0,
+        "Logistic regression": 0.970873786407767,
+        "k-NN": 0.9902912621359223
+      },
+      {
+        "split seed": 4,
+        "KATO, ensemble vote": 0.9805825242718447,
+        "KATO, top prediction": 0.9805825242718447,
+        "KATO coverage": 1.0,
+        "Logistic regression": 1.0,
+        "k-NN": 1.0
+      }
+    ],
+    "five_splits_summary": [
+      {
+        "statistic": "mean",
+        "KATO, ensemble vote": 0.9611650485436893,
+        "KATO, top prediction": 0.9475728155339805,
+        "KATO coverage": 1.0,
+        "Logistic regression": 0.9922330097087378,
+        "k-NN": 0.9941747572815534
+      },
+      {
+        "statistic": "min",
+        "KATO, ensemble vote": 0.941747572815534,
+        "KATO, top prediction": 0.9223300970873787,
+        "KATO coverage": 1.0,
+        "Logistic regression": 0.970873786407767,
+        "k-NN": 0.9805825242718447
+      },
+      {
+        "statistic": "max",
+        "KATO, ensemble vote": 0.9805825242718447,
+        "KATO, top prediction": 0.9805825242718447,
+        "KATO coverage": 1.0,
+        "Logistic regression": 1.0,
+        "k-NN": 1.0
+      }
+    ]
+  },
+  "calls": {
+    "total": 11132,
+    "by_kind": {
+      "clear_all": 14,
+      "clear_stm": 4522,
+      "close_session": 3,
+      "configure": 29,
+      "create_session": 3,
+      "finalize_training": 12,
+      "learn_pattern": 2511,
+      "observe": 2011,
+      "pattern": 2,
+      "pattern_count": 12,
+      "predictions": 2011,
+      "purge": 1,
+      "retire": 1
+    },
+    "elapsed_ms": {
+      "clear_all": 1968.5,
+      "clear_stm": 21398.1,
+      "close_session": 18.9,
+      "configure": 125.5,
+      "create_session": 15.0,
+      "finalize_training": 1001.0,
+      "learn_pattern": 188512.2,
+      "observe": 62296.2,
+      "pattern": 20.1,
+      "pattern_count": 73.4,
+      "predictions": 62303.7,
+      "purge": 1300.6,
+      "retire": 8.8
+    }
+  },
+  "fingerprint": "f9bbceee4d24e871e33acbd8f7202f66c1aa78910f406c10fd2281f61d126d3d",
+  "section_fingerprints": {
+    "dataset": "e658ecffbc49112b45eae875ceb79028d65b3788802d8f489145717a85c4b7ee",
+    "config": "fa891e60e8205b26974db5f2b248e1090461dfaeb3151aff88ebb7d97c1f1995",
+    "beats": "7a47c23c248c5ff2a9fcfcad19f572d23d7ee562e2223e729750336cffdd6182",
+    "metrics": "542df98d38f460ad352acb0b5ea2e47d10e7cd143806ad7adef88c9fa7e23ae5",
+    "tables": "5328a2ddf1b03893021526b8d21a329de1453f21b035482f9d1640938dccf6cd"
+  }
+}
