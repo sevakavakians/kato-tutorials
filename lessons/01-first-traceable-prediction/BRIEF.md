@@ -67,7 +67,7 @@ The vector gives up two things the lesson is built on, and the lesson shows both
 
 **Determinism.** All 103 complete responses are identical when asked twice in one session, and again from a new session on the same node.
 
-**Cost on 2 cores.** 239 penguins taught in 21 s, 103 predictions in 11 s, the whole notebook in about 7 minutes (11,930 calls to KATO).
+**Cost on 2 cores.** 239 penguins taught in 20 s, 103 predictions in 12 s, the whole notebook in about 7 minutes (11,930 calls to KATO).
 
 ## The "aha" moment
 

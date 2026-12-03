@@ -1,8 +1,8 @@
 {
   "schema": "kato-tutorials.run/1",
   "lesson": "01-first-traceable-prediction",
-  "started_at": "2026-12-03T16:31:00+00:00",
-  "finished_at": "2026-12-03T16:38:16+00:00",
+  "started_at": "2026-12-03T16:50:33+00:00",
+  "finished_at": "2026-12-03T16:57:33+00:00",
   "environment": {
     "kato_version_reported": "7.2.1",
     "kato_image_pinned": "ghcr.io/sevakavakians/kato:7.2.1",
@@ -1842,19 +1842,19 @@
       "retire": 1
     },
     "elapsed_ms": {
-      "clear_all": 3338.6,
-      "clear_stm": 29233.1,
-      "close_session": 23.5,
-      "configure": 164.2,
-      "create_session": 24.9,
-      "finalize_training": 1173.4,
-      "learn_pattern": 226803.9,
-      "observe": 73464.4,
-      "pattern": 33.6,
-      "pattern_count": 107.1,
-      "predictions": 73264.6,
-      "purge": 2820.5,
-      "retire": 10.3
+      "clear_all": 2605.0,
+      "clear_stm": 26225.9,
+      "close_session": 27.4,
+      "configure": 158.4,
+      "create_session": 25.1,
+      "finalize_training": 1174.0,
+      "learn_pattern": 220242.4,
+      "observe": 73210.9,
+      "pattern": 35.8,
+      "pattern_count": 110.6,
+      "predictions": 69734.1,
+      "purge": 899.0,
+      "retire": 8.5
     }
   },
   "fingerprint": "f577d3887c855aa4f2b32a3a10af52df2ae3b89e8b29fe843f72686fcc7f23a1",
