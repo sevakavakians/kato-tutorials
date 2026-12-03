@@ -16,7 +16,7 @@ Every number below comes from the executed run recorded in [`run.json`](run.json
 | **Encoding** | `column\|value` symbols. Measurements cut into first-pass bins: bill length 2 mm, bill depth 1 mm, flipper length 5 mm, body mass 250 g. The label is the last event of each pattern. |
 | **Primary metric** | Accuracy on 103 held-out penguins, always reported with coverage and precision when answered. |
 | **Secondary metrics** | Top prediction against ensemble vote; five different splits; bins chosen on a validation set; the four measurements sent as one vector, with no bins. |
-| **Baselines** | Logistic regression and k-nearest neighbours on the raw measurements, each tuned by 5-fold cross-validation on the training set only. |
+| **Baselines** | Logistic regression and k-nearest neighbors on the raw measurements, each tuned by 5-fold cross-validation on the training set only. |
 | **Protocol** | Stratified 70/30 split (`random_state=42`, a property of the split; KATO has no seed). KATO learns from the 239 training penguins only. The pattern count is checked before and after testing: nothing is learned during the test. |
 
 ## The trade-off this lesson accepts
@@ -50,7 +50,7 @@ The first four rows are the lesson's main line (section 5). The last four come f
 
 **Bins chosen on a validation set.** With 30% of the training penguins held out for validation, bins four times wider score best (98.6% on validation, against 94.4% for the first-pass bins). Scored once on the test set with those bins, the ensemble vote gets 102 of 103 (99.0%) and the top prediction 103 of 103.
 
-**No bins at all.** Each penguin's four measurements are sent as one vector, scaled with the training penguins' mean and standard deviation, with KATO's default vector settings (3 nearest neighbours) and without island or sex. The ensemble vote gets 102 of 103 (99.0%) and the top prediction 101 (98.1%). scikit-learn's 3-nearest-neighbour classifier on the same vectors gets 102. This is one split; the five-split check uses the first-pass bins only.
+**No bins at all.** Each penguin's four measurements are sent as one vector, scaled with the training penguins' mean and standard deviation, with KATO's default vector settings (3 nearest neighbors) and without island or sex. The ensemble vote gets 102 of 103 (99.0%) and the top prediction 101 (98.1%). scikit-learn's 3-nearest-neighbor classifier on the same vectors gets 102. This is one split; the five-split check uses the first-pass bins only.
 
 The vector gives up two things the lesson is built on, and the lesson shows both. The first test penguin's top prediction still names a stored pattern and traces to a learned penguin (penguin 86), but `matches` holds two `VCTR|` ids instead of features. And the 30 kg bird gets 4 predictions and a vote of Gentoo with probability 1.000. Its `chance_posterior` of 0.989 does not set it apart: the median over the 103 test penguins is 0.990.
 
@@ -67,7 +67,7 @@ The vector gives up two things the lesson is built on, and the lesson shows both
 
 **Determinism.** All 103 complete responses are identical when asked twice in one session, and again from a new session on the same node.
 
-**Cost on 2 cores.** 239 penguins taught in 20 s, 103 predictions in 12 s, the whole notebook in about 7 minutes (11,930 calls to KATO).
+**Cost on 2 cores.** 239 penguins taught in 20 s, 103 predictions in 10 s, the whole notebook in about 7 minutes (11,930 calls to KATO).
 
 ## The "aha" moment
 
@@ -92,7 +92,7 @@ The lesson states the comparison precisely: logistic regression has no trace fro
 
 | Chapter | Notebook section | In `run.json` |
 | --- | --- | --- |
-| Cold open | 6 or 8 (see open decisions) | beat `i_dont_know`, or `bad_record` and `retire_and_purge` |
+| Cold open | 6 | beat `i_dont_know` |
 | A row becomes a pattern | 2, 3 | beat `first_pattern` |
 | The prediction object | 4 | beats `prediction_object`, `trace_to_source`, `ensemble` |
 | The honest scorecard | 5, 9 | tables `scorecard_test`, `misses`, `same_symbols`, `bin_width_validation`, `five_splits_summary`, `scorecard_complete` |
@@ -102,9 +102,12 @@ The lesson states the comparison precisely: logistic regression has no trace fro
 
 Pattern names on screen are the real ones from the run: `PTRN|d4cf4cc715c5b11c746daced112f91fb92f54f28` answers for the first test penguin, and `PTRN|59cdc201aee8c813d3a629f501330bb19cb47d17` is the bad record. With the measurements sent as a vector, `PTRN|0c7b44bc410c5fabcedcee1a0813f6523cc4f448` answers for the same penguin.
 
-## Open decisions
+## Decisions (2026-12-03)
 
-1. **The headline.** The lesson leads with 96.1% against 100%, then shows 99.0% with bins chosen on validation and 99.0% with a vector. The alternative is to choose the bins first and lead with 99.0%.
-2. **The default read-out.** The lesson reports both the top prediction and the ensemble vote. On this data the vote is more accurate with the first-pass bins, and the top prediction is the one that can be opened as a single pattern. The series needs one default for classifiers.
-3. **The cold open.** Either the stranger bird (two classifiers say "Gentoo, probability 1" and KATO says nothing) or the bad record (traced, retired and purged, with identical responses afterwards).
-4. **Metadata in Lesson 1.** Each pattern carries its `penguin_id` so that a prediction can be traced to its source row. Metadata has its own lesson later; here it gets two sentences.
+1. **The headline.** The lesson leads with the loss on first-pass bins: the top prediction gets 95 of 103 and the ensemble vote 99, against 103 for both baselines. The results with bins chosen on a validation set, and with a vector, come after it.
+2. **The default read-out.** The top prediction is the series' default read-out for classifiers, because it is one pattern that can be opened. The ensemble vote is reported beside it.
+3. **The cold open** is the stranger bird: two classifiers say "Gentoo, probability 1" and KATO returns nothing.
+
+## Still open
+
+- **Metadata in Lesson 1.** Each pattern carries its `penguin_id` so that a prediction can be traced to its source row. Metadata has its own lesson later; here it gets two sentences.
