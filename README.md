@@ -6,15 +6,7 @@ This repository holds the lessons of **Beyond the Next Token: KATO Series**. Eac
 
 ## Run a lesson
 
-### In your browser, in one click
-
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/sevakavakians/kato-tutorials?quickstart=1)
-
-The Codespace starts KATO and the three stores it needs, installs the pinned requirements, and opens Lesson 1. It is sized for the 2-core machine, which is inside the free monthly allowance GitHub gives personal accounts. When the terminal prints `Ready.`, choose **Run All** in the notebook.
-
-### On your own machine
-
-You need Docker and Python 3.10 or later.
+Lessons run on your own machine. You need Docker and Python 3.10 or later.
 
 ```bash
 git clone https://github.com/sevakavakians/kato-tutorials.git
@@ -26,7 +18,13 @@ python -m kato_tutorials.doctor --wait 120    # prints "Ready." when KATO answer
 jupyter lab lessons/01-first-traceable-prediction/lesson.ipynb
 ```
 
+The first `docker compose up` downloads about 2.5 GB of images. After that the stack starts in seconds: on a 2-core, 8 GB machine it went from `docker compose up` to its first prediction in 11 seconds.
+
 `docker compose down` stops the stack and keeps what KATO learned. `docker compose down -v` erases it.
+
+**Apple Silicon.** KATO's image is built for Intel and AMD processors for now, so on an M-series Mac Docker Desktop runs it under emulation, which is slower. The lessons have not been timed that way yet.
+
+**Already running KATO?** The lessons talk to whatever answers at `http://localhost:8000`, or at `KATO_URL` if you set it, so you can skip `docker compose up` and use your own KATO. The numbers in each lesson's article and video come from the release this repository pins, KATO 7.2.1.
 
 ## Lessons
 
@@ -43,7 +41,7 @@ Each lesson folder holds the notebook with its outputs saved, the lesson brief, 
 | `lessons/` | One folder per lesson |
 | `kato_tutorials/` | A thin helper the lessons share: a client for KATO's REST API in which each method is one HTTP call, scoring for predictors that may abstain, and the run-file recorder |
 | `docker-compose.yml`, `stack/` | The lesson stack: KATO and its stores, pinned to exact releases |
-| `.devcontainer/` | The Codespaces environment |
+| `.devcontainer/` | A dev-container definition for editors that support one. Optional: the lessons do not need it |
 | `tests/` | Tests of the helper against a live KATO: `pip install -r requirements-dev.txt && pytest` |
 
 ## The stack

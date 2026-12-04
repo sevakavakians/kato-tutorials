@@ -1,8 +1,8 @@
 # KATO lesson stack for "Beyond the Next Token: KATO Series".
 #
 # Starts KATO and the three stores it needs, pinned to exact releases so a lesson
-# gives the same numbers on every machine. Sized for a 2-core / 8 GB machine
-# (the free GitHub Codespaces size).
+# gives the same numbers on every machine. Sized for a 2-core / 8 GB machine,
+# so it runs on a laptop.
 #
 #   docker compose up -d          # start
 #   docker compose down           # stop, keep learned patterns
