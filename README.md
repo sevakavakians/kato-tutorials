@@ -18,7 +18,7 @@ python -m kato_tutorials.doctor --wait 120    # prints "Ready." when KATO answer
 jupyter lab lessons/01-first-traceable-prediction/lesson.ipynb
 ```
 
-The first `docker compose up` downloads about 2.5 GB of images. After that the stack starts in seconds: on a 2-core, 8 GB machine it went from `docker compose up` to its first prediction in 11 seconds.
+The first `docker compose up` downloads about 640 MB of images, which take about 2.5 GB on disk. After that the stack starts in seconds: on a 2-core, 8 GB machine it went from `docker compose up` to its first prediction in 11 seconds.
 
 `docker compose down` stops the stack and keeps what KATO learned. `docker compose down -v` erases it.
 
