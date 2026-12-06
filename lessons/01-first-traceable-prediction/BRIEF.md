@@ -105,7 +105,7 @@ Pattern names on screen are the real ones from the run: `PTRN|d4cf4cc715c5b11c74
 ## Decisions (2026-12-03)
 
 1. **The headline.** The lesson leads with the loss on first-pass bins: the top prediction gets 95 of 103 and the ensemble vote 99, against 103 for both baselines. The results with bins chosen on a validation set, and with a vector, come after it.
-2. **The default read-out.** The top prediction is the series' default read-out for classifiers, because it is one pattern that can be opened. The ensemble vote is reported beside it.
+2. **The read-out** (changed 2026-12-06). The series has no default read-out for classifiers. It teaches both: the top prediction, which is one pattern that can be opened, and modeling the output of the whole ensemble, for example with a vote, which often does better on accuracy, precision, or other metrics that matter for a problem. Lesson 1 reports both. On 2026-12-03 the top prediction had been named the default.
 3. **The cold open** is the stranger bird: two classifiers say "Gentoo, probability 1" and KATO returns nothing.
 
 ## Still open
