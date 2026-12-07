@@ -6,7 +6,7 @@ This repository holds the lessons of **Beyond the Next Token: KATO Series**. Eac
 
 ## Start here
 
-New to KATO? [Lesson 0, *Install KATO and Say Hello*](lessons/00-hello-world/), installs KATO with its installer, starts it, and teaches it two words. Every lesson talks to the KATO it starts.
+New to KATO? [Lesson 0, *Install KATO and Hello World*](lessons/00-hello-world/), installs KATO with its installer, starts it, and teaches it two words. Every lesson talks to the KATO it starts.
 
 ## Run a lesson
 
@@ -34,7 +34,7 @@ The first `docker compose up` downloads about 640 MB of images, which take about
 
 | # | Lesson | Concept | Dataset |
 | --- | --- | --- | --- |
-| 0 | [Install KATO and Say Hello](lessons/00-hello-world/) | Install KATO, start it, learn a pattern and predict from it | None |
+| 0 | [Install KATO and Hello World](lessons/00-hello-world/) | Install KATO, start it, learn a pattern and predict from it | None |
 | 1 | [Your First Traceable Prediction](lessons/01-first-traceable-prediction/lesson.ipynb) | Observe, learn, predict, and read the prediction object | Palmer Penguins (CC0) |
 
 Each lesson folder holds the notebook with its outputs saved, the lesson brief, the data with its license and citation, and `run.json`: the record of the executed run that the lesson's article and video quote.

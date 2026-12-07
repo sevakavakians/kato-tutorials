@@ -1,4 +1,4 @@
-# Install KATO and Say Hello
+# Install KATO and Hello World
 
 **The setup tutorial of *Beyond the Next Token: KATO Series*.** Install KATO, start it, teach it two words, and watch it predict the second from the first. Every later lesson talks to the KATO you start here.
 

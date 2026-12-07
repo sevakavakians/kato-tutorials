@@ -1,6 +1,6 @@
-# Lesson 0 brief: Install KATO and Say Hello
+# Lesson 0 brief: Install KATO and Hello World
 
-**Video title (working):** Install KATO and Say Hello | Beyond the Next Token: KATO Series
+**Video title:** Install KATO and Hello World | Beyond the Next Token: KATO Series
 
 Every value below comes from the executed run in [`run.json`](run.json): KATO 8.1.0 (`ghcr.io/sevakavakians/kato:8.1.0`, index digest `sha256:226a5abe70ea8ed38bea671a59598d3672f51727a1a43df26ea7ef315e9f4351`), started by KATO's installer, `recall_threshold` 0.1.
 
