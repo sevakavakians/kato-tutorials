@@ -9,7 +9,7 @@ Every number below comes from the executed run recorded in [`run.json`](run.json
 | | |
 | --- | --- |
 | **Learning objective** | After this lesson you can teach KATO a labeled table, get a prediction, and read the prediction object: which learned pattern answered, what matched, what was missing, what was extra, and what comes next. |
-| **The one concept** | A KATO prediction is an object you can open, not a score. |
+| **The one concept** | A KATO prediction is an object you can open, not a simple label and a score. |
 | **Prerequisites** | Python, pandas, a train/test split and accuracy. No KATO experience. The trailer is optional. |
 | **Dataset** | Palmer Penguins (Horst, Hill and Gorman, 2020; Gorman, Williams and Fraser, 2014): 344 penguins, 3 species. License CC0. Full citations and checksum in [`data/README.md`](data/README.md). |
 | **Prediction task** | Name the species from island, sex and four body measurements. Three classes. Profile data: all features in one event. |
