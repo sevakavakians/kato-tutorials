@@ -4,6 +4,10 @@ Runnable lessons for [KATO](https://github.com/sevakavakians/kato) (Knowledge Ab
 
 This repository holds the lessons of **Beyond the Next Token: KATO Series**. Each lesson teaches one KATO concept on one openly licensed dataset, names the metrics it optimizes, and compares KATO with an honest baseline, including where KATO loses.
 
+## Start here
+
+New to KATO? [Lesson 0, *Install KATO and Say Hello*](lessons/00-hello-world/), installs KATO with its installer, starts it, and teaches it two words. Every lesson talks to the KATO it starts.
+
 ## Run a lesson
 
 Lessons run on your own machine. You need Docker and Python 3.10 or later.
@@ -22,14 +26,15 @@ The first `docker compose up` downloads about 640 MB of images, which take about
 
 `docker compose down` stops the stack and keeps what KATO learned. `docker compose down -v` erases it.
 
-**Apple Silicon.** KATO's image is built for Intel and AMD processors for now, so on an M-series Mac Docker Desktop runs it under emulation, which is slower. The lessons have not been timed that way yet.
+**Apple Silicon.** KATO's images are built for ARM processors as well as Intel and AMD from KATO 8.1.0 on, and the installer in lesson 0 installs that. The stack in this repository pins KATO 7.2.1, which is built for Intel and AMD only, so on an M-series Mac Docker runs it under emulation, which is slower. The lessons have not been timed that way yet.
 
-**Already running KATO?** The lessons talk to whatever answers at `http://localhost:8000`, or at `KATO_URL` if you set it, so you can skip `docker compose up` and use your own KATO. The numbers in each lesson's article and video come from the release this repository pins, KATO 7.2.1.
+**Already running KATO?** The lessons talk to whatever answers at `http://localhost:8000`, or at `KATO_URL` if you set it, so you can skip `docker compose up` and use your own KATO, such as the one lesson 0 installs. That KATO and this stack both use port 8000: run one at a time. The numbers in each lesson's article and video come from the release this repository pins, KATO 7.2.1. Lesson 1's notebook, unchanged, gives exactly the same results on KATO 8.1.0 as installed by lesson 0.
 
 ## Lessons
 
 | # | Lesson | Concept | Dataset |
 | --- | --- | --- | --- |
+| 0 | [Install KATO and Say Hello](lessons/00-hello-world/) | Install KATO, start it, learn a pattern and predict from it | None |
 | 1 | [Your First Traceable Prediction](lessons/01-first-traceable-prediction/lesson.ipynb) | Observe, learn, predict, and read the prediction object | Palmer Penguins (CC0) |
 
 Each lesson folder holds the notebook with its outputs saved, the lesson brief, the data with its license and citation, and `run.json`: the record of the executed run that the lesson's article and video quote.

@@ -1,0 +1,214 @@
+{
+  "schema": "kato-tutorials.run/1",
+  "lesson": "00-hello-world",
+  "started_at": "2026-12-07T19:40:53+00:00",
+  "finished_at": "2026-12-07T19:40:54+00:00",
+  "environment": {
+    "kato_version_reported": "8.1.0",
+    "kato_image_pinned": null,
+    "python": "3.13.18",
+    "packages": {
+      "requests": "2.34.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "poc-chart": "0.1.0",
+      "kato-tutorials": "0.1.0"
+    },
+    "kato_started_with": "install.sh and ./kato-manager.sh start (KATO's deployment bundle)"
+  },
+  "dataset": {},
+  "config": {
+    "node_id": "hello_world",
+    "recall_threshold": 0.1,
+    "start": "empty knowledge base (clear_all)"
+  },
+  "beats": {
+    "stm": {
+      "title": "Short-term memory after observing hello, then world",
+      "stm": [
+        [
+          "hello"
+        ],
+        [
+          "world"
+        ]
+      ]
+    },
+    "learn": {
+      "title": "KATO's answer to learn",
+      "answer": {
+        "status": "learned",
+        "pattern_name": "PTRN|7d0678ba6305341ce0d25133ab086208656a562f",
+        "session_id": "session-190e74fd641947e98ed6fb7d5e3e66ef-1796672453891",
+        "processor_id": null,
+        "message": "Learned pattern PTRN|7d0678ba6305341ce0d25133ab086208656a562f from 2 events"
+      }
+    },
+    "name": {
+      "title": "The pattern name, hashed in the notebook",
+      "events": [
+        [
+          "hello"
+        ],
+        [
+          "world"
+        ]
+      ],
+      "hashed_here": "PTRN|7d0678ba6305341ce0d25133ab086208656a562f",
+      "from_kato": "PTRN|7d0678ba6305341ce0d25133ab086208656a562f",
+      "same": true
+    },
+    "pattern": {
+      "title": "The learned pattern, read back by name",
+      "pattern": {
+        "name": "PTRN|7d0678ba6305341ce0d25133ab086208656a562f",
+        "pattern_data": [
+          [
+            "hello"
+          ],
+          [
+            "world"
+          ]
+        ],
+        "length": 2,
+        "frequency": 1,
+        "emotives": [],
+        "metadata": {},
+        "retired": false
+      }
+    },
+    "prediction": {
+      "title": "Predictions after observing hello alone",
+      "answer": {
+        "predictions": [
+          {
+            "type": "prototypical",
+            "name": "7d0678ba6305341ce0d25133ab086208656a562f",
+            "frequency": 1,
+            "emotives": {},
+            "matches": [
+              "hello"
+            ],
+            "past": [],
+            "present": [
+              [
+                "hello"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              []
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [],
+            "potential": 14.793040490088712,
+            "evidence": 0.5,
+            "similarity": 0.6666666666666666,
+            "fragmentation": 0.0,
+            "snr": 1.0,
+            "confluence": 2.0,
+            "predictive_information": 1.0,
+            "sequence": [
+              [
+                "hello"
+              ],
+              [
+                "world"
+              ]
+            ],
+            "future": [
+              [
+                "world"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 1.0,
+            "onset_alignment": 1.0,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 1.0,
+            "bayesian_likelihood": 0.925999418556223,
+            "good_odds": 0.925999418556223,
+            "bayesian_posterior": 0.6551724137931034,
+            "entropy": 1.0,
+            "normalized_entropy": 1.0,
+            "global_normalized_entropy": 0.0,
+            "itfdf_similarity": 1.0,
+            "tfidf_score": 0.5
+          }
+        ],
+        "future_potentials": [
+          {
+            "next_event": [
+              "world"
+            ],
+            "probability": 1.0,
+            "supporting_patterns": 1
+          }
+        ],
+        "chance_posterior": 0.3448275862068966,
+        "ends_here": 0.0,
+        "session_id": "session-190e74fd641947e98ed6fb7d5e3e66ef-1796672453891",
+        "processor_id": null,
+        "count": 1,
+        "time": null,
+        "unique_id": null
+      }
+    }
+  },
+  "metrics": [
+    {
+      "name": "predictions_returned",
+      "value": 1
+    },
+    {
+      "name": "top_prediction_next_event",
+      "value": "world"
+    },
+    {
+      "name": "vote_next_event",
+      "value": "world",
+      "probability": 1.0
+    }
+  ],
+  "tables": {},
+  "calls": {
+    "total": 12,
+    "by_kind": {
+      "clear_all": 1,
+      "close_session": 1,
+      "create_session": 1,
+      "learn": 1,
+      "observe": 3,
+      "pattern": 1,
+      "pattern_count": 1,
+      "predictions": 1,
+      "stm": 2
+    },
+    "elapsed_ms": {
+      "clear_all": 96.4,
+      "close_session": 6.5,
+      "create_session": 8.8,
+      "learn": 17.3,
+      "observe": 36.0,
+      "pattern": 11.5,
+      "pattern_count": 8.5,
+      "predictions": 13.0,
+      "stm": 5.8
+    }
+  },
+  "fingerprint": "d2b5c758ac78842317d47640e3065ea33e8a7112d6ceacf3031972c86a4cb4b3",
+  "section_fingerprints": {
+    "dataset": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "config": "18cf4d5bb2672d12d8ee3d8222a73373e8e9999175184a0ac70903995efd526d",
+    "beats": "8a1cc36edfaecb51a7634b36e19b68105893cfe12436fa633b008f0b5f29ce6e",
+    "metrics": "f320c9574bfc5f71077e3aa84f0c227d728c1f65e40fe1e9ffe1e5593101458e",
+    "tables": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  }
+}
