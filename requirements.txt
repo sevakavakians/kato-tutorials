@@ -7,4 +7,4 @@ scikit-learn==1.9.1
 matplotlib==3.11.2
 ipykernel==7.4.0
 # Predictor Operating Characteristic chart, pinned to a commit.
-poc-chart @ git+https://github.com/sevakavakians/poc-chart.git@1060b0db544e4679412a4efe9b2694b324c4cf0a
+poc-chart @ git+https://github.com/sevakavakians/poc-chart.git@b73680f02b3371d943fe1e9953be328c879492aa
