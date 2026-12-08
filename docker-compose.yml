@@ -15,7 +15,7 @@ name: kato-tutorials
 
 services:
   kato:
-    image: ghcr.io/sevakavakians/kato:7.2.1
+    image: ghcr.io/sevakavakians/kato:8.1.0
     environment:
       - SERVICE_NAME=kato
       - CLICKHOUSE_HOST=clickhouse
