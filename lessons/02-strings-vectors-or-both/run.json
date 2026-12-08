@@ -1,8 +1,8 @@
 {
   "schema": "kato-tutorials.run/1",
   "lesson": "02-strings-vectors-or-both",
-  "started_at": "2026-12-08T00:41:47+00:00",
-  "finished_at": "2026-12-08T01:01:46+00:00",
+  "started_at": "2026-12-08T01:03:20+00:00",
+  "finished_at": "2026-12-08T01:24:42+00:00",
   "environment": {
     "kato_version_reported": "8.1.0",
     "kato_image_pinned": "ghcr.io/sevakavakians/kato:8.1.0",
@@ -1847,19 +1847,19 @@
       "retire": 3
     },
     "elapsed_ms": {
-      "clear_all": 11156.3,
-      "clear_stm": 65897.3,
-      "close_session": 46.0,
-      "configure": 634.6,
-      "create_session": 53.7,
-      "finalize_training": 3867.9,
-      "learn_pattern": 821838.5,
-      "observe": 152341.2,
-      "pattern": 74.2,
-      "pattern_count": 84.0,
-      "predictions": 124375.9,
-      "purge": 5059.3,
-      "retire": 17.1
+      "clear_all": 13699.1,
+      "clear_stm": 73618.8,
+      "close_session": 42.5,
+      "configure": 716.4,
+      "create_session": 65.7,
+      "finalize_training": 4183.9,
+      "learn_pattern": 857287.4,
+      "observe": 171886.3,
+      "pattern": 79.2,
+      "pattern_count": 97.5,
+      "predictions": 142221.3,
+      "purge": 4493.9,
+      "retire": 20.3
     }
   },
   "fingerprint": "49620caafa40345c65047113590b39c3b25740ae1a7eee43e890f2bd62a1a6d1",
