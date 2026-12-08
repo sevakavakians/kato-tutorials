@@ -2,7 +2,7 @@
 
 These files configure the stores behind KATO in the lesson stack (`../docker-compose.yml`).
 
-`clickhouse/init.sql`, `clickhouse/users.xml`, `clickhouse/logging.xml` and `redis.conf` are copied unchanged from [sevakavakians/kato](https://github.com/sevakavakians/kato) at tag `v7.2.1` (`deployment/config/clickhouse/` and `config/redis.conf`), the release the stack pins. When the KATO pin moves, copy them again from the new tag.
+`clickhouse/init.sql`, `clickhouse/users.xml`, `clickhouse/logging.xml` and `redis.conf` are copied unchanged from [sevakavakians/kato](https://github.com/sevakavakians/kato) at tag `v8.1.0` (`deployment/config/clickhouse/` and `config/redis.conf`), the release the stack pins. They are byte-identical at `v7.2.1`, the release the stack pinned before. When the KATO pin moves, copy them again from the new tag.
 
 The lesson stack differs from KATO's own deployment file in four ways, all set in `docker-compose.yml`:
 

@@ -1,0 +1,1873 @@
+{
+  "schema": "kato-tutorials.run/1",
+  "lesson": "02-strings-vectors-or-both",
+  "started_at": "2026-12-08T01:03:20+00:00",
+  "finished_at": "2026-12-08T01:24:42+00:00",
+  "environment": {
+    "kato_version_reported": "8.1.0",
+    "kato_image_pinned": "ghcr.io/sevakavakians/kato:8.1.0",
+    "python": "3.13.18",
+    "packages": {
+      "requests": "2.34.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "poc-chart": "0.1.0",
+      "kato-tutorials": "0.1.0"
+    }
+  },
+  "dataset": {
+    "name": "Palmer Penguins (penguins.csv from the palmerpenguins package)",
+    "license": "CC0-1.0",
+    "sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
+    "rows_in_file": 344,
+    "rows_used": 342
+  },
+  "config": {
+    "split": {
+      "test_size": 0.3,
+      "random_state": 42,
+      "stratify": "species"
+    },
+    "validation_split": {
+      "test_size": 0.3,
+      "random_state": 7,
+      "stratify": "species"
+    },
+    "first_pass_bins": {
+      "bill_length_mm": 2,
+      "bill_depth_mm": 1,
+      "flipper_length_mm": 5,
+      "body_mass_g": 250
+    },
+    "chosen": {
+      "strings_bin_factor": 4.0,
+      "strings_bins": {
+        "bill_length_mm": 8.0,
+        "bill_depth_mm": 4.0,
+        "flipper_length_mm": 20.0,
+        "body_mass_g": 1000.0
+      },
+      "vector_search_limit_vector": 5,
+      "vector_search_limit_both": 5
+    },
+    "vector_scale": {
+      "mean": {
+        "bill_length_mm": 44.09539748953975,
+        "bill_depth_mm": 17.137238493723853,
+        "flipper_length_mm": 201.02510460251045,
+        "body_mass_g": 4223.326359832636
+      },
+      "standard_deviation": {
+        "bill_length_mm": 5.5825150717407075,
+        "bill_depth_mm": 2.0539146650445623,
+        "flipper_length_mm": 13.909951907495737,
+        "body_mass_g": 789.3409668510171
+      },
+      "decimals": 4
+    },
+    "sessions": {
+      "strings": {
+        "node_id": "lesson02_strings",
+        "max_pattern_length": 0,
+        "persistence": 5,
+        "recall_threshold": 0.1,
+        "indexer_type": "VI",
+        "vector_event_mode": "neighbors_plus_self",
+        "vector_search_limit": 3,
+        "return_vector_search_results": true,
+        "max_predictions": 10,
+        "sort_symbols": true,
+        "process_predictions": true,
+        "use_token_matching": true,
+        "fuzzy_token_threshold": 0.0,
+        "stm_mode": "CLEAR",
+        "rank_sort_algo": "potential",
+        "filter_pipeline": [],
+        "jaccard_threshold": 0.3,
+        "jaccard_min_overlap": 2,
+        "minhash_threshold": 0.7,
+        "minhash_bands": 20,
+        "minhash_rows": 5,
+        "minhash_num_hashes": 100,
+        "bloom_false_positive_rate": 0.01,
+        "max_candidates_per_stage": 100000,
+        "enable_filter_metrics": true
+      },
+      "vector": {
+        "node_id": "lesson02_vector",
+        "max_pattern_length": 0,
+        "persistence": 5,
+        "recall_threshold": 0.1,
+        "indexer_type": "VI",
+        "vector_event_mode": "neighbors_plus_self",
+        "vector_search_limit": 5,
+        "return_vector_search_results": true,
+        "max_predictions": 10,
+        "sort_symbols": true,
+        "process_predictions": true,
+        "use_token_matching": true,
+        "fuzzy_token_threshold": 0.0,
+        "stm_mode": "CLEAR",
+        "rank_sort_algo": "potential",
+        "filter_pipeline": [],
+        "jaccard_threshold": 0.3,
+        "jaccard_min_overlap": 2,
+        "minhash_threshold": 0.7,
+        "minhash_bands": 20,
+        "minhash_rows": 5,
+        "minhash_num_hashes": 100,
+        "bloom_false_positive_rate": 0.01,
+        "max_candidates_per_stage": 100000,
+        "enable_filter_metrics": true
+      },
+      "both": {
+        "node_id": "lesson02_both",
+        "max_pattern_length": 0,
+        "persistence": 5,
+        "recall_threshold": 0.1,
+        "indexer_type": "VI",
+        "vector_event_mode": "neighbors_plus_self",
+        "vector_search_limit": 5,
+        "return_vector_search_results": true,
+        "max_predictions": 10,
+        "sort_symbols": true,
+        "process_predictions": true,
+        "use_token_matching": true,
+        "fuzzy_token_threshold": 0.0,
+        "stm_mode": "CLEAR",
+        "rank_sort_algo": "potential",
+        "filter_pipeline": [],
+        "jaccard_threshold": 0.3,
+        "jaccard_min_overlap": 2,
+        "minhash_threshold": 0.7,
+        "minhash_bands": 20,
+        "minhash_rows": 5,
+        "minhash_num_hashes": 100,
+        "bloom_false_positive_rate": 0.01,
+        "max_candidates_per_stage": 100000,
+        "enable_filter_metrics": true
+      }
+    }
+  },
+  "beats": {
+    "two_ways": {
+      "title": "One penguin as symbols and as a vector",
+      "penguin_id": 132,
+      "as_symbols": [
+        "island|Torgersen",
+        "sex|male",
+        "bill_length_mm|42",
+        "bill_depth_mm|19",
+        "flipper_length_mm|195",
+        "body_mass_g|3500"
+      ],
+      "as_vector": [
+        -0.1783,
+        1.0043,
+        -0.2894,
+        -0.9164
+      ],
+      "learned_penguin_ids": [
+        113,
+        11,
+        165,
+        62,
+        10
+      ],
+      "vector_search": {
+        "query_vctr_id": "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529",
+        "requested_limit": 3,
+        "search_performed": true,
+        "metric": "euclidean",
+        "score_direction": "lower_is_better",
+        "matches": [
+          {
+            "vctr_id": "VCTR|ce2054e68a6f2b8b36add30fa516115abbfcfa8b",
+            "rank": 1,
+            "raw_score": 1.0636716,
+            "source": "vector_index"
+          },
+          {
+            "vctr_id": "VCTR|4ac8c572327e7903fc8d36014b78a3eb0077d7fe",
+            "rank": 2,
+            "raw_score": 1.1966664,
+            "source": "vector_index"
+          },
+          {
+            "vctr_id": "VCTR|1ae607a8fe9f4836e1f49e1f3f24d2325f3c3ff5",
+            "rank": 3,
+            "raw_score": 1.5101279,
+            "source": "vector_index"
+          },
+          {
+            "vctr_id": "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529",
+            "rank": 4,
+            "raw_score": null,
+            "source": "self_appended"
+          }
+        ]
+      },
+      "stm": [
+        [
+          "VCTR|1ae607a8fe9f4836e1f49e1f3f24d2325f3c3ff5",
+          "VCTR|4ac8c572327e7903fc8d36014b78a3eb0077d7fe",
+          "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529",
+          "VCTR|ce2054e68a6f2b8b36add30fa516115abbfcfa8b"
+        ]
+      ],
+      "owners": {
+        "VCTR|ce2054e68a6f2b8b36add30fa516115abbfcfa8b": 113,
+        "VCTR|2510163d939e900dcf04300be7673e32b3c6d84a": 11,
+        "VCTR|4c3c047faedcf6876b07dbbc7159228693c7c07f": 165,
+        "VCTR|1ae607a8fe9f4836e1f49e1f3f24d2325f3c3ff5": 62,
+        "VCTR|4ac8c572327e7903fc8d36014b78a3eb0077d7fe": 10
+      }
+    },
+    "what_a_match_says": {
+      "title": "The first test penguin's top prediction under each input",
+      "penguin_id": 132,
+      "true_species": "Adelie",
+      "by_input": {
+        "strings": {
+          "prediction": {
+            "type": "prototypical",
+            "name": "b799791b9c648c0dd5e076b8012b6a1ee9490a03",
+            "frequency": 2,
+            "emotives": {},
+            "matches": [
+              "bill_depth_mm|16",
+              "bill_length_mm|40",
+              "body_mass_g|3000",
+              "flipper_length_mm|180",
+              "island|Torgersen"
+            ],
+            "past": [],
+            "present": [
+              [
+                "bill_depth_mm|16",
+                "bill_length_mm|40",
+                "body_mass_g|3000",
+                "flipper_length_mm|180",
+                "island|Torgersen",
+                "sex|female"
+              ]
+            ],
+            "missing": [
+              [
+                "sex|female"
+              ]
+            ],
+            "extras": [
+              [
+                "sex|male"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "sex|female",
+              "sex|male"
+            ],
+            "potential": 20.93480623688905,
+            "evidence": 0.7142857142857143,
+            "similarity": 0.7692307692307693,
+            "fragmentation": 0.0,
+            "snr": 0.8181818181818182,
+            "confluence": 21.704578816240197,
+            "predictive_information": 1.3642035307621998,
+            "sequence": [
+              [
+                "bill_depth_mm|16",
+                "bill_length_mm|40",
+                "body_mass_g|3000",
+                "flipper_length_mm|180",
+                "island|Torgersen",
+                "sex|female"
+              ],
+              [
+                "species|Adelie"
+              ]
+            ],
+            "future": [
+              [
+                "species|Adelie"
+              ]
+            ],
+            "confidence": 0.8333333333333334,
+            "event_cohesion": 0.8333333333333334,
+            "onset_alignment": 0.8333333333333334,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.008368200836820083,
+            "bayesian_likelihood": 11.733609166232887,
+            "good_odds": 4.832742358252138,
+            "bayesian_posterior": 0.1420803886763195,
+            "entropy": 2.807354922057604,
+            "normalized_entropy": 0.6122961576274709,
+            "global_normalized_entropy": 0.7412633598607484,
+            "itfdf_similarity": 0.9985168054983594,
+            "tfidf_score": 0.31576549611013366
+          },
+          "source_penguin_ids": [
+            13,
+            77
+          ],
+          "matched": [
+            {
+              "symbol": "bill_depth_mm|16",
+              "penguin_id": null
+            },
+            {
+              "symbol": "bill_length_mm|40",
+              "penguin_id": null
+            },
+            {
+              "symbol": "body_mass_g|3000",
+              "penguin_id": null
+            },
+            {
+              "symbol": "flipper_length_mm|180",
+              "penguin_id": null
+            },
+            {
+              "symbol": "island|Torgersen",
+              "penguin_id": null
+            }
+          ]
+        },
+        "vector": {
+          "prediction": {
+            "type": "prototypical",
+            "name": "d0db392a81c27b2dc2a352f712d6c3eb62141d95",
+            "frequency": 1,
+            "emotives": {},
+            "matches": [
+              "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
+              "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
+              "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23"
+            ],
+            "past": [],
+            "present": [
+              [
+                "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
+                "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
+                "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4",
+                "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
+                "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
+                "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23"
+              ]
+            ],
+            "missing": [
+              [
+                "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
+                "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
+                "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4"
+              ]
+            ],
+            "extras": [
+              [
+                "VCTR|65292d7691afa98de667317d6fb91b8c420f431a",
+                "VCTR|6d3cd41b9ae7cdcc25f9be64444542df413fb8ce",
+                "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
+              "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
+              "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4",
+              "VCTR|65292d7691afa98de667317d6fb91b8c420f431a",
+              "VCTR|6d3cd41b9ae7cdcc25f9be64444542df413fb8ce",
+              "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529"
+            ],
+            "potential": 10.99001544937575,
+            "evidence": 0.42857142857142855,
+            "similarity": 0.46153846153846156,
+            "fragmentation": 2.0,
+            "snr": 0.3333333333333333,
+            "confluence": 45.523565260260185,
+            "predictive_information": 1.6588751573643967,
+            "sequence": [
+              [
+                "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
+                "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
+                "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4",
+                "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
+                "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
+                "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23"
+              ],
+              [
+                "species|Adelie"
+              ]
+            ],
+            "future": [
+              [
+                "species|Adelie"
+              ]
+            ],
+            "confidence": 0.5,
+            "event_cohesion": 0.5,
+            "onset_alignment": 0.5,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0041841004184100415,
+            "bayesian_likelihood": -3.9747760347767738,
+            "good_odds": -11.875642842757522,
+            "bayesian_posterior": 0.0002660478190550154,
+            "entropy": 2.807354922057604,
+            "normalized_entropy": 0.3545148890617539,
+            "global_normalized_entropy": 0.18282980812884098,
+            "itfdf_similarity": 0.9938365599005836,
+            "tfidf_score": 0.8339571772170595
+          },
+          "source_penguin_ids": [
+            126
+          ],
+          "matched": [
+            {
+              "symbol": "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
+              "penguin_id": 124
+            },
+            {
+              "symbol": "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
+              "penguin_id": 80
+            },
+            {
+              "symbol": "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23",
+              "penguin_id": 58
+            }
+          ]
+        },
+        "both": {
+          "prediction": {
+            "type": "prototypical",
+            "name": "f105b8f634a74392352b77bb88e0f4da096cf041",
+            "frequency": 1,
+            "emotives": {},
+            "matches": [
+              "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
+              "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
+              "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23",
+              "island|Torgersen",
+              "sex|male"
+            ],
+            "past": [],
+            "present": [
+              [
+                "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
+                "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
+                "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4",
+                "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
+                "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
+                "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23",
+                "island|Torgersen",
+                "sex|male"
+              ]
+            ],
+            "missing": [
+              [
+                "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
+                "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
+                "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4"
+              ]
+            ],
+            "extras": [
+              [
+                "VCTR|65292d7691afa98de667317d6fb91b8c420f431a",
+                "VCTR|6d3cd41b9ae7cdcc25f9be64444542df413fb8ce",
+                "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
+              "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
+              "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4",
+              "VCTR|65292d7691afa98de667317d6fb91b8c420f431a",
+              "VCTR|6d3cd41b9ae7cdcc25f9be64444542df413fb8ce",
+              "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529"
+            ],
+            "potential": 15.436758570633383,
+            "evidence": 0.5555555555555556,
+            "similarity": 0.5882352941176471,
+            "fragmentation": 2.0,
+            "snr": 0.5384615384615384,
+            "confluence": 58.0898910587579,
+            "predictive_information": 3.4592721594658653,
+            "sequence": [
+              [
+                "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
+                "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
+                "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4",
+                "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
+                "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
+                "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23",
+                "island|Torgersen",
+                "sex|male"
+              ],
+              [
+                "species|Adelie"
+              ]
+            ],
+            "future": [
+              [
+                "species|Adelie"
+              ]
+            ],
+            "confidence": 0.625,
+            "event_cohesion": 0.625,
+            "onset_alignment": 0.625,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0041841004184100415,
+            "bayesian_likelihood": 6.997910906363593,
+            "good_odds": -0.9029559016171556,
+            "bayesian_posterior": 0.3484372171469851,
+            "entropy": 3.169925001442312,
+            "normalized_entropy": 0.3988146129994952,
+            "global_normalized_entropy": 0.2966932683258157,
+            "itfdf_similarity": 0.9999480973126936,
+            "tfidf_score": 0.5751706136116862
+          },
+          "source_penguin_ids": [
+            126
+          ],
+          "matched": [
+            {
+              "symbol": "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
+              "penguin_id": 124
+            },
+            {
+              "symbol": "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
+              "penguin_id": 80
+            },
+            {
+              "symbol": "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23",
+              "penguin_id": 58
+            },
+            {
+              "symbol": "island|Torgersen",
+              "penguin_id": null
+            },
+            {
+              "symbol": "sex|male",
+              "penguin_id": null
+            }
+          ]
+        }
+      }
+    },
+    "stranger": {
+      "title": "The 30 kg bird, as strings, as a vector, and as both",
+      "stranger": {
+        "penguin_id": 0,
+        "species": "?",
+        "island": "Ross",
+        "sex": null,
+        "bill_length_mm": 90.0,
+        "bill_depth_mm": 40.0,
+        "flipper_length_mm": 350.0,
+        "body_mass_g": 30000.0
+      },
+      "by_input": {
+        "strings": {
+          "observed": [
+            "island|Ross",
+            "bill_length_mm|88",
+            "bill_depth_mm|40",
+            "flipper_length_mm|340",
+            "body_mass_g|30000"
+          ],
+          "predictions": 0,
+          "future_potentials": [],
+          "chance_posterior": 1.0,
+          "top": null,
+          "vector_search": null,
+          "nearest": null
+        },
+        "vector": {
+          "observed": {
+            "vectors": [
+              [
+                8.2229,
+                11.1313,
+                10.71,
+                32.6559
+              ]
+            ]
+          },
+          "predictions": 10,
+          "future_potentials": [
+            {
+              "next_event": [
+                "species|Gentoo"
+              ],
+              "probability": 1.0,
+              "supporting_patterns": 11
+            }
+          ],
+          "chance_posterior": 0.9894673055945106,
+          "top": {
+            "type": "prototypical",
+            "name": "a55a0ef24531f2e58f7ffc2a6c7c25dfcba11fb9",
+            "frequency": 1,
+            "emotives": {},
+            "matches": [
+              "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
+              "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
+              "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185"
+            ],
+            "past": [],
+            "present": [
+              [
+                "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
+                "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
+                "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
+                "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
+                "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2",
+                "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185"
+              ]
+            ],
+            "missing": [
+              [
+                "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
+                "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
+                "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2"
+              ]
+            ],
+            "extras": [
+              [
+                "VCTR|0127216c40ee5c7ec63dbd05eed3e9f6f0166d03",
+                "VCTR|d46d886ba506eae94e39aeaa3c53f1ce9b487a59",
+                "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
+              "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
+              "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2",
+              "VCTR|0127216c40ee5c7ec63dbd05eed3e9f6f0166d03",
+              "VCTR|d46d886ba506eae94e39aeaa3c53f1ce9b487a59",
+              "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f"
+            ],
+            "potential": 11.941008317340792,
+            "evidence": 0.42857142857142855,
+            "similarity": 0.46153846153846156,
+            "fragmentation": 2.0,
+            "snr": 0.3333333333333333,
+            "confluence": 46.04761338145772,
+            "predictive_information": 3.3789344434622093,
+            "sequence": [
+              [
+                "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
+                "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
+                "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
+                "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
+                "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2",
+                "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185"
+              ],
+              [
+                "species|Gentoo"
+              ]
+            ],
+            "future": [
+              [
+                "species|Gentoo"
+              ]
+            ],
+            "confidence": 0.5,
+            "event_cohesion": 0.5,
+            "onset_alignment": 0.5,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0041841004184100415,
+            "bayesian_likelihood": 1.347152060110588,
+            "good_odds": -6.553714747870161,
+            "bayesian_posterior": 0.010532627534662924,
+            "entropy": 2.807354922057604,
+            "normalized_entropy": 0.3545148890617539,
+            "global_normalized_entropy": 0.179011297618619,
+            "itfdf_similarity": 0.940765238922125,
+            "tfidf_score": 0.844652036833336
+          },
+          "vector_search": {
+            "query_vctr_id": "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f",
+            "requested_limit": 5,
+            "search_performed": true,
+            "metric": "euclidean",
+            "score_direction": "lower_is_better",
+            "matches": [
+              {
+                "vctr_id": "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
+                "rank": 1,
+                "raw_score": 33.913048,
+                "source": "vector_index"
+              },
+              {
+                "vctr_id": "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185",
+                "rank": 2,
+                "raw_score": 34.439903,
+                "source": "vector_index"
+              },
+              {
+                "vctr_id": "VCTR|0127216c40ee5c7ec63dbd05eed3e9f6f0166d03",
+                "rank": 3,
+                "raw_score": 34.44874,
+                "source": "vector_index"
+              },
+              {
+                "vctr_id": "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
+                "rank": 4,
+                "raw_score": 34.54733,
+                "source": "vector_index"
+              },
+              {
+                "vctr_id": "VCTR|d46d886ba506eae94e39aeaa3c53f1ce9b487a59",
+                "rank": 5,
+                "raw_score": 34.547478,
+                "source": "vector_index"
+              },
+              {
+                "vctr_id": "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f",
+                "rank": 6,
+                "raw_score": null,
+                "source": "self_appended"
+              }
+            ]
+          },
+          "nearest": 33.913048
+        },
+        "both": {
+          "observed": {
+            "strings": [
+              "island|Ross"
+            ],
+            "vectors": [
+              [
+                8.2229,
+                11.1313,
+                10.71,
+                32.6559
+              ]
+            ]
+          },
+          "predictions": 10,
+          "future_potentials": [
+            {
+              "next_event": [
+                "species|Gentoo"
+              ],
+              "probability": 0.9999999999999998,
+              "supporting_patterns": 11
+            }
+          ],
+          "chance_posterior": 0.9999971788157959,
+          "top": {
+            "type": "prototypical",
+            "name": "31629da9871090572b5d1a31eb73f46fd41e9b01",
+            "frequency": 1,
+            "emotives": {},
+            "matches": [
+              "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
+              "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
+              "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185"
+            ],
+            "past": [],
+            "present": [
+              [
+                "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
+                "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
+                "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
+                "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
+                "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2",
+                "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185",
+                "island|Biscoe",
+                "sex|male"
+              ]
+            ],
+            "missing": [
+              [
+                "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
+                "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
+                "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2",
+                "island|Biscoe",
+                "sex|male"
+              ]
+            ],
+            "extras": [
+              [
+                "VCTR|0127216c40ee5c7ec63dbd05eed3e9f6f0166d03",
+                "VCTR|d46d886ba506eae94e39aeaa3c53f1ce9b487a59",
+                "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f",
+                "island|Ross"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
+              "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
+              "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2",
+              "island|Biscoe",
+              "sex|male",
+              "VCTR|0127216c40ee5c7ec63dbd05eed3e9f6f0166d03",
+              "VCTR|d46d886ba506eae94e39aeaa3c53f1ce9b487a59",
+              "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f",
+              "island|Ross"
+            ],
+            "potential": 11.477666062261585,
+            "evidence": 0.3333333333333333,
+            "similarity": 0.375,
+            "fragmentation": 2.0,
+            "snr": 0.2,
+            "confluence": 56.95097416723302,
+            "predictive_information": 3.5381636632809483,
+            "sequence": [
+              [
+                "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
+                "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
+                "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
+                "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
+                "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2",
+                "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185",
+                "island|Biscoe",
+                "sex|male"
+              ],
+              [
+                "species|Gentoo"
+              ]
+            ],
+            "future": [
+              [
+                "species|Gentoo"
+              ]
+            ],
+            "confidence": 0.375,
+            "event_cohesion": 0.42857142857142855,
+            "onset_alignment": 0.42857142857142855,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0041841004184100415,
+            "bayesian_likelihood": -10.534403953699147,
+            "good_odds": -18.435270761679895,
+            "bayesian_posterior": 2.821170262188239e-06,
+            "entropy": 3.169925001442312,
+            "normalized_entropy": 0.3988146129994952,
+            "global_normalized_entropy": 0.30522558816122514,
+            "itfdf_similarity": 0.9136167840148597,
+            "tfidf_score": 0.5611099112471815
+          },
+          "vector_search": {
+            "query_vctr_id": "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f",
+            "requested_limit": 5,
+            "search_performed": true,
+            "metric": "euclidean",
+            "score_direction": "lower_is_better",
+            "matches": [
+              {
+                "vctr_id": "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
+                "rank": 1,
+                "raw_score": 33.913048,
+                "source": "vector_index"
+              },
+              {
+                "vctr_id": "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185",
+                "rank": 2,
+                "raw_score": 34.439903,
+                "source": "vector_index"
+              },
+              {
+                "vctr_id": "VCTR|0127216c40ee5c7ec63dbd05eed3e9f6f0166d03",
+                "rank": 3,
+                "raw_score": 34.44874,
+                "source": "vector_index"
+              },
+              {
+                "vctr_id": "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
+                "rank": 4,
+                "raw_score": 34.54733,
+                "source": "vector_index"
+              },
+              {
+                "vctr_id": "VCTR|d46d886ba506eae94e39aeaa3c53f1ce9b487a59",
+                "rank": 5,
+                "raw_score": 34.547478,
+                "source": "vector_index"
+              },
+              {
+                "vctr_id": "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f",
+                "rank": 6,
+                "raw_score": null,
+                "source": "self_appended"
+              }
+            ]
+          },
+          "nearest": 33.913048
+        },
+        "logreg": {
+          "answer": "Gentoo",
+          "probabilities": {
+            "Adelie": 0.0,
+            "Chinstrap": 0.0,
+            "Gentoo": 1.0
+          }
+        },
+        "knn": {
+          "answer": "Gentoo",
+          "probabilities": {
+            "Adelie": 0.0,
+            "Chinstrap": 0.0,
+            "Gentoo": 1.0
+          }
+        }
+      },
+      "heaviest_in_data_g": 6300.0
+    },
+    "i_dont_know_again": {
+      "title": "The nearest stored vector: test penguins, the stranger, and the cutoff",
+      "cutoff": 1.602487,
+      "test_nearest": {
+        "vector": {
+          "min": 0.10900123,
+          "median": 0.3409164,
+          "max": 0.8355467
+        },
+        "both": {
+          "min": 0.10900123,
+          "median": 0.3409164,
+          "max": 0.8355467
+        }
+      },
+      "test_distances": {
+        "vector": [
+          0.6612769,
+          0.29090005,
+          0.5137936,
+          0.17788032,
+          0.38517246,
+          0.37577003,
+          0.31834772,
+          0.3318161,
+          0.4164333,
+          0.28863317,
+          0.33574092,
+          0.3649861,
+          0.6460213,
+          0.10900123,
+          0.2144417,
+          0.20159808,
+          0.44841644,
+          0.35391557,
+          0.2601125,
+          0.27652162,
+          0.2646674,
+          0.33268726,
+          0.24233134,
+          0.17149122,
+          0.39241192,
+          0.28822064,
+          0.21572784,
+          0.35437253,
+          0.5431668,
+          0.31072387,
+          0.24970111,
+          0.413136,
+          0.325153,
+          0.36463296,
+          0.20637168,
+          0.35930115,
+          0.23991255,
+          0.40606666,
+          0.30023164,
+          0.29777595,
+          0.5955205,
+          0.19498754,
+          0.46626565,
+          0.14821352,
+          0.4201819,
+          0.258366,
+          0.22356671,
+          0.2460187,
+          0.2532415,
+          0.6057595,
+          0.3578029,
+          0.29224277,
+          0.18277143,
+          0.4776704,
+          0.5605533,
+          0.3738974,
+          0.322813,
+          0.21848966,
+          0.54519486,
+          0.2496249,
+          0.3492283,
+          0.39209613,
+          0.1888454,
+          0.4847954,
+          0.3295632,
+          0.80033493,
+          0.42639485,
+          0.49783304,
+          0.59705955,
+          0.34819907,
+          0.29738915,
+          0.29341158,
+          0.12466615,
+          0.40557528,
+          0.17487304,
+          0.6974855,
+          0.29899567,
+          0.21464981,
+          0.45410234,
+          0.36291564,
+          0.3848761,
+          0.1731015,
+          0.45181632,
+          0.27400017,
+          0.3409164,
+          0.2016693,
+          0.8355467,
+          0.5654787,
+          0.22118987,
+          0.37389484,
+          0.23151031,
+          0.43908322,
+          0.48960444,
+          0.5654394,
+          0.5788817,
+          0.3923225,
+          0.8213049,
+          0.19621405,
+          0.46882334,
+          0.23733194,
+          0.4923067,
+          0.5445233,
+          0.3005702
+        ],
+        "both": [
+          0.6612769,
+          0.29090005,
+          0.5137936,
+          0.17788032,
+          0.38517246,
+          0.37577003,
+          0.31834772,
+          0.3318161,
+          0.4164333,
+          0.28863317,
+          0.33574092,
+          0.3649861,
+          0.6460213,
+          0.10900123,
+          0.2144417,
+          0.20159808,
+          0.44841644,
+          0.35391557,
+          0.2601125,
+          0.27652162,
+          0.2646674,
+          0.33268726,
+          0.24233134,
+          0.17149122,
+          0.39241192,
+          0.28822064,
+          0.21572784,
+          0.35437253,
+          0.5431668,
+          0.31072387,
+          0.24970111,
+          0.413136,
+          0.325153,
+          0.36463296,
+          0.20637168,
+          0.35930115,
+          0.23991255,
+          0.40606666,
+          0.30023164,
+          0.29777595,
+          0.5955205,
+          0.19498754,
+          0.46626565,
+          0.14821352,
+          0.4201819,
+          0.258366,
+          0.22356671,
+          0.2460187,
+          0.2532415,
+          0.6057595,
+          0.3578029,
+          0.29224277,
+          0.18277143,
+          0.4776704,
+          0.5605533,
+          0.3738974,
+          0.322813,
+          0.21848966,
+          0.54519486,
+          0.2496249,
+          0.3492283,
+          0.39209613,
+          0.1888454,
+          0.4847954,
+          0.3295632,
+          0.80033493,
+          0.42639485,
+          0.49783304,
+          0.59705955,
+          0.34819907,
+          0.29738915,
+          0.29341158,
+          0.12466615,
+          0.40557528,
+          0.17487304,
+          0.6974855,
+          0.29899567,
+          0.21464981,
+          0.45410234,
+          0.36291564,
+          0.3848761,
+          0.1731015,
+          0.45181632,
+          0.27400017,
+          0.3409164,
+          0.2016693,
+          0.8355467,
+          0.5654787,
+          0.22118987,
+          0.37389484,
+          0.23151031,
+          0.43908322,
+          0.48960444,
+          0.5654394,
+          0.5788817,
+          0.3923225,
+          0.8213049,
+          0.19621405,
+          0.46882334,
+          0.23733194,
+          0.4923067,
+          0.5445233,
+          0.3005702
+        ]
+      },
+      "stranger_nearest": 33.913048,
+      "declined_penguin_ids": []
+    },
+    "bad_vector_record": {
+      "title": "A bad vector record flips one answer",
+      "pattern_name": "PTRN|6725da806391dbad02ed60ea1dbcab12530f1d25",
+      "penguin_id": 132,
+      "true_species": "Adelie",
+      "answer": {
+        "top": "species|Chinstrap",
+        "vote": "species|Chinstrap",
+        "vote_probability": 0.9999799856517438
+      },
+      "nearest": {
+        "vctr_id": "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529",
+        "rank": 1,
+        "raw_score": 0.0,
+        "source": "vector_index"
+      },
+      "changed_penguin_ids": [
+        132
+      ],
+      "pattern": {
+        "name": "PTRN|6725da806391dbad02ed60ea1dbcab12530f1d25",
+        "pattern_data": [
+          [
+            "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
+            "VCTR|65292d7691afa98de667317d6fb91b8c420f431a",
+            "VCTR|6d3cd41b9ae7cdcc25f9be64444542df413fb8ce",
+            "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
+            "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529",
+            "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23"
+          ],
+          [
+            "species|Chinstrap"
+          ]
+        ],
+        "length": 7,
+        "frequency": 1,
+        "emotives": [],
+        "metadata": {
+          "source": [
+            "field entry E-1042"
+          ]
+        },
+        "retired": false
+      }
+    },
+    "purge_vector": {
+      "title": "Retire, then purge: the knowledge base is what it was",
+      "purge": {
+        "status": "completed",
+        "purged": [
+          "6725da806391dbad02ed60ea1dbcab12530f1d25"
+        ],
+        "failed": {}
+      },
+      "identical_responses": 103,
+      "identical_searches": 103,
+      "n": 103,
+      "nearest_after": {
+        "vctr_id": "VCTR|6d3cd41b9ae7cdcc25f9be64444542df413fb8ce",
+        "rank": 1,
+        "raw_score": 0.6612769,
+        "source": "vector_index"
+      }
+    }
+  },
+  "metrics": [
+    {
+      "name": "patterns_learned",
+      "value": {
+        "strings": 66,
+        "vector": 239,
+        "both": 239
+      }
+    },
+    {
+      "name": "vector_responses_identical_when_asked_again",
+      "value": 103,
+      "n": 103
+    },
+    {
+      "name": "learned_from_torgersen",
+      "value": {
+        "Adelie": 36
+      }
+    },
+    {
+      "name": "distance_cutoff",
+      "value": 1.602487,
+      "chosen_on": "validation set, largest distance to the nearest stored vector"
+    },
+    {
+      "name": "self_only_identical_responses_across_orders",
+      "value": 103,
+      "n": 103
+    },
+    {
+      "name": "b_holds_a",
+      "value": true
+    }
+  ],
+  "tables": {
+    "validation": [
+      {
+        "input": "strings",
+        "setting": "bins x0.5",
+        "value": 0.5,
+        "validation accuracy, vote": 0.9444444444444444,
+        "validation accuracy, top": 0.9444444444444444
+      },
+      {
+        "input": "strings",
+        "setting": "bins x1",
+        "value": 1.0,
+        "validation accuracy, vote": 0.9444444444444444,
+        "validation accuracy, top": 0.9583333333333334
+      },
+      {
+        "input": "strings",
+        "setting": "bins x2",
+        "value": 2.0,
+        "validation accuracy, vote": 0.9583333333333334,
+        "validation accuracy, top": 0.9583333333333334
+      },
+      {
+        "input": "strings",
+        "setting": "bins x4",
+        "value": 4.0,
+        "validation accuracy, vote": 0.9861111111111112,
+        "validation accuracy, top": 0.9861111111111112
+      },
+      {
+        "input": "strings",
+        "setting": "bins x8",
+        "value": 8.0,
+        "validation accuracy, vote": 0.9444444444444444,
+        "validation accuracy, top": 0.9444444444444444
+      },
+      {
+        "input": "vector",
+        "setting": "1 neighbors",
+        "value": 1.0,
+        "validation accuracy, vote": 1.0,
+        "validation accuracy, top": 0.9861111111111112
+      },
+      {
+        "input": "vector",
+        "setting": "3 neighbors",
+        "value": 3.0,
+        "validation accuracy, vote": 0.9861111111111112,
+        "validation accuracy, top": 0.9861111111111112
+      },
+      {
+        "input": "vector",
+        "setting": "5 neighbors",
+        "value": 5.0,
+        "validation accuracy, vote": 1.0,
+        "validation accuracy, top": 1.0
+      },
+      {
+        "input": "both",
+        "setting": "1 neighbors",
+        "value": 1.0,
+        "validation accuracy, vote": 0.9305555555555556,
+        "validation accuracy, top": 0.9861111111111112
+      },
+      {
+        "input": "both",
+        "setting": "3 neighbors",
+        "value": 3.0,
+        "validation accuracy, vote": 0.9583333333333334,
+        "validation accuracy, top": 0.9861111111111112
+      },
+      {
+        "input": "both",
+        "setting": "5 neighbors",
+        "value": 5.0,
+        "validation accuracy, vote": 1.0,
+        "validation accuracy, top": 1.0
+      }
+    ],
+    "scorecard_test": [
+      {
+        "model": "KATO, strings, bins x4, top prediction",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 103,
+        "wrong": 0,
+        "coverage": 1.0,
+        "precision_when_answered": 1.0,
+        "accuracy": 1.0
+      },
+      {
+        "model": "KATO, strings, bins x4, KATO's vote",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 102,
+        "wrong": 1,
+        "coverage": 1.0,
+        "precision_when_answered": 0.9902912621359223,
+        "accuracy": 0.9902912621359223
+      },
+      {
+        "model": "KATO, vector, 5 neighbors, top prediction",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 102,
+        "wrong": 1,
+        "coverage": 1.0,
+        "precision_when_answered": 0.9902912621359223,
+        "accuracy": 0.9902912621359223
+      },
+      {
+        "model": "KATO, vector, 5 neighbors, KATO's vote",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 103,
+        "wrong": 0,
+        "coverage": 1.0,
+        "precision_when_answered": 1.0,
+        "accuracy": 1.0
+      },
+      {
+        "model": "KATO, vector + island and sex, 5 neighbors, top prediction",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 102,
+        "wrong": 1,
+        "coverage": 1.0,
+        "precision_when_answered": 0.9902912621359223,
+        "accuracy": 0.9902912621359223
+      },
+      {
+        "model": "KATO, vector + island and sex, 5 neighbors, KATO's vote",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 103,
+        "wrong": 0,
+        "coverage": 1.0,
+        "precision_when_answered": 1.0,
+        "accuracy": 1.0
+      },
+      {
+        "model": "Logistic regression (C=10)",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 103,
+        "wrong": 0,
+        "coverage": 1.0,
+        "precision_when_answered": 1.0,
+        "accuracy": 1.0
+      },
+      {
+        "model": "k-NN (k=9)",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 103,
+        "wrong": 0,
+        "coverage": 1.0,
+        "precision_when_answered": 1.0,
+        "accuracy": 1.0
+      },
+      {
+        "model": "k-NN on KATO's vectors (k=1)",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 100,
+        "wrong": 3,
+        "coverage": 1.0,
+        "precision_when_answered": 0.970873786407767,
+        "accuracy": 0.970873786407767
+      }
+    ],
+    "neighbors_sweep": [
+      {
+        "input": "vector",
+        "neighbors": 1,
+        "chosen on validation": false,
+        "correct, top prediction": 100,
+        "correct, KATO's vote": 100,
+        "coverage": 1.0
+      },
+      {
+        "input": "vector",
+        "neighbors": 3,
+        "chosen on validation": false,
+        "correct, top prediction": 101,
+        "correct, KATO's vote": 102,
+        "coverage": 1.0
+      },
+      {
+        "input": "vector",
+        "neighbors": 5,
+        "chosen on validation": true,
+        "correct, top prediction": 102,
+        "correct, KATO's vote": 103,
+        "coverage": 1.0
+      },
+      {
+        "input": "both",
+        "neighbors": 1,
+        "chosen on validation": false,
+        "correct, top prediction": 100,
+        "correct, KATO's vote": 98,
+        "coverage": 1.0
+      },
+      {
+        "input": "both",
+        "neighbors": 3,
+        "chosen on validation": false,
+        "correct, top prediction": 102,
+        "correct, KATO's vote": 103,
+        "coverage": 1.0
+      },
+      {
+        "input": "both",
+        "neighbors": 5,
+        "chosen on validation": true,
+        "correct, top prediction": 102,
+        "correct, KATO's vote": 103,
+        "coverage": 1.0
+      }
+    ],
+    "neighbors_ensemble_first_penguin": [
+      {
+        "input": "vector",
+        "neighbors": 1,
+        "candidates": 1,
+        "share a neighbor": 1,
+        "their share of the vote": 1.0,
+        "KATO's vote": "species|Chinstrap (1.000)",
+        "top prediction": "species|Chinstrap"
+      },
+      {
+        "input": "vector",
+        "neighbors": 3,
+        "candidates": 17,
+        "share a neighbor": 17,
+        "their share of the vote": 1.0,
+        "KATO's vote": "species|Adelie (0.955)",
+        "top prediction": "species|Adelie"
+      },
+      {
+        "input": "vector",
+        "neighbors": 5,
+        "candidates": 31,
+        "share a neighbor": 31,
+        "their share of the vote": 1.0,
+        "KATO's vote": "species|Adelie (0.878)",
+        "top prediction": "species|Adelie"
+      },
+      {
+        "input": "both",
+        "neighbors": 1,
+        "candidates": 140,
+        "share a neighbor": 1,
+        "their share of the vote": 0.06849040059812067,
+        "KATO's vote": "species|Adelie (0.846)",
+        "top prediction": "species|Chinstrap"
+      },
+      {
+        "input": "both",
+        "neighbors": 3,
+        "candidates": 141,
+        "share a neighbor": 17,
+        "their share of the vote": 0.9259904693181454,
+        "KATO's vote": "species|Adelie (0.981)",
+        "top prediction": "species|Adelie"
+      },
+      {
+        "input": "both",
+        "neighbors": 5,
+        "candidates": 145,
+        "share a neighbor": 31,
+        "their share of the vote": 0.9940940363487182,
+        "KATO's vote": "species|Adelie (0.996)",
+        "top prediction": "species|Adelie"
+      }
+    ],
+    "cutoff_scores": [
+      {
+        "model": "KATO, vector, 5 neighbors, top prediction",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 102,
+        "wrong": 1,
+        "coverage": 1.0,
+        "precision_when_answered": 0.9902912621359223,
+        "accuracy": 0.9902912621359223
+      },
+      {
+        "model": "KATO, vector, 5 neighbors, top prediction, with the cutoff",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 102,
+        "wrong": 1,
+        "coverage": 1.0,
+        "precision_when_answered": 0.9902912621359223,
+        "accuracy": 0.9902912621359223
+      },
+      {
+        "model": "KATO, vector, 5 neighbors, KATO's vote",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 103,
+        "wrong": 0,
+        "coverage": 1.0,
+        "precision_when_answered": 1.0,
+        "accuracy": 1.0
+      },
+      {
+        "model": "KATO, vector, 5 neighbors, KATO's vote, with the cutoff",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 103,
+        "wrong": 0,
+        "coverage": 1.0,
+        "precision_when_answered": 1.0,
+        "accuracy": 1.0
+      },
+      {
+        "model": "KATO, vector + island and sex, 5 neighbors, top prediction",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 102,
+        "wrong": 1,
+        "coverage": 1.0,
+        "precision_when_answered": 0.9902912621359223,
+        "accuracy": 0.9902912621359223
+      },
+      {
+        "model": "KATO, vector + island and sex, 5 neighbors, top prediction, with the cutoff",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 102,
+        "wrong": 1,
+        "coverage": 1.0,
+        "precision_when_answered": 0.9902912621359223,
+        "accuracy": 0.9902912621359223
+      },
+      {
+        "model": "KATO, vector + island and sex, 5 neighbors, KATO's vote",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 103,
+        "wrong": 0,
+        "coverage": 1.0,
+        "precision_when_answered": 1.0,
+        "accuracy": 1.0
+      },
+      {
+        "model": "KATO, vector + island and sex, 5 neighbors, KATO's vote, with the cutoff",
+        "n": 103,
+        "answered": 103,
+        "abstained": 0,
+        "correct": 103,
+        "wrong": 0,
+        "coverage": 1.0,
+        "precision_when_answered": 1.0,
+        "accuracy": 1.0
+      }
+    ],
+    "learning_order": [
+      {
+        "input": "vector, 5 neighbors",
+        "learning": "default",
+        "order": "as split",
+        "same pattern names": 239,
+        "correct, top prediction": 102,
+        "correct, KATO's vote": 103
+      },
+      {
+        "input": "vector, 5 neighbors",
+        "learning": "default",
+        "order": "reversed",
+        "same pattern names": 0,
+        "correct, top prediction": 102,
+        "correct, KATO's vote": 102
+      },
+      {
+        "input": "vector + island and sex, 5 neighbors",
+        "learning": "self_only",
+        "order": "as split",
+        "same pattern names": 239,
+        "correct, top prediction": 103,
+        "correct, KATO's vote": 99
+      },
+      {
+        "input": "vector + island and sex, 5 neighbors",
+        "learning": "self_only",
+        "order": "reversed",
+        "same pattern names": 239,
+        "correct, top prediction": 103,
+        "correct, KATO's vote": 99
+      }
+    ],
+    "scaling": [
+      {
+        "vector": "scaled on the training penguins",
+        "correct, top prediction": 102,
+        "correct, KATO's vote": 103
+      },
+      {
+        "vector": "raw measurements",
+        "correct, top prediction": 74,
+        "correct, KATO's vote": 74
+      }
+    ],
+    "what_purge_removes": [
+      {
+        "step": "A and B learned",
+        "A's vector still stored": true,
+        "stored vectors found": 2
+      },
+      {
+        "step": "A purged (B still holds A's vector)",
+        "A's vector still stored": true,
+        "stored vectors found": 2
+      },
+      {
+        "step": "B purged too",
+        "A's vector still stored": null,
+        "stored vectors found": 0
+      }
+    ],
+    "five_splits": [
+      {
+        "split seed": 42,
+        "strings, top": 1.0,
+        "strings, vote": 0.9902912621359223,
+        "strings, coverage": 1.0,
+        "vector, top": 0.9902912621359223,
+        "vector, vote": 1.0,
+        "vector, coverage": 1.0,
+        "both, top": 0.9902912621359223,
+        "both, vote": 1.0,
+        "both, coverage": 1.0,
+        "Logistic regression": 1.0,
+        "k-NN": 1.0,
+        "k-NN on KATO's vectors": 0.970873786407767
+      },
+      {
+        "split seed": 1,
+        "strings, top": 1.0,
+        "strings, vote": 0.9902912621359223,
+        "strings, coverage": 1.0,
+        "vector, top": 0.970873786407767,
+        "vector, vote": 0.970873786407767,
+        "vector, coverage": 1.0,
+        "both, top": 0.970873786407767,
+        "both, vote": 0.970873786407767,
+        "both, coverage": 1.0,
+        "Logistic regression": 0.9902912621359223,
+        "k-NN": 0.9805825242718447,
+        "k-NN on KATO's vectors": 0.9611650485436893
+      },
+      {
+        "split seed": 2,
+        "strings, top": 0.9805825242718447,
+        "strings, vote": 0.9805825242718447,
+        "strings, coverage": 1.0,
+        "vector, top": 0.9805825242718447,
+        "vector, vote": 0.9805825242718447,
+        "vector, coverage": 1.0,
+        "both, top": 1.0,
+        "both, vote": 1.0,
+        "both, coverage": 1.0,
+        "Logistic regression": 1.0,
+        "k-NN": 1.0,
+        "k-NN on KATO's vectors": 0.9902912621359223
+      },
+      {
+        "split seed": 3,
+        "strings, top": 0.9514563106796117,
+        "strings, vote": 0.9902912621359223,
+        "strings, coverage": 1.0,
+        "vector, top": 0.9902912621359223,
+        "vector, vote": 0.9902912621359223,
+        "vector, coverage": 1.0,
+        "both, top": 0.9902912621359223,
+        "both, vote": 0.9902912621359223,
+        "both, coverage": 1.0,
+        "Logistic regression": 0.970873786407767,
+        "k-NN": 0.9902912621359223,
+        "k-NN on KATO's vectors": 0.970873786407767
+      },
+      {
+        "split seed": 4,
+        "strings, top": 0.9902912621359223,
+        "strings, vote": 0.9902912621359223,
+        "strings, coverage": 1.0,
+        "vector, top": 0.9902912621359223,
+        "vector, vote": 0.9902912621359223,
+        "vector, coverage": 1.0,
+        "both, top": 1.0,
+        "both, vote": 1.0,
+        "both, coverage": 1.0,
+        "Logistic regression": 1.0,
+        "k-NN": 1.0,
+        "k-NN on KATO's vectors": 0.9805825242718447
+      }
+    ],
+    "five_splits_summary": [
+      {
+        "statistic": "mean",
+        "strings, top": 0.9844660194174757,
+        "strings, vote": 0.9883495145631068,
+        "strings, coverage": 1.0,
+        "vector, top": 0.9844660194174757,
+        "vector, vote": 0.9864077669902912,
+        "vector, coverage": 1.0,
+        "both, top": 0.9902912621359224,
+        "both, vote": 0.9922330097087378,
+        "both, coverage": 1.0,
+        "Logistic regression": 0.9922330097087378,
+        "k-NN": 0.9941747572815534,
+        "k-NN on KATO's vectors": 0.9747572815533981
+      },
+      {
+        "statistic": "min",
+        "strings, top": 0.9514563106796117,
+        "strings, vote": 0.9805825242718447,
+        "strings, coverage": 1.0,
+        "vector, top": 0.970873786407767,
+        "vector, vote": 0.970873786407767,
+        "vector, coverage": 1.0,
+        "both, top": 0.970873786407767,
+        "both, vote": 0.970873786407767,
+        "both, coverage": 1.0,
+        "Logistic regression": 0.970873786407767,
+        "k-NN": 0.9805825242718447,
+        "k-NN on KATO's vectors": 0.9611650485436893
+      },
+      {
+        "statistic": "max",
+        "strings, top": 1.0,
+        "strings, vote": 0.9902912621359223,
+        "strings, coverage": 1.0,
+        "vector, top": 0.9902912621359223,
+        "vector, vote": 1.0,
+        "vector, coverage": 1.0,
+        "both, top": 1.0,
+        "both, vote": 1.0,
+        "both, coverage": 1.0,
+        "Logistic regression": 1.0,
+        "k-NN": 1.0,
+        "k-NN on KATO's vectors": 0.9902912621359223
+      }
+    ]
+  },
+  "calls": {
+    "total": 29304,
+    "by_kind": {
+      "clear_all": 46,
+      "clear_stm": 12534,
+      "close_session": 9,
+      "configure": 111,
+      "create_session": 9,
+      "finalize_training": 39,
+      "learn_pattern": 8532,
+      "observe": 4002,
+      "pattern": 5,
+      "pattern_count": 9,
+      "predictions": 4002,
+      "purge": 3,
+      "retire": 3
+    },
+    "elapsed_ms": {
+      "clear_all": 13699.1,
+      "clear_stm": 73618.8,
+      "close_session": 42.5,
+      "configure": 716.4,
+      "create_session": 65.7,
+      "finalize_training": 4183.9,
+      "learn_pattern": 857287.4,
+      "observe": 171886.3,
+      "pattern": 79.2,
+      "pattern_count": 97.5,
+      "predictions": 142221.3,
+      "purge": 4493.9,
+      "retire": 20.3
+    }
+  },
+  "fingerprint": "49620caafa40345c65047113590b39c3b25740ae1a7eee43e890f2bd62a1a6d1",
+  "section_fingerprints": {
+    "dataset": "e658ecffbc49112b45eae875ceb79028d65b3788802d8f489145717a85c4b7ee",
+    "config": "ffdb108071cb65dc42b5d00802e3dca0f2cc56ef113179758d8586fd22c71833",
+    "beats": "a7e8ab0c4e07df4401927f72ee1ef9db9b16d5d1ba11340405904f919c018500",
+    "metrics": "e80c519a3662415c7491358202240136966e9311d57286eb9d681b35f433fa3c",
+    "tables": "a6f2ab48c2e762603e35d36339886d59db3c224c52999233865cbfe4fd2c7481"
+  }
+}

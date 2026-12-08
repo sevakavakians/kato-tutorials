@@ -22,13 +22,13 @@ python -m kato_tutorials.doctor --wait 120    # prints "Ready." when KATO answer
 jupyter lab lessons/01-first-traceable-prediction/lesson.ipynb
 ```
 
-The first `docker compose up` downloads about 640 MB of images, which take about 2.5 GB on disk. After that the stack starts in seconds: on a 2-core, 8 GB machine it went from `docker compose up` to its first prediction in 11 seconds.
+The first `docker compose up` downloads about 640 MB of images, which take about 2.5 GB on disk. After that the stack starts in seconds: on a 2-core, 8 GB machine it went from `docker compose up` to its first prediction in 9 seconds with KATO 8.1.0.
 
 `docker compose down` stops the stack and keeps what KATO learned. `docker compose down -v` erases it.
 
-**Apple Silicon.** KATO's images are built for ARM processors as well as Intel and AMD from KATO 8.1.0 on, and the installer in lesson 0 installs that. The stack in this repository pins KATO 7.2.1, which is built for Intel and AMD only, so on an M-series Mac Docker runs it under emulation, which is slower. The lessons have not been timed that way yet.
+**Apple Silicon.** The stack pins KATO 8.1.0, whose images are built for ARM processors as well as Intel and AMD, so it runs natively on an M-series Mac. The lessons have not been timed there yet.
 
-**Already running KATO?** The lessons talk to whatever answers at `http://localhost:8000`, or at `KATO_URL` if you set it, so you can skip `docker compose up` and use your own KATO, such as the one lesson 0 installs. That KATO and this stack both use port 8000: run one at a time. The numbers in each lesson's article and video come from the release this repository pins, KATO 7.2.1. Lesson 1's notebook, unchanged, gives exactly the same results on KATO 8.1.0 as installed by lesson 0.
+**Already running KATO?** The lessons talk to whatever answers at `http://localhost:8000`, or at `KATO_URL` if you set it, so you can skip `docker compose up` and use your own KATO, such as the one lesson 0 installs. That KATO and this stack both use port 8000: run one at a time. Each lesson's article and video quote the run recorded in its folder's `run.json`, which names the KATO release it ran on. This repository pins KATO 8.1.0 since Lesson 2. Lesson 1 was recorded on KATO 7.2.1, and its notebook, unchanged, gives exactly the same results on 8.1.0.
 
 ## Lessons
 
@@ -36,6 +36,7 @@ The first `docker compose up` downloads about 640 MB of images, which take about
 | --- | --- | --- | --- |
 | 0 | [Install KATO and Hello World](lessons/00-hello-world/) | Install KATO, start it, learn a pattern and predict from it | None |
 | 1 | [Your First Traceable Prediction](lessons/01-first-traceable-prediction/lesson.ipynb) | Observe, learn, predict, and read the prediction object | Palmer Penguins (CC0) |
+| 2 | [Strings, Vectors, or Both?](lessons/02-strings-vectors-or-both/lesson.ipynb) | Give KATO a number as binned symbols or as a vector matched through its nearest stored neighbors | Palmer Penguins (CC0) |
 
 Each lesson folder holds the notebook with its outputs saved, the lesson brief, the data with its license and citation, and `run.json`: the record of the executed run that the lesson's article and video quote.
 
@@ -53,7 +54,7 @@ Each lesson folder holds the notebook with its outputs saved, the lesson brief, 
 
 | Service | Image | Role |
 | --- | --- | --- |
-| KATO | `ghcr.io/sevakavakians/kato:7.2.1` | Learning and prediction |
+| KATO | `ghcr.io/sevakavakians/kato:8.1.0` | Learning and prediction |
 | ClickHouse | `clickhouse/clickhouse-server:26.11.8.18` | Learned patterns |
 | Redis | `redis:7.4.12-alpine` | Sessions, pattern frequencies, emotives, metadata |
 | Qdrant | `qdrant/qdrant:v1.17.1` | Vectors |
