@@ -2,7 +2,7 @@
 
 **Video title:** Encoding Is the Model | Beyond the Next Token: KATO Series
 
-Every number below comes from the executed run recorded in [`run.json`](run.json): KATO 8.1.0 (`ghcr.io/sevakavakians/kato:8.1.0`), on a 2-core, 8 GB machine. The whole notebook takes about 36 minutes there and makes 91,751 calls to KATO.
+Every number below comes from the executed run recorded in [`run.json`](run.json): KATO 8.1.0 (`ghcr.io/sevakavakians/kato:8.1.0`), on a 2-core, 8 GB machine. The whole notebook takes about 35 minutes there and makes 91,751 calls to KATO.
 
 ## The lesson in one table
 
@@ -96,7 +96,8 @@ The rule "late in September" on those clients: precision 0.515, recall 0.511.
 | April to July | 35.5% | 35.8% | 38.4% |
 | April to August | 41.3% | 43.9% | 45.2% |
 | April to September | 45.2% | 55.8% | 56.8% |
-As six events, on each half of the sample: asked after every month 45.2%, the other half 64.4%.
+
+As six events, the same knowledge base on each half of the sample: asked after every month 45.2%, the other half 64.4%.
 
 ## Where KATO loses, and why
 

@@ -1,8 +1,8 @@
 {
   "schema": "kato-tutorials.run/1",
   "lesson": "03-encoding-is-the-model",
-  "started_at": "2026-12-10T16:39:42+00:00",
-  "finished_at": "2026-12-10T17:15:37+00:00",
+  "started_at": "2026-12-10T17:17:45+00:00",
+  "finished_at": "2026-12-10T17:51:07+00:00",
   "environment": {
     "kato_version_reported": "8.1.0",
     "kato_image_pinned": "ghcr.io/sevakavakians/kato:8.1.0",
@@ -730,7 +730,7 @@
         ],
         "chance_posterior": 3.2586731937991618e-09,
         "ends_here": 0.0,
-        "session_id": "session-0e2d558922564743a6fcb350a8de103e-1796921009596",
+        "session_id": "session-e6338fcb51674a69bb444a1d6912e34b-1796923326407",
         "processor_id": null,
         "count": 3,
         "time": null,
@@ -971,7 +971,7 @@
         ],
         "chance_posterior": 0.006963776719316714,
         "ends_here": 0.0,
-        "session_id": "session-9af5e630461142db82d44c9da0852d21-1796921037912",
+        "session_id": "session-20d3ddbd0c314838a14a0aee7dda5c31-1796923350179",
         "processor_id": null,
         "count": 3,
         "time": null,
@@ -2226,7 +2226,7 @@
         ],
         "chance_posterior": 1.0,
         "ends_here": 0.0,
-        "session_id": "session-b76569f67e2b41eb86b8550a501b3e86-1796921995541",
+        "session_id": "session-1e1033cea4364b8ea1e8c5305bf4bf32-1796924173782",
         "processor_id": null,
         "count": 12,
         "time": null,
@@ -2689,7 +2689,7 @@
         ],
         "chance_posterior": 1.0,
         "ends_here": 0.0,
-        "session_id": "session-81388124d54b404e8480972900e34bd8-1796922800885",
+        "session_id": "session-3ea3022ad126403f946100d6342580b9-1796924925747",
         "processor_id": null,
         "count": 125,
         "time": null,
@@ -3046,7 +3046,7 @@
         ],
         "chance_posterior": 1.0,
         "ends_here": 0.0,
-        "session_id": "session-81388124d54b404e8480972900e34bd8-1796922800885",
+        "session_id": "session-3ea3022ad126403f946100d6342580b9-1796924925747",
         "processor_id": null,
         "count": 125,
         "time": null,
@@ -3326,7 +3326,7 @@
           ],
           "chance_posterior": 1.3577862155485176e-05,
           "ends_here": 0.0,
-          "session_id": "session-28dc73b1446247b1a73a514e8814a4e7-1796922887187",
+          "session_id": "session-d99b212f60764582b555ace1859c6cbe-1796925015105",
           "processor_id": null,
           "count": 3,
           "time": null,
@@ -3595,7 +3595,7 @@
           ],
           "chance_posterior": 0.504564252266465,
           "ends_here": 0.0,
-          "session_id": "session-28dc73b1446247b1a73a514e8814a4e7-1796922887187",
+          "session_id": "session-d99b212f60764582b555ace1859c6cbe-1796925015105",
           "processor_id": null,
           "count": 3,
           "time": null,
@@ -3894,7 +3894,7 @@
           ],
           "chance_posterior": 0.9999863507376555,
           "ends_here": 0.0,
-          "session_id": "session-28dc73b1446247b1a73a514e8814a4e7-1796922887187",
+          "session_id": "session-d99b212f60764582b555ace1859c6cbe-1796925015105",
           "processor_id": null,
           "count": 3,
           "time": null,
@@ -4223,7 +4223,7 @@
           ],
           "chance_posterior": 0.9999999998649578,
           "ends_here": 0.0,
-          "session_id": "session-28dc73b1446247b1a73a514e8814a4e7-1796922887187",
+          "session_id": "session-d99b212f60764582b555ace1859c6cbe-1796925015105",
           "processor_id": null,
           "count": 3,
           "time": null,
@@ -4582,7 +4582,7 @@
           ],
           "chance_posterior": 0.999999999999994,
           "ends_here": 0.0,
-          "session_id": "session-28dc73b1446247b1a73a514e8814a4e7-1796922887187",
+          "session_id": "session-d99b212f60764582b555ace1859c6cbe-1796925015105",
           "processor_id": null,
           "count": 3,
           "time": null,
@@ -4971,7 +4971,7 @@
           ],
           "chance_posterior": 1.0,
           "ends_here": 0.0,
-          "session_id": "session-28dc73b1446247b1a73a514e8814a4e7-1796922887187",
+          "session_id": "session-d99b212f60764582b555ace1859c6cbe-1796925015105",
           "processor_id": null,
           "count": 3,
           "time": null,
@@ -5029,7 +5029,7 @@
       "value": 48000,
       "distinct": 1107,
       "clients": 8000,
-      "ms": 166044.94489400077
+      "ms": 154688.086655
     },
     {
       "name": "recall_threshold_largest_vote_difference",
@@ -5055,7 +5055,7 @@
       "value": 48000,
       "distinct": 1863,
       "clients": 8000,
-      "ms": 225164.43677900042
+      "ms": 211303.8307630004
     },
     {
       "name": "six_events_recall_by_half",
@@ -5244,7 +5244,7 @@
         "clients answered": 300,
         "recall at precision 0.5": 0.4615,
         "AUC": 0.7121,
-        "ms": 21.3
+        "ms": 22.9
       },
       {
         "recall_threshold": 0.05,
@@ -5252,7 +5252,7 @@
         "clients answered": 300,
         "recall at precision 0.5": 0.4615,
         "AUC": 0.7084,
-        "ms": 59.5
+        "ms": 78.7
       }
     ],
     "scorecard_test": [
@@ -5615,19 +5615,19 @@
       "retire": 1
     },
     "elapsed_ms": {
-      "clear_all": 1862.6,
-      "clear_stm": 162211.8,
-      "close_session": 322.7,
-      "configure": 230.1,
-      "create_session": 430.6,
-      "learn_many": 762727.3,
-      "observe": 262527.8,
-      "observe_sequence": 11188.2,
-      "pattern": 12906.4,
-      "pattern_count": 49.3,
-      "predictions": 1923787.5,
-      "purge": 3387.6,
-      "retire": 7.3
+      "clear_all": 1559.5,
+      "clear_stm": 139056.6,
+      "close_session": 352.8,
+      "configure": 196.2,
+      "create_session": 438.5,
+      "learn_many": 710055.0,
+      "observe": 239529.2,
+      "observe_sequence": 10898.8,
+      "pattern": 13234.4,
+      "pattern_count": 70.3,
+      "predictions": 1777855.9,
+      "purge": 2676.9,
+      "retire": 10.8
     }
   },
   "fingerprint": "90dbb29bf93021198193db6577240767dbc7462d45e796f6801a33480bfcbd30",
