@@ -3,7 +3,9 @@
 Every method named after an endpoint is exactly one HTTP call and returns KATO's
 JSON answer unchanged, so what a notebook prints is what the server sent. Two
 methods, ``learn_pattern`` and ``predict``, are short named sequences of those
-calls, because every lesson repeats them.
+calls, because every lesson repeats them. ``learn_many`` and ``ask_many`` do the
+same two jobs for thousands of patterns and observations, in fewer calls and on
+more than one session.
 
 The lessons also show each endpoint once as a raw ``requests`` call. Nothing
 here hides anything: read this file top to bottom in five minutes.
@@ -15,7 +17,9 @@ from __future__ import annotations
 
 import os
 import time
-from typing import Any, Iterable, Mapping, Sequence, Union
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from typing import Any, Callable, Iterable, Mapping, Sequence, Union
 from urllib.parse import urlparse
 
 import requests
@@ -273,6 +277,44 @@ class KatoSession:
         )
         return answer["final_learned_pattern"]
 
+    def learn_many(self, patterns: Iterable[Sequence[Event]], *, per_call: int = 300) -> list[str]:
+        """Learn many patterns that have the same number of events, a few hundred per call.
+
+        KATO learns by itself whenever its STM reaches ``max_pattern_length``
+        events. With that set to the patterns' length and ``stm_mode`` ``CLEAR``,
+        one ``observe-sequence`` call that carries the events of many patterns,
+        end to end, learns each pattern in turn. The knowledge base is the same
+        as from ``learn_pattern`` called once per pattern. It takes fewer calls.
+
+        Returns the name of each learned pattern, ``PTRN|<sha1>``, in order.
+        The session's ``max_pattern_length``, ``stm_mode`` and
+        ``process_predictions`` are put back afterwards.
+        """
+        patterns = [[as_observation(e) for e in pattern] for pattern in patterns]
+        if not patterns:
+            return []
+        length = len(patterns[0])
+        if length == 0 or any(len(pattern) != length for pattern in patterns):
+            raise ValueError("learn_many needs patterns that all have the same number of events, at least one")
+        before = {key: self.config.get(key, default) for key, default in
+                  (("max_pattern_length", 0), ("stm_mode", "CLEAR"), ("process_predictions", True))}
+        self.clear_stm()
+        self.configure(max_pattern_length=length, stm_mode="CLEAR", process_predictions=False)
+        names: list[str] = []
+        try:
+            for start in range(0, len(patterns), per_call):
+                part = patterns[start:start + per_call]
+                body = {"observations": [event for pattern in part for event in pattern], "learn_at_end": False}
+                answer = self._session("POST", "/observe-sequence", body, log="learn_many")
+                learned = answer.get("auto_learned_patterns", [])
+                if len(learned) != len(part) or answer.get("auto_learn_refused_patterns"):
+                    raise KatoError(200, {"learned": len(learned), "expected": len(part),
+                                          "refused": answer.get("auto_learn_refused_patterns")}, "POST", "/observe-sequence")
+                names.extend(learned)
+        finally:
+            self.configure(**before)
+        return names
+
     def predict(self, events: Iterable[Event]) -> dict:
         """Empty the STM, observe ``events`` in order, return the predictions.
 
@@ -284,3 +326,78 @@ class KatoSession:
         for event in events:
             self._session("POST", "/observe", as_observation(event), log="observe")
         return self.predictions()
+
+
+class _Tally:
+    """Counts one worker's calls. ``ask_many`` adds them to the run when the worker is done."""
+
+    def __init__(self) -> None:
+        self.calls: Counter = Counter()
+        self.ms: Counter = Counter()
+
+    def call(self, kind: str, request: Any, response: Any, elapsed_ms: float, status: int = 200) -> None:
+        self.calls[kind] += 1
+        self.ms[kind] += elapsed_ms
+
+
+def ask_many(
+    node_id: str,
+    observations: Sequence[Sequence[Event]],
+    *,
+    sessions: int = 2,
+    after_each_event: bool = False,
+    keep: Callable[[dict], Any] | None = None,
+    run: Any = None,
+    base_url: str | None = None,
+    **config: Any,
+) -> list:
+    """Ask KATO about many observations, on several sessions at once.
+
+    Each observation is a list of events. For each one a session empties its
+    STM, observes the events and reads the predictions, as ``predict`` does.
+    With ``after_each_event`` the predictions are read after every event, and
+    the answer for an observation is a list with one response per event.
+
+    The sessions are opened with ``process_predictions`` off: KATO then computes
+    an ensemble once, when it is asked for, and not also while it observes.
+    The answers are the same and arrive sooner. Nothing is learned. Answers come
+    back in the order asked. ``keep`` is applied to each response as it arrives,
+    for when only a part of it is needed.
+    """
+    observations = list(observations)
+    keep = keep or (lambda response: response)
+    workers = max(1, min(sessions, len(observations)))
+    parts = [range(k, len(observations), workers) for k in range(workers)]
+
+    def work(part: range) -> tuple[list, _Tally]:
+        tally = _Tally()
+        answers = []
+        with KatoSession(node_id, base_url=base_url, run=tally, **{"process_predictions": False, **config}) as session:
+            for i in part:
+                events = [as_observation(e) for e in observations[i]]
+                session.clear_stm()
+                if after_each_event:
+                    steps = []
+                    for event in events:
+                        session._session("POST", "/observe", event, log="observe")
+                        steps.append(keep(session.predictions()))
+                    answers.append(steps)
+                else:
+                    if len(events) == 1:
+                        session._session("POST", "/observe", events[0], log="observe")
+                    else:
+                        session.observe_sequence(events)
+                    answers.append(keep(session.predictions()))
+        return answers, tally
+
+    if not observations:
+        return []
+    with ThreadPoolExecutor(workers) as pool:
+        done = list(pool.map(work, parts))
+    out: list = [None] * len(observations)
+    for part, (answers, tally) in zip(parts, done):
+        for i, answer in zip(part, answers):
+            out[i] = answer
+        if run is not None:
+            run.add_calls(tally.calls, tally.ms)
+    return out

@@ -134,6 +134,11 @@ class Run:
         self._calls[kind] += 1
         self._call_ms[kind] += elapsed_ms
 
+    def add_calls(self, counts: Any, elapsed_ms: Any) -> None:
+        """Add calls counted elsewhere, such as by the sessions of ``ask_many``."""
+        self._calls.update(counts)
+        self._call_ms.update(elapsed_ms)
+
     # -- filled in by the notebook ---------------------------------------
 
     def beat(self, name: str, title: str = "", **data: Any) -> None:

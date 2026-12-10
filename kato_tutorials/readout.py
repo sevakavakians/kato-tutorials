@@ -10,6 +10,9 @@ comes next. There are two ways to read it:
   matching pattern votes for its next event, weighted by ``e ** potential``.
 
 Both return ``None`` when the ensemble is empty: KATO's "I don't know".
+
+``vote_for`` reads the same vote as a score: the probability it gives one named
+label. A lesson that needs a dial, such as a cut-off on a risk, reads that.
 """
 from __future__ import annotations
 
@@ -40,3 +43,18 @@ def vote_probability(response: dict) -> float | None:
     """The probability KATO gives its most probable next event."""
     potentials = response.get("future_potentials") or []
     return potentials[0]["probability"] if potentials else None
+
+
+def vote_for(response: dict, label: Any) -> float | None:
+    """The probability KATO's vote gives one named next event.
+
+    ``0.0`` when patterns matched and none of them proposes ``label`` next;
+    ``None`` when the ensemble is empty.
+    """
+    potentials = response.get("future_potentials") or []
+    if not potentials:
+        return None
+    for entry in potentials:
+        if _label(entry["next_event"]) == label:
+            return entry["probability"]
+    return 0.0

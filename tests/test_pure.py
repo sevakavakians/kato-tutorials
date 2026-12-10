@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from kato_tutorials import Run, answer_from_top, answer_from_vote, per_class, selective_scores, vote_probability
+from kato_tutorials import Run, answer_from_top, answer_from_vote, per_class, selective_scores, vote_for, vote_probability
 
 
 def test_selective_scores_keep_abstentions_apart():
@@ -55,3 +55,10 @@ def test_a_beat_name_is_used_once(tmp_path):
     run.beat("first")
     with pytest.raises(ValueError):
         run.beat("first")
+
+
+def test_vote_for_reads_one_label_from_the_vote():
+    answer = {"future_potentials": [{"next_event": ["default|no"], "probability": 0.7}, {"next_event": ["default|yes"], "probability": 0.3}]}
+    assert vote_for(answer, "default|yes") == 0.3 and vote_for(answer, "default|no") == 0.7
+    assert vote_for(answer, "default|maybe") == 0.0
+    assert vote_for({"future_potentials": []}, "default|yes") is None
