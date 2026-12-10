@@ -1,0 +1,5641 @@
+{
+  "schema": "kato-tutorials.run/1",
+  "lesson": "03-encoding-is-the-model",
+  "started_at": "2026-12-10T16:39:42+00:00",
+  "finished_at": "2026-12-10T17:15:37+00:00",
+  "environment": {
+    "kato_version_reported": "8.1.0",
+    "kato_image_pinned": "ghcr.io/sevakavakians/kato:8.1.0",
+    "python": "3.13.18",
+    "packages": {
+      "requests": "2.34.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "poc-chart": "0.1.0",
+      "kato-tutorials": "0.1.0"
+    }
+  },
+  "dataset": {
+    "name": "Default of Credit Card Clients (UCI Machine Learning Repository)",
+    "license": "CC-BY-4.0",
+    "sha256": "4edce6da569b2c30788a85fd98a9bafb1a983e8ca1a7aac875dd7ff853cbd0bb",
+    "rows": 30000,
+    "defaults": 6636
+  },
+  "config": {
+    "split": {
+      "test_size": 0.3,
+      "random_state": 42
+    },
+    "learned": 8000,
+    "small": 1500,
+    "validation": 1000,
+    "validation_small": 600,
+    "test": 9000,
+    "test_sample": 3000,
+    "bins": 4,
+    "recall_threshold": {
+      "every column": 0.1,
+      "three symbols": 0.1,
+      "views": 0.2,
+      "months": 0.15
+    },
+    "baselines": {
+      "cross_validation": "5-fold, stratified, shuffled, random_state 0",
+      "scoring": "average_precision",
+      "logistic_regression_C": [
+        0.003,
+        0.01,
+        0.03,
+        0.1,
+        1
+      ],
+      "gradient_boosting": {
+        "learning_rate": [
+          0.03,
+          0.1
+        ],
+        "max_leaf_nodes": [
+          4,
+          8,
+          15
+        ],
+        "max_iter": [
+          50,
+          150,
+          300
+        ],
+        "l2_regularization": [
+          0.0,
+          1.0
+        ]
+      },
+      "chosen": {
+        "8,000 clients, all 23 columns": {
+          "Logistic regression": {
+            "logisticregression__C": 1
+          },
+          "Gradient boosting": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.03,
+            "max_iter": 150,
+            "max_leaf_nodes": 15
+          }
+        },
+        "8,000 clients, without the person columns": {
+          "Logistic regression": {
+            "logisticregression__C": 1
+          },
+          "Gradient boosting": {
+            "l2_regularization": 0.0,
+            "learning_rate": 0.03,
+            "max_iter": 150,
+            "max_leaf_nodes": 8
+          }
+        },
+        "21,000 clients, all 23 columns": {
+          "Logistic regression": {
+            "logisticregression__C": 1
+          },
+          "Gradient boosting": {
+            "l2_regularization": 1.0,
+            "learning_rate": 0.03,
+            "max_iter": 150,
+            "max_leaf_nodes": 15
+          }
+        },
+        "8,000 clients, the facts in KATO's symbols": {
+          "Gradient boosting": {
+            "l2_regularization": 0.0,
+            "learning_rate": 0.1,
+            "max_iter": 150,
+            "max_leaf_nodes": 4
+          }
+        }
+      }
+    }
+  },
+  "beats": {
+    "learn_many_raw": {
+      "title": "Two clients learned in one call",
+      "events": [
+        [
+          "SEX|1",
+          "EDUCATION|3",
+          "MARRIAGE|2",
+          "PAY_0|0",
+          "PAY_2|0",
+          "PAY_3|-1",
+          "PAY_4|0",
+          "PAY_5|0",
+          "PAY_6|0",
+          "LIMIT_BAL|q1",
+          "AGE|q1",
+          "BILL_AMT1|q2",
+          "BILL_AMT2|q1",
+          "BILL_AMT3|q3",
+          "BILL_AMT4|q3",
+          "BILL_AMT5|q3",
+          "BILL_AMT6|q3",
+          "PAY_AMT1|q1",
+          "PAY_AMT2|q4",
+          "PAY_AMT3|q2",
+          "PAY_AMT4|q2",
+          "PAY_AMT5|q2",
+          "PAY_AMT6|q1"
+        ],
+        [
+          "default|no"
+        ],
+        [
+          "SEX|2",
+          "EDUCATION|2",
+          "MARRIAGE|1",
+          "PAY_0|0",
+          "PAY_2|0",
+          "PAY_3|0",
+          "PAY_4|0",
+          "PAY_5|0",
+          "PAY_6|0",
+          "LIMIT_BAL|q4",
+          "AGE|q4",
+          "BILL_AMT1|q2",
+          "BILL_AMT2|q2",
+          "BILL_AMT3|q2",
+          "BILL_AMT4|q2",
+          "BILL_AMT5|q2",
+          "BILL_AMT6|q2",
+          "PAY_AMT1|q2",
+          "PAY_AMT2|q2",
+          "PAY_AMT3|q3",
+          "PAY_AMT4|q2",
+          "PAY_AMT5|q2",
+          "PAY_AMT6|q2"
+        ],
+        [
+          "default|no"
+        ]
+      ],
+      "auto_learned_patterns": [
+        "PTRN|6d43cc93d8316b546dab08c03cdea1529d40bcc8",
+        "PTRN|4d9ae8bf21b72bfd7a01e5ea937ffab93e005eb4"
+      ],
+      "first_pattern": {
+        "name": "PTRN|6d43cc93d8316b546dab08c03cdea1529d40bcc8",
+        "pattern_data": [
+          [
+            "AGE|q1",
+            "BILL_AMT1|q2",
+            "BILL_AMT2|q1",
+            "BILL_AMT3|q3",
+            "BILL_AMT4|q3",
+            "BILL_AMT5|q3",
+            "BILL_AMT6|q3",
+            "EDUCATION|3",
+            "LIMIT_BAL|q1",
+            "MARRIAGE|2",
+            "PAY_0|0",
+            "PAY_2|0",
+            "PAY_3|-1",
+            "PAY_4|0",
+            "PAY_5|0",
+            "PAY_6|0",
+            "PAY_AMT1|q1",
+            "PAY_AMT2|q4",
+            "PAY_AMT3|q2",
+            "PAY_AMT4|q2",
+            "PAY_AMT5|q2",
+            "PAY_AMT6|q1",
+            "SEX|1"
+          ],
+          [
+            "default|no"
+          ]
+        ],
+        "length": 24,
+        "frequency": 1,
+        "emotives": [],
+        "metadata": {},
+        "retired": false
+      }
+    },
+    "every_column": {
+      "title": "One client as 23 symbols, and its best match",
+      "client_id": 15984,
+      "defaulted": true,
+      "symbols": [
+        "SEX|2",
+        "EDUCATION|2",
+        "MARRIAGE|1",
+        "PAY_0|2",
+        "PAY_2|4",
+        "PAY_3|3",
+        "PAY_4|2",
+        "PAY_5|0",
+        "PAY_6|0",
+        "LIMIT_BAL|q2",
+        "AGE|q2",
+        "BILL_AMT1|q2",
+        "BILL_AMT2|q2",
+        "BILL_AMT3|q2",
+        "BILL_AMT4|q2",
+        "BILL_AMT5|q2",
+        "BILL_AMT6|q1",
+        "PAY_AMT1|q1",
+        "PAY_AMT2|q1",
+        "PAY_AMT3|q1",
+        "PAY_AMT4|q1",
+        "PAY_AMT5|q1",
+        "PAY_AMT6|q1"
+      ],
+      "response": {
+        "predictions": [
+          {
+            "type": "prototypical",
+            "name": "6dfa4dee76eb025de55de61631cb040ccc0dc5d9",
+            "frequency": 1,
+            "emotives": {},
+            "matches": [
+              "BILL_AMT1|q2",
+              "BILL_AMT2|q2",
+              "BILL_AMT3|q2",
+              "BILL_AMT4|q2",
+              "BILL_AMT5|q2",
+              "EDUCATION|2",
+              "PAY_2|4",
+              "PAY_3|3",
+              "PAY_4|2",
+              "PAY_5|0",
+              "PAY_6|0",
+              "PAY_AMT1|q1",
+              "PAY_AMT2|q1",
+              "PAY_AMT3|q1",
+              "PAY_AMT6|q1"
+            ],
+            "past": [],
+            "present": [
+              [
+                "AGE|q1",
+                "BILL_AMT1|q2",
+                "BILL_AMT2|q2",
+                "BILL_AMT3|q2",
+                "BILL_AMT4|q2",
+                "BILL_AMT5|q2",
+                "BILL_AMT6|q2",
+                "EDUCATION|2",
+                "LIMIT_BAL|q1",
+                "MARRIAGE|2",
+                "PAY_0|1",
+                "PAY_2|4",
+                "PAY_3|3",
+                "PAY_4|2",
+                "PAY_5|0",
+                "PAY_6|0",
+                "PAY_AMT1|q1",
+                "PAY_AMT2|q1",
+                "PAY_AMT3|q1",
+                "PAY_AMT4|q2",
+                "PAY_AMT5|q2",
+                "PAY_AMT6|q1",
+                "SEX|1"
+              ]
+            ],
+            "missing": [
+              [
+                "AGE|q1",
+                "BILL_AMT6|q2",
+                "LIMIT_BAL|q1",
+                "MARRIAGE|2",
+                "PAY_0|1",
+                "PAY_AMT4|q2",
+                "PAY_AMT5|q2",
+                "SEX|1"
+              ]
+            ],
+            "extras": [
+              [
+                "AGE|q2",
+                "BILL_AMT6|q1",
+                "LIMIT_BAL|q2",
+                "MARRIAGE|1",
+                "PAY_0|2",
+                "PAY_AMT4|q1",
+                "PAY_AMT5|q1",
+                "SEX|2"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "AGE|q1",
+              "BILL_AMT6|q2",
+              "LIMIT_BAL|q1",
+              "MARRIAGE|2",
+              "PAY_0|1",
+              "PAY_AMT4|q2",
+              "PAY_AMT5|q2",
+              "SEX|1",
+              "AGE|q2",
+              "BILL_AMT6|q1",
+              "LIMIT_BAL|q2",
+              "MARRIAGE|1",
+              "PAY_0|2",
+              "PAY_AMT4|q1",
+              "PAY_AMT5|q1",
+              "SEX|2"
+            ],
+            "potential": 35.19422185984223,
+            "evidence": 0.625,
+            "similarity": 0.6382978723404256,
+            "fragmentation": 3.0,
+            "snr": 0.5789473684210527,
+            "confluence": 156.5487176439449,
+            "predictive_information": 4.22081643180726,
+            "sequence": [
+              [
+                "AGE|q1",
+                "BILL_AMT1|q2",
+                "BILL_AMT2|q2",
+                "BILL_AMT3|q2",
+                "BILL_AMT4|q2",
+                "BILL_AMT5|q2",
+                "BILL_AMT6|q2",
+                "EDUCATION|2",
+                "LIMIT_BAL|q1",
+                "MARRIAGE|2",
+                "PAY_0|1",
+                "PAY_2|4",
+                "PAY_3|3",
+                "PAY_4|2",
+                "PAY_5|0",
+                "PAY_6|0",
+                "PAY_AMT1|q1",
+                "PAY_AMT2|q1",
+                "PAY_AMT3|q1",
+                "PAY_AMT4|q2",
+                "PAY_AMT5|q2",
+                "PAY_AMT6|q1",
+                "SEX|1"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 0.6521739130434783,
+            "event_cohesion": 0.6521739130434783,
+            "onset_alignment": 0.6521739130434783,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0006666666666666666,
+            "bayesian_likelihood": 38.743718570306214,
+            "good_odds": 28.19297178492297,
+            "bayesian_posterior": 0.9999331863773961,
+            "entropy": 4.584962500721156,
+            "normalized_entropy": 0.6661630521644258,
+            "global_normalized_entropy": 1.5211436809695447,
+            "itfdf_similarity": 0.999744170511369,
+            "tfidf_score": 0.1398996164168112
+          },
+          {
+            "type": "prototypical",
+            "name": "e1c486d6ecfe9c424817669968eed21c1a590db8",
+            "frequency": 1,
+            "emotives": {},
+            "matches": [
+              "AGE|q2",
+              "BILL_AMT1|q2",
+              "BILL_AMT2|q2",
+              "BILL_AMT3|q2",
+              "BILL_AMT4|q2",
+              "BILL_AMT5|q2",
+              "BILL_AMT6|q1",
+              "PAY_5|0",
+              "PAY_6|0",
+              "PAY_AMT1|q1",
+              "PAY_AMT4|q1",
+              "PAY_AMT5|q1",
+              "PAY_AMT6|q1",
+              "SEX|2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "AGE|q2",
+                "BILL_AMT1|q2",
+                "BILL_AMT2|q2",
+                "BILL_AMT3|q2",
+                "BILL_AMT4|q2",
+                "BILL_AMT5|q2",
+                "BILL_AMT6|q1",
+                "EDUCATION|3",
+                "LIMIT_BAL|q3",
+                "MARRIAGE|2",
+                "PAY_0|1",
+                "PAY_2|2",
+                "PAY_3|0",
+                "PAY_4|0",
+                "PAY_5|0",
+                "PAY_6|0",
+                "PAY_AMT1|q1",
+                "PAY_AMT2|q3",
+                "PAY_AMT3|q4",
+                "PAY_AMT4|q1",
+                "PAY_AMT5|q1",
+                "PAY_AMT6|q1",
+                "SEX|2"
+              ]
+            ],
+            "missing": [
+              [
+                "EDUCATION|3",
+                "LIMIT_BAL|q3",
+                "MARRIAGE|2",
+                "PAY_0|1",
+                "PAY_2|2",
+                "PAY_3|0",
+                "PAY_4|0",
+                "PAY_AMT2|q3",
+                "PAY_AMT3|q4"
+              ]
+            ],
+            "extras": [
+              [
+                "EDUCATION|2",
+                "LIMIT_BAL|q2",
+                "MARRIAGE|1",
+                "PAY_0|2",
+                "PAY_2|4",
+                "PAY_3|3",
+                "PAY_4|2",
+                "PAY_AMT2|q1",
+                "PAY_AMT3|q1"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "EDUCATION|3",
+              "LIMIT_BAL|q3",
+              "MARRIAGE|2",
+              "PAY_0|1",
+              "PAY_2|2",
+              "PAY_3|0",
+              "PAY_4|0",
+              "PAY_AMT2|q3",
+              "PAY_AMT3|q4",
+              "EDUCATION|2",
+              "LIMIT_BAL|q2",
+              "MARRIAGE|1",
+              "PAY_0|2",
+              "PAY_2|4",
+              "PAY_3|3",
+              "PAY_4|2",
+              "PAY_AMT2|q1",
+              "PAY_AMT3|q1"
+            ],
+            "potential": 31.738054030538827,
+            "evidence": 0.5833333333333334,
+            "similarity": 0.5957446808510638,
+            "fragmentation": 2.0,
+            "snr": 0.5135135135135135,
+            "confluence": 141.77080689379594,
+            "predictive_information": 0.1331686042196691,
+            "sequence": [
+              [
+                "AGE|q2",
+                "BILL_AMT1|q2",
+                "BILL_AMT2|q2",
+                "BILL_AMT3|q2",
+                "BILL_AMT4|q2",
+                "BILL_AMT5|q2",
+                "BILL_AMT6|q1",
+                "EDUCATION|3",
+                "LIMIT_BAL|q3",
+                "MARRIAGE|2",
+                "PAY_0|1",
+                "PAY_2|2",
+                "PAY_3|0",
+                "PAY_4|0",
+                "PAY_5|0",
+                "PAY_6|0",
+                "PAY_AMT1|q1",
+                "PAY_AMT2|q3",
+                "PAY_AMT3|q4",
+                "PAY_AMT4|q1",
+                "PAY_AMT5|q1",
+                "PAY_AMT6|q1",
+                "SEX|2"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 0.6086956521739131,
+            "event_cohesion": 0.6086956521739131,
+            "onset_alignment": 0.6086956521739131,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0006666666666666666,
+            "bayesian_likelihood": 9.748193908464955,
+            "good_odds": -0.8025528769182877,
+            "bayesian_posterior": 1.8683073357007824e-09,
+            "entropy": 4.584962500721156,
+            "normalized_entropy": 0.6661630521644258,
+            "global_normalized_entropy": 1.6504591836948581,
+            "itfdf_similarity": 0.9997660139581058,
+            "tfidf_score": 0.11473002377098916
+          },
+          {
+            "type": "prototypical",
+            "name": "4d315f9adcc0837e38a4c12123bb1e9612fb69de",
+            "frequency": 1,
+            "emotives": {},
+            "matches": [
+              "AGE|q2",
+              "BILL_AMT1|q2",
+              "BILL_AMT2|q2",
+              "BILL_AMT3|q2",
+              "BILL_AMT4|q2",
+              "BILL_AMT5|q2",
+              "EDUCATION|2",
+              "MARRIAGE|1",
+              "PAY_4|2",
+              "PAY_5|0",
+              "PAY_6|0",
+              "PAY_AMT1|q1",
+              "PAY_AMT3|q1",
+              "PAY_AMT6|q1",
+              "SEX|2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "AGE|q2",
+                "BILL_AMT1|q2",
+                "BILL_AMT2|q2",
+                "BILL_AMT3|q2",
+                "BILL_AMT4|q2",
+                "BILL_AMT5|q2",
+                "BILL_AMT6|q2",
+                "EDUCATION|2",
+                "LIMIT_BAL|q1",
+                "MARRIAGE|1",
+                "PAY_0|1",
+                "PAY_2|2",
+                "PAY_3|2",
+                "PAY_4|2",
+                "PAY_5|0",
+                "PAY_6|0",
+                "PAY_AMT1|q1",
+                "PAY_AMT2|q3",
+                "PAY_AMT3|q1",
+                "PAY_AMT4|q2",
+                "PAY_AMT5|q2",
+                "PAY_AMT6|q1",
+                "SEX|2"
+              ]
+            ],
+            "missing": [
+              [
+                "BILL_AMT6|q2",
+                "LIMIT_BAL|q1",
+                "PAY_0|1",
+                "PAY_2|2",
+                "PAY_3|2",
+                "PAY_AMT2|q3",
+                "PAY_AMT4|q2",
+                "PAY_AMT5|q2"
+              ]
+            ],
+            "extras": [
+              [
+                "BILL_AMT6|q1",
+                "LIMIT_BAL|q2",
+                "PAY_0|2",
+                "PAY_2|4",
+                "PAY_3|3",
+                "PAY_AMT2|q1",
+                "PAY_AMT4|q1",
+                "PAY_AMT5|q1"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "BILL_AMT6|q2",
+              "LIMIT_BAL|q1",
+              "PAY_0|1",
+              "PAY_2|2",
+              "PAY_3|2",
+              "PAY_AMT2|q3",
+              "PAY_AMT4|q2",
+              "PAY_AMT5|q2",
+              "BILL_AMT6|q1",
+              "LIMIT_BAL|q2",
+              "PAY_0|2",
+              "PAY_2|4",
+              "PAY_3|3",
+              "PAY_AMT2|q1",
+              "PAY_AMT4|q1",
+              "PAY_AMT5|q1"
+            ],
+            "potential": 31.445134064808464,
+            "evidence": 0.625,
+            "similarity": 0.6382978723404256,
+            "fragmentation": 5.0,
+            "snr": 0.5789473684210527,
+            "confluence": 145.7408002157533,
+            "predictive_information": 0.09935467865456082,
+            "sequence": [
+              [
+                "AGE|q2",
+                "BILL_AMT1|q2",
+                "BILL_AMT2|q2",
+                "BILL_AMT3|q2",
+                "BILL_AMT4|q2",
+                "BILL_AMT5|q2",
+                "BILL_AMT6|q2",
+                "EDUCATION|2",
+                "LIMIT_BAL|q1",
+                "MARRIAGE|1",
+                "PAY_0|1",
+                "PAY_2|2",
+                "PAY_3|2",
+                "PAY_4|2",
+                "PAY_5|0",
+                "PAY_6|0",
+                "PAY_AMT1|q1",
+                "PAY_AMT2|q3",
+                "PAY_AMT3|q1",
+                "PAY_AMT4|q2",
+                "PAY_AMT5|q2",
+                "PAY_AMT6|q1",
+                "SEX|2"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 0.6521739130434783,
+            "event_cohesion": 0.6521739130434783,
+            "onset_alignment": 0.6521739130434783,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0006666666666666666,
+            "bayesian_likelihood": 24.35570993139305,
+            "good_odds": 13.804963146009808,
+            "bayesian_posterior": 4.663895425582401e-05,
+            "entropy": 4.584962500721156,
+            "normalized_entropy": 0.6661630521644258,
+            "global_normalized_entropy": 1.6149088228346251,
+            "itfdf_similarity": 0.9998982970604215,
+            "tfidf_score": 0.12124571728110817
+          }
+        ],
+        "future_potentials": [
+          {
+            "next_event": [
+              "default|no"
+            ],
+            "probability": 0.9578591763074873,
+            "supporting_patterns": 1109
+          },
+          {
+            "next_event": [
+              "default|yes"
+            ],
+            "probability": 0.042140823692513985,
+            "supporting_patterns": 328
+          }
+        ],
+        "chance_posterior": 3.2586731937991618e-09,
+        "ends_here": 0.0,
+        "session_id": "session-0e2d558922564743a6fcb350a8de103e-1796921009596",
+        "processor_id": null,
+        "count": 3,
+        "time": null,
+        "unique_id": null
+      }
+    },
+    "a_cell": {
+      "title": "The target's cell with three symbols",
+      "client_id": 15984,
+      "symbols": [
+        "PAY_0|2",
+        "months_late|4+",
+        "highest_utilization|q2"
+      ],
+      "learned_clients": {
+        "default|yes": 6,
+        "default|no": 2
+      },
+      "response": {
+        "predictions": [
+          {
+            "type": "prototypical",
+            "name": "c7c7bc73578e7f16e96ecf681ad67158c339062b",
+            "frequency": 6,
+            "emotives": {},
+            "matches": [
+              "PAY_0|2",
+              "highest_utilization|q2",
+              "months_late|4+"
+            ],
+            "past": [],
+            "present": [
+              [
+                "PAY_0|2",
+                "highest_utilization|q2",
+                "months_late|4+"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              []
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [],
+            "potential": 19.71689468967054,
+            "evidence": 0.75,
+            "similarity": 0.8571428571428571,
+            "fragmentation": 0.0,
+            "snr": 1.0,
+            "confluence": 11.13656896012936,
+            "predictive_information": 2.403448674421097,
+            "sequence": [
+              [
+                "PAY_0|2",
+                "highest_utilization|q2",
+                "months_late|4+"
+              ],
+              [
+                "default|yes"
+              ]
+            ],
+            "future": [
+              [
+                "default|yes"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 1.0,
+            "onset_alignment": 1.0,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.004,
+            "bayesian_likelihood": 14.7046441464238,
+            "good_odds": 6.738859861761712,
+            "bayesian_posterior": 0.7437787954108945,
+            "entropy": 2.0,
+            "normalized_entropy": 0.46275642631951835,
+            "global_normalized_entropy": 0.45408933212355085,
+            "itfdf_similarity": 1.0,
+            "tfidf_score": 0.715856762764178
+          },
+          {
+            "type": "prototypical",
+            "name": "f65d4a49faf3b8bf32a2369b7fcf506647b0ee08",
+            "frequency": 2,
+            "emotives": {},
+            "matches": [
+              "PAY_0|2",
+              "highest_utilization|q2",
+              "months_late|4+"
+            ],
+            "past": [],
+            "present": [
+              [
+                "PAY_0|2",
+                "highest_utilization|q2",
+                "months_late|4+"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              []
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [],
+            "potential": 18.970076591176532,
+            "evidence": 0.75,
+            "similarity": 0.8571428571428571,
+            "fragmentation": 0.0,
+            "snr": 1.0,
+            "confluence": 7.736821331875111,
+            "predictive_information": 0.22908984830499715,
+            "sequence": [
+              [
+                "PAY_0|2",
+                "highest_utilization|q2",
+                "months_late|4+"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 1.0,
+            "onset_alignment": 1.0,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0013333333333333333,
+            "bayesian_likelihood": 14.7046441464238,
+            "good_odds": 5.153897361040556,
+            "bayesian_posterior": 0.2479262651369649,
+            "entropy": 2.0,
+            "normalized_entropy": 0.46275642631951835,
+            "global_normalized_entropy": 0.45107810129597636,
+            "itfdf_similarity": 1.0,
+            "tfidf_score": 0.7105512066650209
+          },
+          {
+            "type": "prototypical",
+            "name": "267ec8e26b01fb02015dd70b1394aef817573f17",
+            "frequency": 24,
+            "emotives": {},
+            "matches": [
+              "PAY_0|2",
+              "months_late|4+"
+            ],
+            "past": [],
+            "present": [
+              [
+                "PAY_0|2",
+                "highest_utilization|q3",
+                "months_late|4+"
+              ]
+            ],
+            "missing": [
+              [
+                "highest_utilization|q3"
+              ]
+            ],
+            "extras": [
+              [
+                "highest_utilization|q2"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "highest_utilization|q3",
+              "highest_utilization|q2"
+            ],
+            "potential": 14.341970954311448,
+            "evidence": 0.5,
+            "similarity": 0.5714285714285714,
+            "fragmentation": 1.0,
+            "snr": 0.6,
+            "confluence": 13.13656896012936,
+            "predictive_information": 0.011131024362668426,
+            "sequence": [
+              [
+                "PAY_0|2",
+                "highest_utilization|q3",
+                "months_late|4+"
+              ],
+              [
+                "default|yes"
+              ]
+            ],
+            "future": [
+              [
+                "default|yes"
+              ]
+            ],
+            "confidence": 0.6666666666666666,
+            "event_cohesion": 0.6666666666666666,
+            "onset_alignment": 0.6666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.016,
+            "bayesian_likelihood": 2.1347885380928506,
+            "good_odds": -3.8309957465692364,
+            "bayesian_posterior": 0.0004893281548755882,
+            "entropy": 2.0,
+            "normalized_entropy": 0.46275642631951835,
+            "global_normalized_entropy": 0.45704532988748964,
+            "itfdf_similarity": 0.9837340563214664,
+            "tfidf_score": 0.7077765742051175
+          }
+        ],
+        "future_potentials": [
+          {
+            "next_event": [
+              "default|yes"
+            ],
+            "probability": 0.6777761217846107,
+            "supporting_patterns": 38
+          },
+          {
+            "next_event": [
+              "default|no"
+            ],
+            "probability": 0.32222387821538906,
+            "supporting_patterns": 36
+          }
+        ],
+        "chance_posterior": 0.006963776719316714,
+        "ends_here": 0.0,
+        "session_id": "session-9af5e630461142db82d44c9da0852d21-1796921037912",
+        "processor_id": null,
+        "count": 3,
+        "time": null,
+        "unique_id": null
+      }
+    },
+    "six_cells": {
+      "title": "The patterns that voted for one flagged client",
+      "client_id": 17619,
+      "symbols": [
+        "by_august_payment|PAY_0|-1",
+        "by_august_payment|months_late|2",
+        "by_august_payment|august_payment|q1",
+        "by_average_utilization|PAY_0|-1",
+        "by_average_utilization|months_late|2",
+        "by_average_utilization|average_utilization|q2",
+        "by_bill_trend|PAY_0|-1",
+        "by_bill_trend|months_late|2",
+        "by_bill_trend|bill_trend|q3",
+        "by_highest_utilization|PAY_0|-1",
+        "by_highest_utilization|months_late|2",
+        "by_highest_utilization|highest_utilization|q1",
+        "by_share_paid|PAY_0|-1",
+        "by_share_paid|months_late|2",
+        "by_share_paid|share_paid|q3",
+        "by_latest_bill|PAY_0|-1",
+        "by_latest_bill|months_late|2",
+        "by_latest_bill|latest_bill|q2"
+      ],
+      "cells": [
+        {
+          "view": "by_august_payment",
+          "default|yes": 19,
+          "default|no": 34,
+          "share that defaulted": 0.358
+        },
+        {
+          "view": "by_average_utilization",
+          "default|yes": 8,
+          "default|no": 13,
+          "share that defaulted": 0.381
+        },
+        {
+          "view": "by_bill_trend",
+          "default|yes": 8,
+          "default|no": 18,
+          "share that defaulted": 0.308
+        },
+        {
+          "view": "by_highest_utilization",
+          "default|yes": 13,
+          "default|no": 23,
+          "share that defaulted": 0.361
+        },
+        {
+          "view": "by_latest_bill",
+          "default|yes": 4,
+          "default|no": 15,
+          "share that defaulted": 0.211
+        },
+        {
+          "view": "by_share_paid",
+          "default|yes": 16,
+          "default|no": 31,
+          "share that defaulted": 0.34
+        }
+      ],
+      "vote_recomputed": 0.3840733011612686,
+      "cut_off": 0.3365673320095117,
+      "response": {
+        "predictions": [
+          {
+            "type": "prototypical",
+            "name": "b8dbabb172b124e0326ac50ac7a74998bd66d36b",
+            "frequency": 34,
+            "emotives": {},
+            "matches": [
+              "by_august_payment|PAY_0|-1",
+              "by_august_payment|august_payment|q1",
+              "by_august_payment|months_late|2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "by_august_payment|PAY_0|-1",
+                "by_august_payment|august_payment|q1",
+                "by_august_payment|months_late|2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "by_average_utilization|PAY_0|-1",
+                "by_average_utilization|average_utilization|q2",
+                "by_average_utilization|months_late|2",
+                "by_bill_trend|PAY_0|-1",
+                "by_bill_trend|bill_trend|q3",
+                "by_bill_trend|months_late|2",
+                "by_highest_utilization|PAY_0|-1",
+                "by_highest_utilization|highest_utilization|q1",
+                "by_highest_utilization|months_late|2",
+                "by_latest_bill|PAY_0|-1",
+                "by_latest_bill|latest_bill|q2",
+                "by_latest_bill|months_late|2",
+                "by_share_paid|PAY_0|-1",
+                "by_share_paid|months_late|2",
+                "by_share_paid|share_paid|q3"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "by_average_utilization|PAY_0|-1",
+              "by_average_utilization|average_utilization|q2",
+              "by_average_utilization|months_late|2",
+              "by_bill_trend|PAY_0|-1",
+              "by_bill_trend|bill_trend|q3",
+              "by_bill_trend|months_late|2",
+              "by_highest_utilization|PAY_0|-1",
+              "by_highest_utilization|highest_utilization|q1",
+              "by_highest_utilization|months_late|2",
+              "by_latest_bill|PAY_0|-1",
+              "by_latest_bill|latest_bill|q2",
+              "by_latest_bill|months_late|2",
+              "by_share_paid|PAY_0|-1",
+              "by_share_paid|months_late|2",
+              "by_share_paid|share_paid|q3"
+            ],
+            "potential": 15.574895416695812,
+            "evidence": 0.75,
+            "similarity": 0.2727272727272727,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 14.084919404094293,
+            "predictive_information": 0.2230216556537182,
+            "sequence": [
+              [
+                "by_august_payment|PAY_0|-1",
+                "by_august_payment|august_payment|q1",
+                "by_august_payment|months_late|2"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0007083333333333334,
+            "bayesian_likelihood": -42.86348765616529,
+            "good_odds": -53.326771600298194,
+            "bayesian_posterior": 8.85201571761734e-17,
+            "entropy": 2.0,
+            "normalized_entropy": 0.2885695853975728,
+            "global_normalized_entropy": 0.15095784729121806,
+            "itfdf_similarity": 0.9059637134842107,
+            "tfidf_score": 1.192180886640399
+          },
+          {
+            "type": "prototypical",
+            "name": "b00cfd63506d424ffb6255391fb92207978db525",
+            "frequency": 31,
+            "emotives": {},
+            "matches": [
+              "by_share_paid|PAY_0|-1",
+              "by_share_paid|months_late|2",
+              "by_share_paid|share_paid|q3"
+            ],
+            "past": [],
+            "present": [
+              [
+                "by_share_paid|PAY_0|-1",
+                "by_share_paid|months_late|2",
+                "by_share_paid|share_paid|q3"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "by_august_payment|PAY_0|-1",
+                "by_august_payment|august_payment|q1",
+                "by_august_payment|months_late|2",
+                "by_average_utilization|PAY_0|-1",
+                "by_average_utilization|average_utilization|q2",
+                "by_average_utilization|months_late|2",
+                "by_bill_trend|PAY_0|-1",
+                "by_bill_trend|bill_trend|q3",
+                "by_bill_trend|months_late|2",
+                "by_highest_utilization|PAY_0|-1",
+                "by_highest_utilization|highest_utilization|q1",
+                "by_highest_utilization|months_late|2",
+                "by_latest_bill|PAY_0|-1",
+                "by_latest_bill|latest_bill|q2",
+                "by_latest_bill|months_late|2"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "by_august_payment|PAY_0|-1",
+              "by_august_payment|august_payment|q1",
+              "by_august_payment|months_late|2",
+              "by_average_utilization|PAY_0|-1",
+              "by_average_utilization|average_utilization|q2",
+              "by_average_utilization|months_late|2",
+              "by_bill_trend|PAY_0|-1",
+              "by_bill_trend|bill_trend|q3",
+              "by_bill_trend|months_late|2",
+              "by_highest_utilization|PAY_0|-1",
+              "by_highest_utilization|highest_utilization|q1",
+              "by_highest_utilization|months_late|2",
+              "by_latest_bill|PAY_0|-1",
+              "by_latest_bill|latest_bill|q2",
+              "by_latest_bill|months_late|2"
+            ],
+            "potential": 15.549005526324255,
+            "evidence": 0.75,
+            "similarity": 0.2727272727272727,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 13.95165287323083,
+            "predictive_information": 0.21732175274613433,
+            "sequence": [
+              [
+                "by_share_paid|PAY_0|-1",
+                "by_share_paid|months_late|2",
+                "by_share_paid|share_paid|q3"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0006458333333333333,
+            "bayesian_likelihood": -42.86348765616529,
+            "good_odds": -53.46003813116166,
+            "bayesian_posterior": 8.07095550723933e-17,
+            "entropy": 2.0,
+            "normalized_entropy": 0.2885695853975728,
+            "global_normalized_entropy": 0.1471002170018853,
+            "itfdf_similarity": 0.9080506593337105,
+            "tfidf_score": 1.2094289779629799
+          },
+          {
+            "type": "prototypical",
+            "name": "702d17acdac123eaadbf9af176848e9aa13098a9",
+            "frequency": 23,
+            "emotives": {},
+            "matches": [
+              "by_highest_utilization|PAY_0|-1",
+              "by_highest_utilization|highest_utilization|q1",
+              "by_highest_utilization|months_late|2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "by_highest_utilization|PAY_0|-1",
+                "by_highest_utilization|highest_utilization|q1",
+                "by_highest_utilization|months_late|2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "by_august_payment|PAY_0|-1",
+                "by_august_payment|august_payment|q1",
+                "by_august_payment|months_late|2",
+                "by_average_utilization|PAY_0|-1",
+                "by_average_utilization|average_utilization|q2",
+                "by_average_utilization|months_late|2",
+                "by_bill_trend|PAY_0|-1",
+                "by_bill_trend|bill_trend|q3",
+                "by_bill_trend|months_late|2",
+                "by_latest_bill|PAY_0|-1",
+                "by_latest_bill|latest_bill|q2",
+                "by_latest_bill|months_late|2",
+                "by_share_paid|PAY_0|-1",
+                "by_share_paid|months_late|2",
+                "by_share_paid|share_paid|q3"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "by_august_payment|PAY_0|-1",
+              "by_august_payment|august_payment|q1",
+              "by_august_payment|months_late|2",
+              "by_average_utilization|PAY_0|-1",
+              "by_average_utilization|average_utilization|q2",
+              "by_average_utilization|months_late|2",
+              "by_bill_trend|PAY_0|-1",
+              "by_bill_trend|bill_trend|q3",
+              "by_bill_trend|months_late|2",
+              "by_latest_bill|PAY_0|-1",
+              "by_latest_bill|latest_bill|q2",
+              "by_latest_bill|months_late|2",
+              "by_share_paid|PAY_0|-1",
+              "by_share_paid|months_late|2",
+              "by_share_paid|share_paid|q3"
+            ],
+            "potential": 15.373366898730882,
+            "evidence": 0.75,
+            "similarity": 0.2727272727272727,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 13.521018518900966,
+            "predictive_information": 0.1823158020205059,
+            "sequence": [
+              [
+                "by_highest_utilization|PAY_0|-1",
+                "by_highest_utilization|highest_utilization|q1",
+                "by_highest_utilization|months_late|2"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.00047916666666666664,
+            "bayesian_likelihood": -42.86348765616529,
+            "good_odds": -53.89067248549152,
+            "bayesian_posterior": 5.98812827956467e-17,
+            "entropy": 2.0,
+            "normalized_entropy": 0.2885695853975728,
+            "global_normalized_entropy": 0.14458287513309565,
+            "itfdf_similarity": 0.929291569274306,
+            "tfidf_score": 1.2217738375065685
+          },
+          {
+            "type": "prototypical",
+            "name": "088179b8426dae8ca777dc44fb65e97eb7b40b07",
+            "frequency": 19,
+            "emotives": {},
+            "matches": [
+              "by_august_payment|PAY_0|-1",
+              "by_august_payment|august_payment|q1",
+              "by_august_payment|months_late|2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "by_august_payment|PAY_0|-1",
+                "by_august_payment|august_payment|q1",
+                "by_august_payment|months_late|2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "by_average_utilization|PAY_0|-1",
+                "by_average_utilization|average_utilization|q2",
+                "by_average_utilization|months_late|2",
+                "by_bill_trend|PAY_0|-1",
+                "by_bill_trend|bill_trend|q3",
+                "by_bill_trend|months_late|2",
+                "by_highest_utilization|PAY_0|-1",
+                "by_highest_utilization|highest_utilization|q1",
+                "by_highest_utilization|months_late|2",
+                "by_latest_bill|PAY_0|-1",
+                "by_latest_bill|latest_bill|q2",
+                "by_latest_bill|months_late|2",
+                "by_share_paid|PAY_0|-1",
+                "by_share_paid|months_late|2",
+                "by_share_paid|share_paid|q3"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "by_average_utilization|PAY_0|-1",
+              "by_average_utilization|average_utilization|q2",
+              "by_average_utilization|months_late|2",
+              "by_bill_trend|PAY_0|-1",
+              "by_bill_trend|bill_trend|q3",
+              "by_bill_trend|months_late|2",
+              "by_highest_utilization|PAY_0|-1",
+              "by_highest_utilization|highest_utilization|q1",
+              "by_highest_utilization|months_late|2",
+              "by_latest_bill|PAY_0|-1",
+              "by_latest_bill|latest_bill|q2",
+              "by_latest_bill|months_late|2",
+              "by_share_paid|PAY_0|-1",
+              "by_share_paid|months_late|2",
+              "by_share_paid|share_paid|q3"
+            ],
+            "potential": 15.179314968044244,
+            "evidence": 0.75,
+            "similarity": 0.2727272727272727,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 15.060866879228545,
+            "predictive_information": 0.2526467899121494,
+            "sequence": [
+              [
+                "by_august_payment|PAY_0|-1",
+                "by_august_payment|august_payment|q1",
+                "by_august_payment|months_late|2"
+              ],
+              [
+                "default|yes"
+              ]
+            ],
+            "future": [
+              [
+                "default|yes"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0003958333333333333,
+            "bayesian_likelihood": -42.86348765616529,
+            "good_odds": -54.166306928104945,
+            "bayesian_posterior": 4.94671466572735e-17,
+            "entropy": 2.0,
+            "normalized_entropy": 0.2885695853975728,
+            "global_normalized_entropy": 0.15147713077903788,
+            "itfdf_similarity": 0.9474503104764707,
+            "tfidf_score": 1.1936470724418982
+          },
+          {
+            "type": "prototypical",
+            "name": "368902a724cdd17c2a7d5ae2a8d0b83ac1d2b69e",
+            "frequency": 18,
+            "emotives": {},
+            "matches": [
+              "by_bill_trend|PAY_0|-1",
+              "by_bill_trend|bill_trend|q3",
+              "by_bill_trend|months_late|2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "by_bill_trend|PAY_0|-1",
+                "by_bill_trend|bill_trend|q3",
+                "by_bill_trend|months_late|2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "by_august_payment|PAY_0|-1",
+                "by_august_payment|august_payment|q1",
+                "by_august_payment|months_late|2",
+                "by_average_utilization|PAY_0|-1",
+                "by_average_utilization|average_utilization|q2",
+                "by_average_utilization|months_late|2",
+                "by_highest_utilization|PAY_0|-1",
+                "by_highest_utilization|highest_utilization|q1",
+                "by_highest_utilization|months_late|2",
+                "by_latest_bill|PAY_0|-1",
+                "by_latest_bill|latest_bill|q2",
+                "by_latest_bill|months_late|2",
+                "by_share_paid|PAY_0|-1",
+                "by_share_paid|months_late|2",
+                "by_share_paid|share_paid|q3"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "by_august_payment|PAY_0|-1",
+              "by_august_payment|august_payment|q1",
+              "by_august_payment|months_late|2",
+              "by_average_utilization|PAY_0|-1",
+              "by_average_utilization|average_utilization|q2",
+              "by_average_utilization|months_late|2",
+              "by_highest_utilization|PAY_0|-1",
+              "by_highest_utilization|highest_utilization|q1",
+              "by_highest_utilization|months_late|2",
+              "by_latest_bill|PAY_0|-1",
+              "by_latest_bill|latest_bill|q2",
+              "by_latest_bill|months_late|2",
+              "by_share_paid|PAY_0|-1",
+              "by_share_paid|months_late|2",
+              "by_share_paid|share_paid|q3"
+            ],
+            "potential": 15.143151632849642,
+            "evidence": 0.75,
+            "similarity": 0.2727272727272727,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 13.167381564286266,
+            "predictive_information": 0.14482485176750687,
+            "sequence": [
+              [
+                "by_bill_trend|PAY_0|-1",
+                "by_bill_trend|bill_trend|q3",
+                "by_bill_trend|months_late|2"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.000375,
+            "bayesian_likelihood": -42.86348765616529,
+            "good_odds": -54.24430944010622,
+            "bayesian_posterior": 4.6863612622680044e-17,
+            "entropy": 2.0,
+            "normalized_entropy": 0.2885695853975728,
+            "global_normalized_entropy": 0.15042346869882892,
+            "itfdf_similarity": 0.9491240639877921,
+            "tfidf_score": 1.1931855593190281
+          },
+          {
+            "type": "prototypical",
+            "name": "bc9601558ffd3c81605b876987147bb2af5d1158",
+            "frequency": 16,
+            "emotives": {},
+            "matches": [
+              "by_share_paid|PAY_0|-1",
+              "by_share_paid|months_late|2",
+              "by_share_paid|share_paid|q3"
+            ],
+            "past": [],
+            "present": [
+              [
+                "by_share_paid|PAY_0|-1",
+                "by_share_paid|months_late|2",
+                "by_share_paid|share_paid|q3"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "by_august_payment|PAY_0|-1",
+                "by_august_payment|august_payment|q1",
+                "by_august_payment|months_late|2",
+                "by_average_utilization|PAY_0|-1",
+                "by_average_utilization|average_utilization|q2",
+                "by_average_utilization|months_late|2",
+                "by_bill_trend|PAY_0|-1",
+                "by_bill_trend|bill_trend|q3",
+                "by_bill_trend|months_late|2",
+                "by_highest_utilization|PAY_0|-1",
+                "by_highest_utilization|highest_utilization|q1",
+                "by_highest_utilization|months_late|2",
+                "by_latest_bill|PAY_0|-1",
+                "by_latest_bill|latest_bill|q2",
+                "by_latest_bill|months_late|2"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "by_august_payment|PAY_0|-1",
+              "by_august_payment|august_payment|q1",
+              "by_august_payment|months_late|2",
+              "by_average_utilization|PAY_0|-1",
+              "by_average_utilization|average_utilization|q2",
+              "by_average_utilization|months_late|2",
+              "by_bill_trend|PAY_0|-1",
+              "by_bill_trend|bill_trend|q3",
+              "by_bill_trend|months_late|2",
+              "by_highest_utilization|PAY_0|-1",
+              "by_highest_utilization|highest_utilization|q1",
+              "by_highest_utilization|months_late|2",
+              "by_latest_bill|PAY_0|-1",
+              "by_latest_bill|latest_bill|q2",
+              "by_latest_bill|months_late|2"
+            ],
+            "potential": 15.09939799694177,
+            "evidence": 0.75,
+            "similarity": 0.2727272727272727,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 14.81293936578496,
+            "predictive_information": 0.2332417466311567,
+            "sequence": [
+              [
+                "by_share_paid|PAY_0|-1",
+                "by_share_paid|months_late|2",
+                "by_share_paid|share_paid|q3"
+              ],
+              [
+                "default|yes"
+              ]
+            ],
+            "future": [
+              [
+                "default|yes"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0003333333333333333,
+            "bayesian_likelihood": -42.86348765616529,
+            "good_odds": -54.41423444154853,
+            "bayesian_posterior": 4.165654455349348e-17,
+            "entropy": 2.0,
+            "normalized_entropy": 0.2885695853975728,
+            "global_normalized_entropy": 0.14761950048970512,
+            "itfdf_similarity": 0.952542275785141,
+            "tfidf_score": 1.2108951637644791
+          },
+          {
+            "type": "prototypical",
+            "name": "0b059449959cfc4b24575a429b0297515d14af26",
+            "frequency": 15,
+            "emotives": {},
+            "matches": [
+              "by_latest_bill|PAY_0|-1",
+              "by_latest_bill|latest_bill|q2",
+              "by_latest_bill|months_late|2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "by_latest_bill|PAY_0|-1",
+                "by_latest_bill|latest_bill|q2",
+                "by_latest_bill|months_late|2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "by_august_payment|PAY_0|-1",
+                "by_august_payment|august_payment|q1",
+                "by_august_payment|months_late|2",
+                "by_average_utilization|PAY_0|-1",
+                "by_average_utilization|average_utilization|q2",
+                "by_average_utilization|months_late|2",
+                "by_bill_trend|PAY_0|-1",
+                "by_bill_trend|bill_trend|q3",
+                "by_bill_trend|months_late|2",
+                "by_highest_utilization|PAY_0|-1",
+                "by_highest_utilization|highest_utilization|q1",
+                "by_highest_utilization|months_late|2",
+                "by_share_paid|PAY_0|-1",
+                "by_share_paid|months_late|2",
+                "by_share_paid|share_paid|q3"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "by_august_payment|PAY_0|-1",
+              "by_august_payment|august_payment|q1",
+              "by_august_payment|months_late|2",
+              "by_average_utilization|PAY_0|-1",
+              "by_average_utilization|average_utilization|q2",
+              "by_average_utilization|months_late|2",
+              "by_bill_trend|PAY_0|-1",
+              "by_bill_trend|bill_trend|q3",
+              "by_bill_trend|months_late|2",
+              "by_highest_utilization|PAY_0|-1",
+              "by_highest_utilization|highest_utilization|q1",
+              "by_highest_utilization|months_late|2",
+              "by_share_paid|PAY_0|-1",
+              "by_share_paid|months_late|2",
+              "by_share_paid|share_paid|q3"
+            ],
+            "potential": 15.065135542929877,
+            "evidence": 0.75,
+            "similarity": 0.2727272727272727,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 12.904347158452472,
+            "predictive_information": 0.1339556806108922,
+            "sequence": [
+              [
+                "by_latest_bill|PAY_0|-1",
+                "by_latest_bill|latest_bill|q2",
+                "by_latest_bill|months_late|2"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0003125,
+            "bayesian_likelihood": -42.86348765616529,
+            "good_odds": -54.507343845940014,
+            "bayesian_posterior": 3.905301051890007e-17,
+            "entropy": 2.0,
+            "normalized_entropy": 0.2885695853975728,
+            "global_normalized_entropy": 0.14680968470221373,
+            "itfdf_similarity": 0.9558914702518908,
+            "tfidf_score": 1.2128302412426213
+          },
+          {
+            "type": "prototypical",
+            "name": "780ee2aed6497197b31f594b0c324ed319790a04",
+            "frequency": 13,
+            "emotives": {},
+            "matches": [
+              "by_highest_utilization|PAY_0|-1",
+              "by_highest_utilization|highest_utilization|q1",
+              "by_highest_utilization|months_late|2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "by_highest_utilization|PAY_0|-1",
+                "by_highest_utilization|highest_utilization|q1",
+                "by_highest_utilization|months_late|2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "by_august_payment|PAY_0|-1",
+                "by_august_payment|august_payment|q1",
+                "by_august_payment|months_late|2",
+                "by_average_utilization|PAY_0|-1",
+                "by_average_utilization|average_utilization|q2",
+                "by_average_utilization|months_late|2",
+                "by_bill_trend|PAY_0|-1",
+                "by_bill_trend|bill_trend|q3",
+                "by_bill_trend|months_late|2",
+                "by_latest_bill|PAY_0|-1",
+                "by_latest_bill|latest_bill|q2",
+                "by_latest_bill|months_late|2",
+                "by_share_paid|PAY_0|-1",
+                "by_share_paid|months_late|2",
+                "by_share_paid|share_paid|q3"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "by_august_payment|PAY_0|-1",
+              "by_august_payment|august_payment|q1",
+              "by_august_payment|months_late|2",
+              "by_average_utilization|PAY_0|-1",
+              "by_average_utilization|average_utilization|q2",
+              "by_average_utilization|months_late|2",
+              "by_bill_trend|PAY_0|-1",
+              "by_bill_trend|bill_trend|q3",
+              "by_bill_trend|months_late|2",
+              "by_latest_bill|PAY_0|-1",
+              "by_latest_bill|latest_bill|q2",
+              "by_latest_bill|months_late|2",
+              "by_share_paid|PAY_0|-1",
+              "by_share_paid|months_late|2",
+              "by_share_paid|share_paid|q3"
+            ],
+            "potential": 14.985520129946888,
+            "evidence": 0.75,
+            "similarity": 0.2727272727272727,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 14.51337908392605,
+            "predictive_information": 0.20813722294780085,
+            "sequence": [
+              [
+                "by_highest_utilization|PAY_0|-1",
+                "by_highest_utilization|highest_utilization|q1",
+                "by_highest_utilization|months_late|2"
+              ],
+              [
+                "default|yes"
+              ]
+            ],
+            "future": [
+              [
+                "default|yes"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0002708333333333333,
+            "bayesian_likelihood": -42.86348765616529,
+            "good_odds": -54.71379472340744,
+            "bayesian_posterior": 3.384594244971342e-17,
+            "entropy": 2.0,
+            "normalized_entropy": 0.2885695853975728,
+            "global_normalized_entropy": 0.14510215862091547,
+            "itfdf_similarity": 0.960034365241999,
+            "tfidf_score": 1.223240023308068
+          },
+          {
+            "type": "prototypical",
+            "name": "604809ff5c1d2525e52d25aed68b21dc1060b85a",
+            "frequency": 13,
+            "emotives": {},
+            "matches": [
+              "by_average_utilization|PAY_0|-1",
+              "by_average_utilization|average_utilization|q2",
+              "by_average_utilization|months_late|2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "by_average_utilization|PAY_0|-1",
+                "by_average_utilization|average_utilization|q2",
+                "by_average_utilization|months_late|2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "by_august_payment|PAY_0|-1",
+                "by_august_payment|august_payment|q1",
+                "by_august_payment|months_late|2",
+                "by_bill_trend|PAY_0|-1",
+                "by_bill_trend|bill_trend|q3",
+                "by_bill_trend|months_late|2",
+                "by_highest_utilization|PAY_0|-1",
+                "by_highest_utilization|highest_utilization|q1",
+                "by_highest_utilization|months_late|2",
+                "by_latest_bill|PAY_0|-1",
+                "by_latest_bill|latest_bill|q2",
+                "by_latest_bill|months_late|2",
+                "by_share_paid|PAY_0|-1",
+                "by_share_paid|months_late|2",
+                "by_share_paid|share_paid|q3"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "by_august_payment|PAY_0|-1",
+              "by_august_payment|august_payment|q1",
+              "by_august_payment|months_late|2",
+              "by_bill_trend|PAY_0|-1",
+              "by_bill_trend|bill_trend|q3",
+              "by_bill_trend|months_late|2",
+              "by_highest_utilization|PAY_0|-1",
+              "by_highest_utilization|highest_utilization|q1",
+              "by_highest_utilization|months_late|2",
+              "by_latest_bill|PAY_0|-1",
+              "by_latest_bill|latest_bill|q2",
+              "by_latest_bill|months_late|2",
+              "by_share_paid|PAY_0|-1",
+              "by_share_paid|months_late|2",
+              "by_share_paid|share_paid|q3"
+            ],
+            "potential": 14.971508883926138,
+            "evidence": 0.75,
+            "similarity": 0.2727272727272727,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 12.697896280985047,
+            "predictive_information": 0.1219830797486888,
+            "sequence": [
+              [
+                "by_average_utilization|PAY_0|-1",
+                "by_average_utilization|average_utilization|q2",
+                "by_average_utilization|months_late|2"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0002708333333333333,
+            "bayesian_likelihood": -42.86348765616529,
+            "good_odds": -54.71379472340744,
+            "bayesian_posterior": 3.384594244971342e-17,
+            "entropy": 2.0,
+            "normalized_entropy": 0.2885695853975728,
+            "global_normalized_entropy": 0.14585340095944585,
+            "itfdf_similarity": 0.960733914105896,
+            "tfidf_score": 1.215456147837614
+          },
+          {
+            "type": "prototypical",
+            "name": "9e4bffe2d7debba27ad1d5e2cd5955c5e30f01b7",
+            "frequency": 8,
+            "emotives": {},
+            "matches": [
+              "by_average_utilization|PAY_0|-1",
+              "by_average_utilization|average_utilization|q2",
+              "by_average_utilization|months_late|2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "by_average_utilization|PAY_0|-1",
+                "by_average_utilization|average_utilization|q2",
+                "by_average_utilization|months_late|2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "by_august_payment|PAY_0|-1",
+                "by_august_payment|august_payment|q1",
+                "by_august_payment|months_late|2",
+                "by_bill_trend|PAY_0|-1",
+                "by_bill_trend|bill_trend|q3",
+                "by_bill_trend|months_late|2",
+                "by_highest_utilization|PAY_0|-1",
+                "by_highest_utilization|highest_utilization|q1",
+                "by_highest_utilization|months_late|2",
+                "by_latest_bill|PAY_0|-1",
+                "by_latest_bill|latest_bill|q2",
+                "by_latest_bill|months_late|2",
+                "by_share_paid|PAY_0|-1",
+                "by_share_paid|months_late|2",
+                "by_share_paid|share_paid|q3"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "by_august_payment|PAY_0|-1",
+              "by_august_payment|august_payment|q1",
+              "by_august_payment|months_late|2",
+              "by_bill_trend|PAY_0|-1",
+              "by_bill_trend|bill_trend|q3",
+              "by_bill_trend|months_late|2",
+              "by_highest_utilization|PAY_0|-1",
+              "by_highest_utilization|highest_utilization|q1",
+              "by_highest_utilization|months_late|2",
+              "by_latest_bill|PAY_0|-1",
+              "by_latest_bill|latest_bill|q2",
+              "by_latest_bill|months_late|2",
+              "by_share_paid|PAY_0|-1",
+              "by_share_paid|months_late|2",
+              "by_share_paid|share_paid|q3"
+            ],
+            "potential": 14.641468862049406,
+            "evidence": 0.75,
+            "similarity": 0.2727272727272727,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 13.81293936578496,
+            "predictive_information": 0.14754693373660455,
+            "sequence": [
+              [
+                "by_average_utilization|PAY_0|-1",
+                "by_average_utilization|average_utilization|q2",
+                "by_average_utilization|months_late|2"
+              ],
+              [
+                "default|yes"
+              ]
+            ],
+            "future": [
+              [
+                "default|yes"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.00016666666666666666,
+            "bayesian_likelihood": -42.86348765616529,
+            "good_odds": -55.41423444154853,
+            "bayesian_posterior": 2.082827227674674e-17,
+            "entropy": 2.0,
+            "normalized_entropy": 0.2885695853975728,
+            "global_normalized_entropy": 0.14637268444726567,
+            "itfdf_similarity": 0.9758362548343975,
+            "tfidf_score": 1.2169223336391135
+          },
+          {
+            "type": "prototypical",
+            "name": "88358d77b40cdbac2dd68089ec87fb3d02e326b0",
+            "frequency": 8,
+            "emotives": {},
+            "matches": [
+              "by_bill_trend|PAY_0|-1",
+              "by_bill_trend|bill_trend|q3",
+              "by_bill_trend|months_late|2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "by_bill_trend|PAY_0|-1",
+                "by_bill_trend|bill_trend|q3",
+                "by_bill_trend|months_late|2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "by_august_payment|PAY_0|-1",
+                "by_august_payment|august_payment|q1",
+                "by_august_payment|months_late|2",
+                "by_average_utilization|PAY_0|-1",
+                "by_average_utilization|average_utilization|q2",
+                "by_average_utilization|months_late|2",
+                "by_highest_utilization|PAY_0|-1",
+                "by_highest_utilization|highest_utilization|q1",
+                "by_highest_utilization|months_late|2",
+                "by_latest_bill|PAY_0|-1",
+                "by_latest_bill|latest_bill|q2",
+                "by_latest_bill|months_late|2",
+                "by_share_paid|PAY_0|-1",
+                "by_share_paid|months_late|2",
+                "by_share_paid|share_paid|q3"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "by_august_payment|PAY_0|-1",
+              "by_august_payment|august_payment|q1",
+              "by_august_payment|months_late|2",
+              "by_average_utilization|PAY_0|-1",
+              "by_average_utilization|average_utilization|q2",
+              "by_average_utilization|months_late|2",
+              "by_highest_utilization|PAY_0|-1",
+              "by_highest_utilization|highest_utilization|q1",
+              "by_highest_utilization|months_late|2",
+              "by_latest_bill|PAY_0|-1",
+              "by_latest_bill|latest_bill|q2",
+              "by_latest_bill|months_late|2",
+              "by_share_paid|PAY_0|-1",
+              "by_share_paid|months_late|2",
+              "by_share_paid|share_paid|q3"
+            ],
+            "potential": 14.591894953552684,
+            "evidence": 0.75,
+            "similarity": 0.2727272727272727,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 13.81293936578496,
+            "predictive_information": 0.140410799969692,
+            "sequence": [
+              [
+                "by_bill_trend|PAY_0|-1",
+                "by_bill_trend|bill_trend|q3",
+                "by_bill_trend|months_late|2"
+              ],
+              [
+                "default|yes"
+              ]
+            ],
+            "future": [
+              [
+                "default|yes"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.00016666666666666666,
+            "bayesian_likelihood": -42.86348765616529,
+            "good_odds": -55.41423444154853,
+            "bayesian_posterior": 2.082827227674674e-17,
+            "entropy": 2.0,
+            "normalized_entropy": 0.2885695853975728,
+            "global_normalized_entropy": 0.15094275218664874,
+            "itfdf_similarity": 0.9773884728834632,
+            "tfidf_score": 1.1946517451205274
+          },
+          {
+            "type": "prototypical",
+            "name": "4616dfa6f17bbd0b42f598936772baa5a75ea836",
+            "frequency": 4,
+            "emotives": {},
+            "matches": [
+              "by_latest_bill|PAY_0|-1",
+              "by_latest_bill|latest_bill|q2",
+              "by_latest_bill|months_late|2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "by_latest_bill|PAY_0|-1",
+                "by_latest_bill|latest_bill|q2",
+                "by_latest_bill|months_late|2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "by_august_payment|PAY_0|-1",
+                "by_august_payment|august_payment|q1",
+                "by_august_payment|months_late|2",
+                "by_average_utilization|PAY_0|-1",
+                "by_average_utilization|average_utilization|q2",
+                "by_average_utilization|months_late|2",
+                "by_bill_trend|PAY_0|-1",
+                "by_bill_trend|bill_trend|q3",
+                "by_bill_trend|months_late|2",
+                "by_highest_utilization|PAY_0|-1",
+                "by_highest_utilization|highest_utilization|q1",
+                "by_highest_utilization|months_late|2",
+                "by_share_paid|PAY_0|-1",
+                "by_share_paid|months_late|2",
+                "by_share_paid|share_paid|q3"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "by_august_payment|PAY_0|-1",
+              "by_august_payment|august_payment|q1",
+              "by_august_payment|months_late|2",
+              "by_average_utilization|PAY_0|-1",
+              "by_average_utilization|average_utilization|q2",
+              "by_average_utilization|months_late|2",
+              "by_bill_trend|PAY_0|-1",
+              "by_bill_trend|bill_trend|q3",
+              "by_bill_trend|months_late|2",
+              "by_highest_utilization|PAY_0|-1",
+              "by_highest_utilization|highest_utilization|q1",
+              "by_highest_utilization|months_late|2",
+              "by_share_paid|PAY_0|-1",
+              "by_share_paid|months_late|2",
+              "by_share_paid|share_paid|q3"
+            ],
+            "potential": 14.166628223040291,
+            "evidence": 0.75,
+            "similarity": 0.2727272727272727,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 12.81293936578496,
+            "predictive_information": 0.09177185690682725,
+            "sequence": [
+              [
+                "by_latest_bill|PAY_0|-1",
+                "by_latest_bill|latest_bill|q2",
+                "by_latest_bill|months_late|2"
+              ],
+              [
+                "default|yes"
+              ]
+            ],
+            "future": [
+              [
+                "default|yes"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 8.333333333333333e-05,
+            "bayesian_likelihood": -42.86348765616529,
+            "good_odds": -56.41423444154853,
+            "bayesian_posterior": 1.041413613837337e-17,
+            "entropy": 2.0,
+            "normalized_entropy": 0.2885695853975728,
+            "global_normalized_entropy": 0.14732896819003355,
+            "itfdf_similarity": 0.9882377254005043,
+            "tfidf_score": 1.2142964270441206
+          }
+        ],
+        "future_potentials": [
+          {
+            "next_event": [
+              "default|no"
+            ],
+            "probability": 0.6159266988387313,
+            "supporting_patterns": 6
+          },
+          {
+            "next_event": [
+              "default|yes"
+            ],
+            "probability": 0.3840733011612686,
+            "supporting_patterns": 6
+          }
+        ],
+        "chance_posterior": 1.0,
+        "ends_here": 0.0,
+        "session_id": "session-b76569f67e2b41eb86b8550a501b3e86-1796921995541",
+        "processor_id": null,
+        "count": 12,
+        "time": null,
+        "unique_id": null
+      }
+    },
+    "recency": {
+      "title": "The same patterns, weighted by how recent their event is",
+      "client_id": 17619,
+      "events": [
+        [
+          "Apr|status|0",
+          "Apr|months_late_so_far|0",
+          "Apr|utilization|q2",
+          "Apr|paid|q1"
+        ],
+        [
+          "May|status|0",
+          "May|months_late_so_far|0",
+          "May|utilization|q2",
+          "May|paid|q1"
+        ],
+        [
+          "Jun|status|-1",
+          "Jun|months_late_so_far|0",
+          "Jun|utilization|q2",
+          "Jun|paid|q1"
+        ],
+        [
+          "Jul|status|2",
+          "Jul|months_late_so_far|1",
+          "Jul|utilization|q2",
+          "Jul|paid|q4"
+        ],
+        [
+          "Aug|status|3",
+          "Aug|months_late_so_far|2",
+          "Aug|utilization|q2",
+          "Aug|paid|q1"
+        ],
+        [
+          "Sep|status|-1",
+          "Sep|months_late_so_far|2",
+          "Sep|utilization|q2",
+          "Sep|paid|q1"
+        ]
+      ],
+      "best_potential_by_month": [
+        {
+          "month": "Apr",
+          "as six events": 9.913,
+          "in one event": 18.731
+        },
+        {
+          "month": "May",
+          "as six events": 10.319,
+          "in one event": 18.605
+        },
+        {
+          "month": "Jun",
+          "as six events": 10.803,
+          "in one event": 18.334
+        },
+        {
+          "month": "Jul",
+          "as six events": 10.149,
+          "in one event": 16.607
+        },
+        {
+          "month": "Aug",
+          "as six events": 11.201,
+          "in one event": 16.133
+        },
+        {
+          "month": "Sep",
+          "as six events": 16.513,
+          "in one event": 16.495
+        }
+      ],
+      "as_six_events": {
+        "predictions": [
+          {
+            "type": "prototypical",
+            "name": "12ff7b382be187bfae3efef0f8edca01783e56c3",
+            "frequency": 12,
+            "emotives": {},
+            "matches": [
+              "Sep|months_late_so_far|2",
+              "Sep|paid|q1",
+              "Sep|status|-1",
+              "Sep|utilization|q2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "Sep|months_late_so_far|2",
+                "Sep|paid|q1",
+                "Sep|status|-1",
+                "Sep|utilization|q2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2"
+              ],
+              [
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2"
+              ],
+              [
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2"
+              ],
+              [
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2",
+                "Jul|utilization|q2"
+              ],
+              [
+                "Aug|months_late_so_far|2",
+                "Aug|paid|q1",
+                "Aug|status|3",
+                "Aug|utilization|q2"
+              ],
+              []
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "Apr|months_late_so_far|0",
+              "Apr|paid|q1",
+              "Apr|status|0",
+              "Apr|utilization|q2",
+              "May|months_late_so_far|0",
+              "May|paid|q1",
+              "May|status|0",
+              "May|utilization|q2",
+              "Jun|months_late_so_far|0",
+              "Jun|paid|q1",
+              "Jun|status|-1",
+              "Jun|utilization|q2",
+              "Jul|months_late_so_far|1",
+              "Jul|paid|q4",
+              "Jul|status|2",
+              "Jul|utilization|q2",
+              "Aug|months_late_so_far|2",
+              "Aug|paid|q1",
+              "Aug|status|3",
+              "Aug|utilization|q2"
+            ],
+            "potential": 16.513271093396263,
+            "evidence": 0.8,
+            "similarity": 0.27586206896551724,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 21.115845253300048,
+            "predictive_information": 0.8721958294804188,
+            "sequence": [
+              [
+                "Sep|months_late_so_far|2",
+                "Sep|paid|q1",
+                "Sep|status|-1",
+                "Sep|utilization|q2"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.0,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.00025,
+            "bayesian_likelihood": -56.335630617198305,
+            "good_odds": -68.3014149018604,
+            "bayesian_posterior": 2.749320486687764e-21,
+            "entropy": 2.321928094887362,
+            "normalized_entropy": 0.32910491055662733,
+            "global_normalized_entropy": 0.20734972659196738,
+            "itfdf_similarity": 0.9988880040346102,
+            "tfidf_score": 0.8891621360969706
+          },
+          {
+            "type": "prototypical",
+            "name": "31788e31445aef2547abd0b3464bf87bc880f4b3",
+            "frequency": 7,
+            "emotives": {},
+            "matches": [
+              "Sep|months_late_so_far|2",
+              "Sep|paid|q1",
+              "Sep|status|-1",
+              "Sep|utilization|q2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "Sep|months_late_so_far|2",
+                "Sep|paid|q1",
+                "Sep|status|-1",
+                "Sep|utilization|q2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2"
+              ],
+              [
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2"
+              ],
+              [
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2"
+              ],
+              [
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2",
+                "Jul|utilization|q2"
+              ],
+              [
+                "Aug|months_late_so_far|2",
+                "Aug|paid|q1",
+                "Aug|status|3",
+                "Aug|utilization|q2"
+              ],
+              []
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "Apr|months_late_so_far|0",
+              "Apr|paid|q1",
+              "Apr|status|0",
+              "Apr|utilization|q2",
+              "May|months_late_so_far|0",
+              "May|paid|q1",
+              "May|status|0",
+              "May|utilization|q2",
+              "Jun|months_late_so_far|0",
+              "Jun|paid|q1",
+              "Jun|status|-1",
+              "Jun|utilization|q2",
+              "Jul|months_late_so_far|1",
+              "Jul|paid|q4",
+              "Jul|status|2",
+              "Jul|utilization|q2",
+              "Aug|months_late_so_far|2",
+              "Aug|paid|q1",
+              "Aug|status|3",
+              "Aug|utilization|q2"
+            ],
+            "potential": 16.146870365929328,
+            "evidence": 0.8,
+            "similarity": 0.27586206896551724,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 22.153720477577497,
+            "predictive_information": 0.9864063706974067,
+            "sequence": [
+              [
+                "Sep|months_late_so_far|2",
+                "Sep|paid|q1",
+                "Sep|status|-1",
+                "Sep|utilization|q2"
+              ],
+              [
+                "default|yes"
+              ]
+            ],
+            "future": [
+              [
+                "default|yes"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.0,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.00014583333333333335,
+            "bayesian_likelihood": -56.335630617198305,
+            "good_odds": -69.07902248052395,
+            "bayesian_posterior": 1.6037702839011994e-21,
+            "entropy": 2.321928094887362,
+            "normalized_entropy": 0.32910491055662733,
+            "global_normalized_entropy": 0.2097391485857818,
+            "itfdf_similarity": 0.999351335686856,
+            "tfidf_score": 0.8935628223937402
+          },
+          {
+            "type": "prototypical",
+            "name": "c33c232bcd70d7bad29730e007d88c24ebe9ddd5",
+            "frequency": 60,
+            "emotives": {},
+            "matches": [
+              "Sep|paid|q1",
+              "Sep|status|-1",
+              "Sep|utilization|q2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "Sep|months_late_so_far|0",
+                "Sep|paid|q1",
+                "Sep|status|-1",
+                "Sep|utilization|q2"
+              ]
+            ],
+            "missing": [
+              [
+                "Sep|months_late_so_far|0"
+              ]
+            ],
+            "extras": [
+              [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2"
+              ],
+              [
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2"
+              ],
+              [
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2"
+              ],
+              [
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2",
+                "Jul|utilization|q2"
+              ],
+              [
+                "Aug|months_late_so_far|2",
+                "Aug|paid|q1",
+                "Aug|status|3",
+                "Aug|utilization|q2"
+              ],
+              [
+                "Sep|months_late_so_far|2"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "Sep|months_late_so_far|0",
+              "Apr|months_late_so_far|0",
+              "Apr|paid|q1",
+              "Apr|status|0",
+              "Apr|utilization|q2",
+              "May|months_late_so_far|0",
+              "May|paid|q1",
+              "May|status|0",
+              "May|utilization|q2",
+              "Jun|months_late_so_far|0",
+              "Jun|paid|q1",
+              "Jun|status|-1",
+              "Jun|utilization|q2",
+              "Jul|months_late_so_far|1",
+              "Jul|paid|q4",
+              "Jul|status|2",
+              "Jul|utilization|q2",
+              "Aug|months_late_so_far|2",
+              "Aug|paid|q1",
+              "Aug|status|3",
+              "Aug|utilization|q2",
+              "Sep|months_late_so_far|2"
+            ],
+            "potential": 14.483909801958088,
+            "evidence": 0.6,
+            "similarity": 0.20689655172413793,
+            "fragmentation": 0.0,
+            "snr": -0.5555555555555556,
+            "confluence": 20.01014537403125,
+            "predictive_information": 0.11462348143206089,
+            "sequence": [
+              [
+                "Sep|months_late_so_far|0",
+                "Sep|paid|q1",
+                "Sep|status|-1",
+                "Sep|utilization|q2"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 0.75,
+            "event_cohesion": 0.125,
+            "onset_alignment": 0.0,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.00125,
+            "bayesian_likelihood": -73.83564660046062,
+            "good_odds": -83.47950279023534,
+            "bayesian_posterior": 7.41593026014465e-26,
+            "entropy": 2.321928094887362,
+            "normalized_entropy": 0.32910491055662733,
+            "global_normalized_entropy": 0.20623855171329547,
+            "itfdf_similarity": 0.9933698686524244,
+            "tfidf_score": 0.8923512237958
+          }
+        ],
+        "future_potentials": [
+          {
+            "next_event": [
+              "default|no"
+            ],
+            "probability": 0.6002567665954774,
+            "supporting_patterns": 62
+          },
+          {
+            "next_event": [
+              "default|yes"
+            ],
+            "probability": 0.39974323340452267,
+            "supporting_patterns": 63
+          }
+        ],
+        "chance_posterior": 1.0,
+        "ends_here": 0.0,
+        "session_id": "session-81388124d54b404e8480972900e34bd8-1796922800885",
+        "processor_id": null,
+        "count": 125,
+        "time": null,
+        "unique_id": null
+      },
+      "in_one_event": {
+        "predictions": [
+          {
+            "type": "prototypical",
+            "name": "d966842a4eb5f995d3f97fb3ac29428367e6ddf4",
+            "frequency": 149,
+            "emotives": {},
+            "matches": [
+              "Apr|months_late_so_far|0",
+              "Apr|paid|q1",
+              "Apr|status|0",
+              "Apr|utilization|q2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "Aug|months_late_so_far|2",
+                "Aug|paid|q1",
+                "Aug|status|3",
+                "Aug|utilization|q2",
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2",
+                "Jul|utilization|q2",
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2",
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2",
+                "Sep|months_late_so_far|2",
+                "Sep|paid|q1",
+                "Sep|status|-1",
+                "Sep|utilization|q2"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "Aug|months_late_so_far|2",
+              "Aug|paid|q1",
+              "Aug|status|3",
+              "Aug|utilization|q2",
+              "Jul|months_late_so_far|1",
+              "Jul|paid|q4",
+              "Jul|status|2",
+              "Jul|utilization|q2",
+              "Jun|months_late_so_far|0",
+              "Jun|paid|q1",
+              "Jun|status|-1",
+              "Jun|utilization|q2",
+              "May|months_late_so_far|0",
+              "May|paid|q1",
+              "May|status|0",
+              "May|utilization|q2",
+              "Sep|months_late_so_far|2",
+              "Sep|paid|q1",
+              "Sep|status|-1",
+              "Sep|utilization|q2"
+            ],
+            "potential": 18.730872940721333,
+            "evidence": 0.8,
+            "similarity": 0.27586206896551724,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 18.811318913972965,
+            "predictive_information": 0.46991911714331347,
+            "sequence": [
+              [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0031041666666666665,
+            "bayesian_likelihood": -62.274362976266396,
+            "good_odds": -70.60594124118748,
+            "bayesian_posterior": 5.565367074114585e-22,
+            "entropy": 2.321928094887362,
+            "normalized_entropy": 0.32910491055662733,
+            "global_normalized_entropy": 0.15011022239607774,
+            "itfdf_similarity": 0.9779732905765023,
+            "tfidf_score": 1.078836091295171
+          },
+          {
+            "type": "prototypical",
+            "name": "f564948dbc369c98c47371fef26fcdeb46c954b5",
+            "frequency": 160,
+            "emotives": {},
+            "matches": [
+              "May|months_late_so_far|0",
+              "May|paid|q1",
+              "May|status|0",
+              "May|utilization|q2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "Aug|months_late_so_far|2",
+                "Aug|paid|q1",
+                "Aug|status|3",
+                "Aug|utilization|q2",
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2",
+                "Jul|utilization|q2",
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2",
+                "Sep|months_late_so_far|2",
+                "Sep|paid|q1",
+                "Sep|status|-1",
+                "Sep|utilization|q2"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "Apr|months_late_so_far|0",
+              "Apr|paid|q1",
+              "Apr|status|0",
+              "Apr|utilization|q2",
+              "Aug|months_late_so_far|2",
+              "Aug|paid|q1",
+              "Aug|status|3",
+              "Aug|utilization|q2",
+              "Jul|months_late_so_far|1",
+              "Jul|paid|q4",
+              "Jul|status|2",
+              "Jul|utilization|q2",
+              "Jun|months_late_so_far|0",
+              "Jun|paid|q1",
+              "Jun|status|-1",
+              "Jun|utilization|q2",
+              "Sep|months_late_so_far|2",
+              "Sep|paid|q1",
+              "Sep|status|-1",
+              "Sep|utilization|q2"
+            ],
+            "potential": 18.605014711917857,
+            "evidence": 0.8,
+            "similarity": 0.27586206896551724,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 18.969619622103593,
+            "predictive_information": 0.4143464086832422,
+            "sequence": [
+              [
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.0033333333333333335,
+            "bayesian_likelihood": -62.21882184256097,
+            "good_odds": -70.44764053305686,
+            "bayesian_posterior": 6.210793299514613e-22,
+            "entropy": 2.321928094887362,
+            "normalized_entropy": 0.32910491055662733,
+            "global_normalized_entropy": 0.164927005452488,
+            "itfdf_similarity": 0.9779418271057799,
+            "tfidf_score": 1.0171042864040416
+          },
+          {
+            "type": "prototypical",
+            "name": "a612a2789e2ac3dd15caf7c170d0c2a57d99142c",
+            "frequency": 126,
+            "emotives": {},
+            "matches": [
+              "Jun|months_late_so_far|0",
+              "Jun|paid|q1",
+              "Jun|status|-1",
+              "Jun|utilization|q2"
+            ],
+            "past": [],
+            "present": [
+              [
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2"
+              ]
+            ],
+            "missing": [
+              []
+            ],
+            "extras": [
+              [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "Aug|months_late_so_far|2",
+                "Aug|paid|q1",
+                "Aug|status|3",
+                "Aug|utilization|q2",
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2",
+                "Jul|utilization|q2",
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2",
+                "Sep|months_late_so_far|2",
+                "Sep|paid|q1",
+                "Sep|status|-1",
+                "Sep|utilization|q2"
+              ]
+            ],
+            "fuzzy_matches": [],
+            "anomalies": [
+              "Apr|months_late_so_far|0",
+              "Apr|paid|q1",
+              "Apr|status|0",
+              "Apr|utilization|q2",
+              "Aug|months_late_so_far|2",
+              "Aug|paid|q1",
+              "Aug|status|3",
+              "Aug|utilization|q2",
+              "Jul|months_late_so_far|1",
+              "Jul|paid|q4",
+              "Jul|status|2",
+              "Jul|utilization|q2",
+              "May|months_late_so_far|0",
+              "May|paid|q1",
+              "May|status|0",
+              "May|utilization|q2",
+              "Sep|months_late_so_far|2",
+              "Sep|paid|q1",
+              "Sep|status|-1",
+              "Sep|utilization|q2"
+            ],
+            "potential": 18.333928940106397,
+            "evidence": 0.8,
+            "similarity": 0.27586206896551724,
+            "fragmentation": 0.0,
+            "snr": -0.42857142857142855,
+            "confluence": 20.3389876734491,
+            "predictive_information": 0.3159603048380778,
+            "sequence": [
+              [
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2"
+              ],
+              [
+                "default|no"
+              ]
+            ],
+            "future": [
+              [
+                "default|no"
+              ]
+            ],
+            "confidence": 1.0,
+            "event_cohesion": 0.16666666666666666,
+            "onset_alignment": 0.16666666666666666,
+            "weighted_similarity": null,
+            "weighted_evidence": null,
+            "weighted_confidence": null,
+            "weighted_snr": null,
+            "bayesian_prior": 0.002625,
+            "bayesian_likelihood": -60.50480561982802,
+            "good_odds": -69.07827248171135,
+            "bayesian_posterior": 1.604604235969332e-21,
+            "entropy": 2.321928094887362,
+            "normalized_entropy": 0.32910491055662733,
+            "global_normalized_entropy": 0.176717510891427,
+            "itfdf_similarity": 0.9840456854522794,
+            "tfidf_score": 0.9774091355104122
+          }
+        ],
+        "future_potentials": [
+          {
+            "next_event": [
+              "default|no"
+            ],
+            "probability": 0.7127143190881196,
+            "supporting_patterns": 62
+          },
+          {
+            "next_event": [
+              "default|yes"
+            ],
+            "probability": 0.28728568091188067,
+            "supporting_patterns": 63
+          }
+        ],
+        "chance_posterior": 1.0,
+        "ends_here": 0.0,
+        "session_id": "session-81388124d54b404e8480972900e34bd8-1796922800885",
+        "processor_id": null,
+        "count": 125,
+        "time": null,
+        "unique_id": null
+      }
+    },
+    "as_the_months_arrive": {
+      "title": "One client, asked after every month",
+      "client_id": 17619,
+      "events": [
+        [
+          "Apr|status|0",
+          "Apr|months_late_so_far|0",
+          "Apr|utilization|q2",
+          "Apr|paid|q1"
+        ],
+        [
+          "May|status|0",
+          "May|months_late_so_far|0",
+          "May|utilization|q2",
+          "May|paid|q1"
+        ],
+        [
+          "Jun|status|-1",
+          "Jun|months_late_so_far|0",
+          "Jun|utilization|q2",
+          "Jun|paid|q1"
+        ],
+        [
+          "Jul|status|2",
+          "Jul|months_late_so_far|1",
+          "Jul|utilization|q2",
+          "Jul|paid|q4"
+        ],
+        [
+          "Aug|status|3",
+          "Aug|months_late_so_far|2",
+          "Aug|utilization|q2",
+          "Aug|paid|q1"
+        ],
+        [
+          "Sep|status|-1",
+          "Sep|months_late_so_far|2",
+          "Sep|utilization|q2",
+          "Sep|paid|q1"
+        ]
+      ],
+      "after_each_month": [
+        {
+          "predictions": [
+            {
+              "type": "prototypical",
+              "name": "d966842a4eb5f995d3f97fb3ac29428367e6ddf4",
+              "frequency": 149,
+              "emotives": {},
+              "matches": [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ]
+              ],
+              "missing": [
+                []
+              ],
+              "extras": [
+                []
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [],
+              "potential": 23.753408277673948,
+              "evidence": 0.8,
+              "similarity": 0.8888888888888888,
+              "fragmentation": 0.0,
+              "snr": 1.0,
+              "confluence": 18.811318913972965,
+              "predictive_information": 1.505366439654479,
+              "sequence": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "default|no"
+                ]
+              ],
+              "future": [
+                [
+                  "default|no"
+                ]
+              ],
+              "confidence": 1.0,
+              "event_cohesion": 1.0,
+              "onset_alignment": 1.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.0031041666666666665,
+              "bayesian_likelihood": 24.164198921480853,
+              "good_odds": 15.832620656559772,
+              "bayesian_posterior": 0.7923647064519894,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.15011022239607774,
+              "itfdf_similarity": 1.0,
+              "tfidf_score": 1.078836091295171
+            },
+            {
+              "type": "prototypical",
+              "name": "87320cf0d780f823bf5794e5b699c938e3fc8076",
+              "frequency": 39,
+              "emotives": {},
+              "matches": [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ]
+              ],
+              "missing": [
+                []
+              ],
+              "extras": [
+                []
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [],
+              "potential": 22.842237400359473,
+              "evidence": 0.8,
+              "similarity": 0.8888888888888888,
+              "fragmentation": 0.0,
+              "snr": 1.0,
+              "confluence": 18.693035415314053,
+              "predictive_information": 0.7433281995004375,
+              "sequence": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "default|yes"
+                ]
+              ],
+              "future": [
+                [
+                  "default|yes"
+                ]
+              ],
+              "confidence": 1.0,
+              "event_cohesion": 1.0,
+              "onset_alignment": 1.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.0008125,
+              "bayesian_likelihood": 24.164198921480853,
+              "good_odds": 13.898854354959859,
+              "bayesian_posterior": 0.20739747350085624,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.15249964438989216,
+              "itfdf_similarity": 1.0,
+              "tfidf_score": 1.0832367775919407
+            },
+            {
+              "type": "prototypical",
+              "name": "2edbb68404dbd46547dc6ff10fecdb2306329414",
+              "frequency": 148,
+              "emotives": {},
+              "matches": [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q1"
+                ]
+              ],
+              "missing": [
+                [
+                  "Apr|utilization|q1"
+                ]
+              ],
+              "extras": [
+                [
+                  "Apr|utilization|q2"
+                ]
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Apr|utilization|q1",
+                "Apr|utilization|q2"
+              ],
+              "potential": 18.97424199970405,
+              "evidence": 0.6,
+              "similarity": 0.6666666666666666,
+              "fragmentation": 0.0,
+              "snr": 0.7142857142857143,
+              "confluence": 18.641362103648277,
+              "predictive_information": 0.012649596925566076,
+              "sequence": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q1"
+                ],
+                [
+                  "default|no"
+                ]
+              ],
+              "future": [
+                [
+                  "default|no"
+                ]
+              ],
+              "confidence": 0.75,
+              "event_cohesion": 0.75,
+              "onset_alignment": 0.75,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.0030833333333333333,
+              "bayesian_likelihood": 8.718141921612526,
+              "good_odds": 0.37684850185823215,
+              "bayesian_posterior": 1.7630884412284302e-05,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.15011022239607774,
+              "itfdf_similarity": 0.9976640241918382,
+              "tfidf_score": 1.078836091295171
+            }
+          ],
+          "future_potentials": [
+            {
+              "next_event": [
+                "default|no"
+              ],
+              "probability": 0.7132523545349017,
+              "supporting_patterns": 63
+            },
+            {
+              "next_event": [
+                "default|yes"
+              ],
+              "probability": 0.2867476454650979,
+              "supporting_patterns": 61
+            }
+          ],
+          "chance_posterior": 1.3577862155485176e-05,
+          "ends_here": 0.0,
+          "session_id": "session-28dc73b1446247b1a73a514e8814a4e7-1796922887187",
+          "processor_id": null,
+          "count": 3,
+          "time": null,
+          "unique_id": null
+        },
+        {
+          "predictions": [
+            {
+              "type": "prototypical",
+              "name": "f564948dbc369c98c47371fef26fcdeb46c954b5",
+              "frequency": 160,
+              "emotives": {},
+              "matches": [
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ]
+              ],
+              "missing": [
+                []
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                []
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2"
+              ],
+              "potential": 20.868977023292604,
+              "evidence": 0.8,
+              "similarity": 0.6153846153846154,
+              "fragmentation": 0.0,
+              "snr": 0.3333333333333333,
+              "confluence": 18.969619622103593,
+              "predictive_information": 1.3876806101986932,
+              "sequence": [
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ],
+                [
+                  "default|no"
+                ]
+              ],
+              "future": [
+                [
+                  "default|no"
+                ]
+              ],
+              "confidence": 1.0,
+              "event_cohesion": 0.5,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.0033333333333333335,
+              "bayesian_likelihood": 6.9320276756368315,
+              "good_odds": -1.2967910148590498,
+              "bayesian_posterior": 0.20537306494737964,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.164927005452488,
+              "itfdf_similarity": 0.9974818594762551,
+              "tfidf_score": 1.0171042864040416
+            },
+            {
+              "type": "prototypical",
+              "name": "e6ff6fa3a3ea4d7737374d5948e787142f6cb98a",
+              "frequency": 45,
+              "emotives": {},
+              "matches": [
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ]
+              ],
+              "missing": [
+                []
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                []
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2"
+              ],
+              "potential": 20.00666442605298,
+              "evidence": 0.8,
+              "similarity": 0.6153846153846154,
+              "fragmentation": 0.0,
+              "snr": 0.3333333333333333,
+              "confluence": 18.95502742648691,
+              "predictive_information": 0.7338904190985588,
+              "sequence": [
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ],
+                [
+                  "default|yes"
+                ]
+              ],
+              "future": [
+                [
+                  "default|yes"
+                ]
+              ],
+              "confidence": 1.0,
+              "event_cohesion": 0.5,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.0009375,
+              "bayesian_likelihood": 6.9320276756368315,
+              "good_odds": -3.1268660134167376,
+              "bayesian_posterior": 0.05776117451645051,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.16731642744630243,
+              "itfdf_similarity": 0.9992917729776968,
+              "tfidf_score": 1.0215049727008112
+            },
+            {
+              "type": "prototypical",
+              "name": "2b44c48a2473ca9c62d48bbf86631b2b36a67f2a",
+              "frequency": 101,
+              "emotives": {},
+              "matches": [
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q1"
+                ]
+              ],
+              "missing": [
+                [
+                  "May|utilization|q1"
+                ]
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "May|utilization|q2"
+                ]
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "May|utilization|q1",
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "May|utilization|q2"
+              ],
+              "potential": 16.71679794094049,
+              "evidence": 0.6,
+              "similarity": 0.46153846153846156,
+              "fragmentation": 0.0,
+              "snr": 0.09090909090909091,
+              "confluence": 18.23225555422443,
+              "predictive_information": 0.02182835743611538,
+              "sequence": [
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q1"
+                ],
+                [
+                  "default|no"
+                ]
+              ],
+              "future": [
+                [
+                  "default|no"
+                ]
+              ],
+              "confidence": 0.75,
+              "event_cohesion": 0.375,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.0021041666666666665,
+              "bayesian_likelihood": -8.514029324231497,
+              "good_odds": -17.406564626862945,
+              "bayesian_posterior": 2.904145719602324e-06,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.16289151962910914,
+              "itfdf_similarity": 0.9977205941248629,
+              "tfidf_score": 1.0254477512764983
+            }
+          ],
+          "future_potentials": [
+            {
+              "next_event": [
+                "default|no"
+              ],
+              "probability": 0.7060915297680366,
+              "supporting_patterns": 147
+            },
+            {
+              "next_event": [
+                "default|yes"
+              ],
+              "probability": 0.2939084702319634,
+              "supporting_patterns": 139
+            }
+          ],
+          "chance_posterior": 0.504564252266465,
+          "ends_here": 0.0,
+          "session_id": "session-28dc73b1446247b1a73a514e8814a4e7-1796922887187",
+          "processor_id": null,
+          "count": 3,
+          "time": null,
+          "unique_id": null
+        },
+        {
+          "predictions": [
+            {
+              "type": "prototypical",
+              "name": "a612a2789e2ac3dd15caf7c170d0c2a57d99142c",
+              "frequency": 126,
+              "emotives": {},
+              "matches": [
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q2"
+                ]
+              ],
+              "missing": [
+                []
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ],
+                []
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2"
+              ],
+              "potential": 19.56504500606507,
+              "evidence": 0.8,
+              "similarity": 0.47058823529411764,
+              "fragmentation": 0.0,
+              "snr": 0.0,
+              "confluence": 20.3389876734491,
+              "predictive_information": 1.594481570413959,
+              "sequence": [
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q2"
+                ],
+                [
+                  "default|no"
+                ]
+              ],
+              "future": [
+                [
+                  "default|no"
+                ]
+              ],
+              "confidence": 1.0,
+              "event_cohesion": 0.3333333333333333,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.002625,
+              "bayesian_likelihood": -8.641668481179668,
+              "good_odds": -17.215135343062997,
+              "bayesian_posterior": 6.572369241313952e-06,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.176717510891427,
+              "itfdf_similarity": 0.997424517535602,
+              "tfidf_score": 0.9774091355104122
+            },
+            {
+              "type": "prototypical",
+              "name": "ab1e3fc985d57580618718b78bf394fb16e0ce6e",
+              "frequency": 18,
+              "emotives": {},
+              "matches": [
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q2"
+                ]
+              ],
+              "missing": [
+                []
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ],
+                []
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2"
+              ],
+              "potential": 18.24224811734694,
+              "evidence": 0.8,
+              "similarity": 0.47058823529411764,
+              "fragmentation": 0.0,
+              "snr": 0.0,
+              "confluence": 19.3471155543325,
+              "predictive_information": 0.42091845006451645,
+              "sequence": [
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q2"
+                ],
+                [
+                  "default|yes"
+                ]
+              ],
+              "future": [
+                [
+                  "default|yes"
+                ]
+              ],
+              "confidence": 1.0,
+              "event_cohesion": 0.3333333333333333,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.000375,
+              "bayesian_likelihood": -8.641668481179668,
+              "good_odds": -20.0224902651206,
+              "bayesian_posterior": 9.389098916162802e-07,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.17910693288524143,
+              "itfdf_similarity": 0.9996320739336574,
+              "tfidf_score": 0.9818098218071818
+            },
+            {
+              "type": "prototypical",
+              "name": "bad3325e698458f5a02f7486b4c4161ab3a8cbbe",
+              "frequency": 221,
+              "emotives": {},
+              "matches": [
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q1"
+                ]
+              ],
+              "missing": [
+                [
+                  "Jun|utilization|q1"
+                ]
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ],
+                [
+                  "Jun|utilization|q2"
+                ]
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Jun|utilization|q1",
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2",
+                "Jun|utilization|q2"
+              ],
+              "potential": 16.484148995752395,
+              "evidence": 0.6,
+              "similarity": 0.35294117647058826,
+              "fragmentation": 0.0,
+              "snr": -0.2,
+              "confluence": 21.174626703510572,
+              "predictive_information": 0.07321555642445522,
+              "sequence": [
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q1"
+                ],
+                [
+                  "default|no"
+                ]
+              ],
+              "future": [
+                [
+                  "default|no"
+                ]
+              ],
+              "confidence": 0.75,
+              "event_cohesion": 0.25,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.004604166666666667,
+              "bayesian_likelihood": -24.092677123705524,
+              "good_odds": -31.855521349697334,
+              "bayesian_posterior": 2.573514493129241e-10,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.176717510891427,
+              "itfdf_similarity": 0.9937804788088538,
+              "tfidf_score": 0.9774091355104122
+            }
+          ],
+          "future_potentials": [
+            {
+              "next_event": [
+                "default|no"
+              ],
+              "probability": 0.7812480038260871,
+              "supporting_patterns": 116
+            },
+            {
+              "next_event": [
+                "default|yes"
+              ],
+              "probability": 0.21875199617391247,
+              "supporting_patterns": 113
+            }
+          ],
+          "chance_posterior": 0.9999863507376555,
+          "ends_here": 0.0,
+          "session_id": "session-28dc73b1446247b1a73a514e8814a4e7-1796922887187",
+          "processor_id": null,
+          "count": 3,
+          "time": null,
+          "unique_id": null
+        },
+        {
+          "predictions": [
+            {
+              "type": "prototypical",
+              "name": "414c0789de0f67a00f28228489e03888abf38851",
+              "frequency": 11,
+              "emotives": {},
+              "matches": [
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2",
+                "Jul|utilization|q2"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Jul|months_late_so_far|1",
+                  "Jul|paid|q4",
+                  "Jul|status|2",
+                  "Jul|utilization|q2"
+                ]
+              ],
+              "missing": [
+                []
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ],
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q2"
+                ],
+                []
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2",
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2"
+              ],
+              "potential": 17.266700597689958,
+              "evidence": 0.8,
+              "similarity": 0.38095238095238093,
+              "fragmentation": 0.0,
+              "snr": -0.2,
+              "confluence": 20.489023359210762,
+              "predictive_information": 1.3772926916017056,
+              "sequence": [
+                [
+                  "Jul|months_late_so_far|1",
+                  "Jul|paid|q4",
+                  "Jul|status|2",
+                  "Jul|utilization|q2"
+                ],
+                [
+                  "default|no"
+                ]
+              ],
+              "future": [
+                [
+                  "default|no"
+                ]
+              ],
+              "confidence": 1.0,
+              "event_cohesion": 0.25,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.00022916666666666666,
+              "bayesian_likelihood": -22.26149687010484,
+              "good_odds": -34.352812036850786,
+              "bayesian_posterior": 4.5579876219797e-11,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.18515984833125315,
+              "itfdf_similarity": 0.9997505761464632,
+              "tfidf_score": 0.9518652744245484
+            },
+            {
+              "type": "prototypical",
+              "name": "5a21768c38bd6ea8df2e605bbdb88480de88bf19",
+              "frequency": 1,
+              "emotives": {},
+              "matches": [
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2",
+                "Jul|utilization|q2"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Jul|months_late_so_far|1",
+                  "Jul|paid|q4",
+                  "Jul|status|2",
+                  "Jul|utilization|q2"
+                ]
+              ],
+              "missing": [
+                []
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ],
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q2"
+                ],
+                []
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2",
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2"
+              ],
+              "potential": 15.636651847561652,
+              "evidence": 0.8,
+              "similarity": 0.38095238095238093,
+              "fragmentation": 0.0,
+              "snr": -0.2,
+              "confluence": 18.845074543514468,
+              "predictive_information": 0.2690661944138842,
+              "sequence": [
+                [
+                  "Jul|months_late_so_far|1",
+                  "Jul|paid|q4",
+                  "Jul|status|2",
+                  "Jul|utilization|q2"
+                ],
+                [
+                  "default|yes"
+                ]
+              ],
+              "future": [
+                [
+                  "default|yes"
+                ]
+              ],
+              "confidence": 1.0,
+              "event_cohesion": 0.25,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 2.0833333333333333e-05,
+              "bayesian_likelihood": -22.26149687010484,
+              "good_odds": -37.81224365548808,
+              "bayesian_posterior": 4.143625110890639e-12,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.18754927032506757,
+              "itfdf_similarity": 0.9999773251042239,
+              "tfidf_score": 0.956265960721318
+            },
+            {
+              "type": "prototypical",
+              "name": "b0fddd37a651a63f0f331d7d6ccd1a569a21a6d3",
+              "frequency": 16,
+              "emotives": {},
+              "matches": [
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Jul|months_late_so_far|1",
+                  "Jul|paid|q4",
+                  "Jul|status|2",
+                  "Jul|utilization|q4"
+                ]
+              ],
+              "missing": [
+                [
+                  "Jul|utilization|q4"
+                ]
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ],
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q2"
+                ],
+                [
+                  "Jul|utilization|q2"
+                ]
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Jul|utilization|q4",
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2",
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2",
+                "Jul|utilization|q2"
+              ],
+              "potential": 14.278703320962798,
+              "evidence": 0.6,
+              "similarity": 0.2857142857142857,
+              "fragmentation": 0.0,
+              "snr": -0.3684210526315789,
+              "confluence": 20.86227559163391,
+              "predictive_information": 0.06939936772353146,
+              "sequence": [
+                [
+                  "Jul|months_late_so_far|1",
+                  "Jul|paid|q4",
+                  "Jul|status|2",
+                  "Jul|utilization|q4"
+                ],
+                [
+                  "default|no"
+                ]
+              ],
+              "future": [
+                [
+                  "default|no"
+                ]
+              ],
+              "confidence": 0.75,
+              "event_cohesion": 0.1875,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.0003333333333333333,
+              "bayesian_likelihood": -37.76151285336715,
+              "good_odds": -49.31225963875039,
+              "bayesian_posterior": 1.4306410909180362e-15,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.18717123017013187,
+              "itfdf_similarity": 0.9995001876596669,
+              "tfidf_score": 0.9460573578029511
+            }
+          ],
+          "future_potentials": [
+            {
+              "next_event": [
+                "default|no"
+              ],
+              "probability": 0.7795438853252483,
+              "supporting_patterns": 164
+            },
+            {
+              "next_event": [
+                "default|yes"
+              ],
+              "probability": 0.22045611467475135,
+              "supporting_patterns": 160
+            }
+          ],
+          "chance_posterior": 0.9999999998649578,
+          "ends_here": 0.0,
+          "session_id": "session-28dc73b1446247b1a73a514e8814a4e7-1796922887187",
+          "processor_id": null,
+          "count": 3,
+          "time": null,
+          "unique_id": null
+        },
+        {
+          "predictions": [
+            {
+              "type": "prototypical",
+              "name": "12cd288d1f22d8d31fc9ec3b40845291c8cdad85",
+              "frequency": 5,
+              "emotives": {},
+              "matches": [
+                "Aug|months_late_so_far|2",
+                "Aug|paid|q1",
+                "Aug|status|3",
+                "Aug|utilization|q2"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Aug|months_late_so_far|2",
+                  "Aug|paid|q1",
+                  "Aug|status|3",
+                  "Aug|utilization|q2"
+                ]
+              ],
+              "missing": [
+                []
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ],
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q2"
+                ],
+                [
+                  "Jul|months_late_so_far|1",
+                  "Jul|paid|q4",
+                  "Jul|status|2",
+                  "Jul|utilization|q2"
+                ],
+                []
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2",
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2",
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2",
+                "Jul|utilization|q2"
+              ],
+              "potential": 16.40724563867999,
+              "evidence": 0.8,
+              "similarity": 0.32,
+              "fragmentation": 0.0,
+              "snr": -0.3333333333333333,
+              "confluence": 26.092194763935687,
+              "predictive_information": 1.8561467287847233,
+              "sequence": [
+                [
+                  "Aug|months_late_so_far|2",
+                  "Aug|paid|q1",
+                  "Aug|status|3",
+                  "Aug|utilization|q2"
+                ],
+                [
+                  "default|yes"
+                ]
+              ],
+              "future": [
+                [
+                  "default|yes"
+                ]
+              ],
+              "confidence": 1.0,
+              "event_cohesion": 0.2,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.00010416666666666667,
+              "bayesian_likelihood": -34.62401712412043,
+              "good_odds": -47.85283581461631,
+              "bayesian_posterior": 3.934241744821345e-15,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.1857329606584211,
+              "itfdf_similarity": 0.9998736553531892,
+              "tfidf_score": 0.9730303397009449
+            },
+            {
+              "type": "prototypical",
+              "name": "faa3f4ddf57f78f3031153fdbd3794faecdc4480",
+              "frequency": 2,
+              "emotives": {},
+              "matches": [
+                "Aug|months_late_so_far|2",
+                "Aug|paid|q1",
+                "Aug|status|3",
+                "Aug|utilization|q2"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Aug|months_late_so_far|2",
+                  "Aug|paid|q1",
+                  "Aug|status|3",
+                  "Aug|utilization|q2"
+                ]
+              ],
+              "missing": [
+                []
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ],
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q2"
+                ],
+                [
+                  "Jul|months_late_so_far|1",
+                  "Jul|paid|q4",
+                  "Jul|status|2",
+                  "Jul|utilization|q2"
+                ],
+                []
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2",
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2",
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2",
+                "Jul|utilization|q2"
+              ],
+              "potential": 15.78436665843888,
+              "evidence": 0.8,
+              "similarity": 0.32,
+              "fragmentation": 0.0,
+              "snr": -0.3333333333333333,
+              "confluence": 22.954783866107324,
+              "predictive_information": 0.353050690403762,
+              "sequence": [
+                [
+                  "Aug|months_late_so_far|2",
+                  "Aug|paid|q1",
+                  "Aug|status|3",
+                  "Aug|utilization|q2"
+                ],
+                [
+                  "default|no"
+                ]
+              ],
+              "future": [
+                [
+                  "default|no"
+                ]
+              ],
+              "confidence": 1.0,
+              "event_cohesion": 0.2,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 4.1666666666666665e-05,
+              "bayesian_likelihood": -34.62401712412043,
+              "good_odds": -49.17476390950367,
+              "bayesian_posterior": 1.5736966979285466e-15,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.18334353866460668,
+              "itfdf_similarity": 0.9999494621412757,
+              "tfidf_score": 0.9686296534041754
+            },
+            {
+              "type": "prototypical",
+              "name": "35c116e380d21e1704069026738f4aed763cd89b",
+              "frequency": 7,
+              "emotives": {},
+              "matches": [
+                "Aug|months_late_so_far|2",
+                "Aug|paid|q1",
+                "Aug|status|3"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Aug|months_late_so_far|2",
+                  "Aug|paid|q1",
+                  "Aug|status|3",
+                  "Aug|utilization|q4"
+                ]
+              ],
+              "missing": [
+                [
+                  "Aug|utilization|q4"
+                ]
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ],
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q2"
+                ],
+                [
+                  "Jul|months_late_so_far|1",
+                  "Jul|paid|q4",
+                  "Jul|status|2",
+                  "Jul|utilization|q2"
+                ],
+                [
+                  "Aug|utilization|q2"
+                ]
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Aug|utilization|q4",
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2",
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2",
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2",
+                "Jul|utilization|q2",
+                "Aug|utilization|q2"
+              ],
+              "potential": 13.55995443559017,
+              "evidence": 0.6,
+              "similarity": 0.24,
+              "fragmentation": 0.0,
+              "snr": -0.4782608695652174,
+              "confluence": 26.267592079465135,
+              "predictive_information": 0.10765877811502743,
+              "sequence": [
+                [
+                  "Aug|months_late_so_far|2",
+                  "Aug|paid|q1",
+                  "Aug|status|3",
+                  "Aug|utilization|q4"
+                ],
+                [
+                  "default|yes"
+                ]
+              ],
+              "future": [
+                [
+                  "default|yes"
+                ]
+              ],
+              "confidence": 0.75,
+              "event_cohesion": 0.15,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.00014583333333333335,
+              "bayesian_likelihood": -50.13876965063964,
+              "good_odds": -62.88216151396528,
+              "bayesian_posterior": 1.1764763252715787e-19,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.18837707789347458,
+              "itfdf_similarity": 0.9997580309304033,
+              "tfidf_score": 0.9660431984444271
+            }
+          ],
+          "future_potentials": [
+            {
+              "next_event": [
+                "default|yes"
+              ],
+              "probability": 0.6060333306934665,
+              "supporting_patterns": 194
+            },
+            {
+              "next_event": [
+                "default|no"
+              ],
+              "probability": 0.3939666693065327,
+              "supporting_patterns": 204
+            }
+          ],
+          "chance_posterior": 0.999999999999994,
+          "ends_here": 0.0,
+          "session_id": "session-28dc73b1446247b1a73a514e8814a4e7-1796922887187",
+          "processor_id": null,
+          "count": 3,
+          "time": null,
+          "unique_id": null
+        },
+        {
+          "predictions": [
+            {
+              "type": "prototypical",
+              "name": "12ff7b382be187bfae3efef0f8edca01783e56c3",
+              "frequency": 12,
+              "emotives": {},
+              "matches": [
+                "Sep|months_late_so_far|2",
+                "Sep|paid|q1",
+                "Sep|status|-1",
+                "Sep|utilization|q2"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Sep|months_late_so_far|2",
+                  "Sep|paid|q1",
+                  "Sep|status|-1",
+                  "Sep|utilization|q2"
+                ]
+              ],
+              "missing": [
+                []
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ],
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q2"
+                ],
+                [
+                  "Jul|months_late_so_far|1",
+                  "Jul|paid|q4",
+                  "Jul|status|2",
+                  "Jul|utilization|q2"
+                ],
+                [
+                  "Aug|months_late_so_far|2",
+                  "Aug|paid|q1",
+                  "Aug|status|3",
+                  "Aug|utilization|q2"
+                ],
+                []
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2",
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2",
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2",
+                "Jul|utilization|q2",
+                "Aug|months_late_so_far|2",
+                "Aug|paid|q1",
+                "Aug|status|3",
+                "Aug|utilization|q2"
+              ],
+              "potential": 16.513271093396263,
+              "evidence": 0.8,
+              "similarity": 0.27586206896551724,
+              "fragmentation": 0.0,
+              "snr": -0.42857142857142855,
+              "confluence": 21.115845253300048,
+              "predictive_information": 0.8721958294804188,
+              "sequence": [
+                [
+                  "Sep|months_late_so_far|2",
+                  "Sep|paid|q1",
+                  "Sep|status|-1",
+                  "Sep|utilization|q2"
+                ],
+                [
+                  "default|no"
+                ]
+              ],
+              "future": [
+                [
+                  "default|no"
+                ]
+              ],
+              "confidence": 1.0,
+              "event_cohesion": 0.16666666666666666,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.00025,
+              "bayesian_likelihood": -56.335630617198305,
+              "good_odds": -68.3014149018604,
+              "bayesian_posterior": 2.749320486687764e-21,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.20734972659196738,
+              "itfdf_similarity": 0.9988880040346102,
+              "tfidf_score": 0.8891621360969706
+            },
+            {
+              "type": "prototypical",
+              "name": "31788e31445aef2547abd0b3464bf87bc880f4b3",
+              "frequency": 7,
+              "emotives": {},
+              "matches": [
+                "Sep|months_late_so_far|2",
+                "Sep|paid|q1",
+                "Sep|status|-1",
+                "Sep|utilization|q2"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Sep|months_late_so_far|2",
+                  "Sep|paid|q1",
+                  "Sep|status|-1",
+                  "Sep|utilization|q2"
+                ]
+              ],
+              "missing": [
+                []
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ],
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q2"
+                ],
+                [
+                  "Jul|months_late_so_far|1",
+                  "Jul|paid|q4",
+                  "Jul|status|2",
+                  "Jul|utilization|q2"
+                ],
+                [
+                  "Aug|months_late_so_far|2",
+                  "Aug|paid|q1",
+                  "Aug|status|3",
+                  "Aug|utilization|q2"
+                ],
+                []
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2",
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2",
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2",
+                "Jul|utilization|q2",
+                "Aug|months_late_so_far|2",
+                "Aug|paid|q1",
+                "Aug|status|3",
+                "Aug|utilization|q2"
+              ],
+              "potential": 16.146870365929328,
+              "evidence": 0.8,
+              "similarity": 0.27586206896551724,
+              "fragmentation": 0.0,
+              "snr": -0.42857142857142855,
+              "confluence": 22.153720477577497,
+              "predictive_information": 0.9864063706974067,
+              "sequence": [
+                [
+                  "Sep|months_late_so_far|2",
+                  "Sep|paid|q1",
+                  "Sep|status|-1",
+                  "Sep|utilization|q2"
+                ],
+                [
+                  "default|yes"
+                ]
+              ],
+              "future": [
+                [
+                  "default|yes"
+                ]
+              ],
+              "confidence": 1.0,
+              "event_cohesion": 0.16666666666666666,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.00014583333333333335,
+              "bayesian_likelihood": -56.335630617198305,
+              "good_odds": -69.07902248052395,
+              "bayesian_posterior": 1.6037702839011994e-21,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.2097391485857818,
+              "itfdf_similarity": 0.999351335686856,
+              "tfidf_score": 0.8935628223937402
+            },
+            {
+              "type": "prototypical",
+              "name": "c33c232bcd70d7bad29730e007d88c24ebe9ddd5",
+              "frequency": 60,
+              "emotives": {},
+              "matches": [
+                "Sep|paid|q1",
+                "Sep|status|-1",
+                "Sep|utilization|q2"
+              ],
+              "past": [],
+              "present": [
+                [
+                  "Sep|months_late_so_far|0",
+                  "Sep|paid|q1",
+                  "Sep|status|-1",
+                  "Sep|utilization|q2"
+                ]
+              ],
+              "missing": [
+                [
+                  "Sep|months_late_so_far|0"
+                ]
+              ],
+              "extras": [
+                [
+                  "Apr|months_late_so_far|0",
+                  "Apr|paid|q1",
+                  "Apr|status|0",
+                  "Apr|utilization|q2"
+                ],
+                [
+                  "May|months_late_so_far|0",
+                  "May|paid|q1",
+                  "May|status|0",
+                  "May|utilization|q2"
+                ],
+                [
+                  "Jun|months_late_so_far|0",
+                  "Jun|paid|q1",
+                  "Jun|status|-1",
+                  "Jun|utilization|q2"
+                ],
+                [
+                  "Jul|months_late_so_far|1",
+                  "Jul|paid|q4",
+                  "Jul|status|2",
+                  "Jul|utilization|q2"
+                ],
+                [
+                  "Aug|months_late_so_far|2",
+                  "Aug|paid|q1",
+                  "Aug|status|3",
+                  "Aug|utilization|q2"
+                ],
+                [
+                  "Sep|months_late_so_far|2"
+                ]
+              ],
+              "fuzzy_matches": [],
+              "anomalies": [
+                "Sep|months_late_so_far|0",
+                "Apr|months_late_so_far|0",
+                "Apr|paid|q1",
+                "Apr|status|0",
+                "Apr|utilization|q2",
+                "May|months_late_so_far|0",
+                "May|paid|q1",
+                "May|status|0",
+                "May|utilization|q2",
+                "Jun|months_late_so_far|0",
+                "Jun|paid|q1",
+                "Jun|status|-1",
+                "Jun|utilization|q2",
+                "Jul|months_late_so_far|1",
+                "Jul|paid|q4",
+                "Jul|status|2",
+                "Jul|utilization|q2",
+                "Aug|months_late_so_far|2",
+                "Aug|paid|q1",
+                "Aug|status|3",
+                "Aug|utilization|q2",
+                "Sep|months_late_so_far|2"
+              ],
+              "potential": 14.483909801958088,
+              "evidence": 0.6,
+              "similarity": 0.20689655172413793,
+              "fragmentation": 0.0,
+              "snr": -0.5555555555555556,
+              "confluence": 20.01014537403125,
+              "predictive_information": 0.11462348143206089,
+              "sequence": [
+                [
+                  "Sep|months_late_so_far|0",
+                  "Sep|paid|q1",
+                  "Sep|status|-1",
+                  "Sep|utilization|q2"
+                ],
+                [
+                  "default|no"
+                ]
+              ],
+              "future": [
+                [
+                  "default|no"
+                ]
+              ],
+              "confidence": 0.75,
+              "event_cohesion": 0.125,
+              "onset_alignment": 0.0,
+              "weighted_similarity": null,
+              "weighted_evidence": null,
+              "weighted_confidence": null,
+              "weighted_snr": null,
+              "bayesian_prior": 0.00125,
+              "bayesian_likelihood": -73.83564660046062,
+              "good_odds": -83.47950279023534,
+              "bayesian_posterior": 7.41593026014465e-26,
+              "entropy": 2.321928094887362,
+              "normalized_entropy": 0.32910491055662733,
+              "global_normalized_entropy": 0.20623855171329547,
+              "itfdf_similarity": 0.9933698686524244,
+              "tfidf_score": 0.8923512237958
+            }
+          ],
+          "future_potentials": [
+            {
+              "next_event": [
+                "default|no"
+              ],
+              "probability": 0.6002567665954774,
+              "supporting_patterns": 62
+            },
+            {
+              "next_event": [
+                "default|yes"
+              ],
+              "probability": 0.39974323340452267,
+              "supporting_patterns": 63
+            }
+          ],
+          "chance_posterior": 1.0,
+          "ends_here": 0.0,
+          "session_id": "session-28dc73b1446247b1a73a514e8814a4e7-1796922887187",
+          "processor_id": null,
+          "count": 3,
+          "time": null,
+          "unique_id": null
+        }
+      ]
+    },
+    "take_a_view_out": {
+      "title": "A view learned, retired and purged",
+      "view": "by_sex",
+      "distinct_patterns": 84,
+      "learned_from": 1500,
+      "asked": 300,
+      "votes_moved_by_more_than_0_01": 61,
+      "example_symbols": [
+        "by_sex|PAY_0|0",
+        "by_sex|months_late|0",
+        "by_sex|SEX|2"
+      ]
+    }
+  },
+  "metrics": [
+    {
+      "name": "every_column_median_symbols_matched_by_top",
+      "value": 19.0,
+      "of": 23,
+      "n": 600
+    },
+    {
+      "name": "every_column_largest_top_frequency",
+      "value": 5
+    },
+    {
+      "name": "three_symbols_cells",
+      "value": 81,
+      "learned": 1500,
+      "half_of_the_clients_sit_in_a_cell_of_at_least": 91
+    },
+    {
+      "name": "rule_late_in_september_validation",
+      "value": {
+        "flagged": 132,
+        "share flagged": 0.22,
+        "caught": 68,
+        "false alarms": 64,
+        "missed": 65,
+        "cleared": 403,
+        "precision": 0.5152,
+        "recall": 0.5113
+      },
+      "n": 600
+    },
+    {
+      "name": "views_patterns_learned",
+      "value": 48000,
+      "distinct": 1107,
+      "clients": 8000,
+      "ms": 166044.94489400077
+    },
+    {
+      "name": "recall_threshold_largest_vote_difference",
+      "value": 0.088231,
+      "thresholds": [
+        0.2,
+        0.05
+      ],
+      "n": 300
+    },
+    {
+      "name": "views_patterns_after_the_test",
+      "value": 1107,
+      "before": 1107
+    },
+    {
+      "name": "top_and_vote_agree",
+      "value": 0.9906,
+      "n": 9000
+    },
+    {
+      "name": "months_patterns_learned",
+      "value": 48000,
+      "distinct": 1863,
+      "clients": 8000,
+      "ms": 225164.43677900042
+    },
+    {
+      "name": "six_events_recall_by_half",
+      "value": {
+        "asked after every month": 0.4516,
+        "the other half": 0.6441
+      },
+      "clients_in_each": [
+        1500,
+        1500
+      ]
+    },
+    {
+      "name": "as_the_sequence_runs_standard_error",
+      "value": 0.0284,
+      "defaulters": 310
+    },
+    {
+      "name": "views_knowledge_base",
+      "value": "bb3c85f3c051fca49d47da950e26ad112e2c0238b602f49915cc3d018d851ca5",
+      "node": "lesson03_views",
+      "patterns": 1107,
+      "learned": 48000,
+      "recall_threshold": 0.2
+    }
+  ],
+  "tables": {
+    "largest_cells_three_symbols": [
+      {
+        "status": "PAY_0|0",
+        "late": "months_late|0",
+        "utilization": "highest_utilization|q4",
+        "learned clients": 226,
+        "defaulted": 27,
+        "share that defaulted": 0.119
+      },
+      {
+        "status": "PAY_0|0",
+        "late": "months_late|0",
+        "utilization": "highest_utilization|q3",
+        "learned clients": 212,
+        "defaulted": 18,
+        "share that defaulted": 0.085
+      },
+      {
+        "status": "PAY_0|0",
+        "late": "months_late|0",
+        "utilization": "highest_utilization|q2",
+        "learned clients": 152,
+        "defaulted": 13,
+        "share that defaulted": 0.086
+      },
+      {
+        "status": "PAY_0|-1",
+        "late": "months_late|0",
+        "utilization": "highest_utilization|q1",
+        "learned clients": 136,
+        "defaulted": 24,
+        "share that defaulted": 0.176
+      },
+      {
+        "status": "PAY_0|-1",
+        "late": "months_late|0",
+        "utilization": "highest_utilization|q2",
+        "learned clients": 91,
+        "defaulted": 12,
+        "share that defaulted": 0.132
+      },
+      {
+        "status": "PAY_0|-2",
+        "late": "months_late|0",
+        "utilization": "highest_utilization|q1",
+        "learned clients": 90,
+        "defaulted": 8,
+        "share that defaulted": 0.089
+      }
+    ],
+    "bin_sweep_three_symbols": [
+      {
+        "bins": 2,
+        "patterns": 82,
+        "cells": 47,
+        "median clients in a client's cell": 179,
+        "recall at precision 0.5": 0.4812,
+        "± 1 s.e.": 0.0433,
+        "AUC": 0.7263,
+        "average precision": 0.4976,
+        "coverage": 1.0
+      },
+      {
+        "bins": 4,
+        "patterns": 136,
+        "cells": 81,
+        "median clients in a client's cell": 91,
+        "recall at precision 0.5": 0.4586,
+        "± 1 s.e.": 0.0432,
+        "AUC": 0.7008,
+        "average precision": 0.4673,
+        "coverage": 1.0
+      },
+      {
+        "bins": 8,
+        "patterns": 213,
+        "cells": 138,
+        "median clients in a client's cell": 56,
+        "recall at precision 0.5": 0.5038,
+        "± 1 s.e.": 0.0434,
+        "AUC": 0.7033,
+        "average precision": 0.4807,
+        "coverage": 1.0
+      },
+      {
+        "bins": 32,
+        "patterns": 424,
+        "cells": 321,
+        "median clients in a client's cell": 17,
+        "recall at precision 0.5": 0.3985,
+        "± 1 s.e.": 0.0425,
+        "AUC": 0.6714,
+        "average precision": 0.4162,
+        "coverage": 1.0
+      },
+      {
+        "bins": 128,
+        "patterns": 738,
+        "cells": 627,
+        "median clients in a client's cell": 4,
+        "recall at precision 0.5": 0.3459,
+        "± 1 s.e.": 0.0412,
+        "AUC": 0.6303,
+        "average precision": 0.3778,
+        "coverage": 1.0
+      }
+    ],
+    "same_clients_three_ways": [
+      {
+        "presentation": "Every column a symbol (23 symbols, one event)",
+        "patterns": 1464,
+        "recall at precision 0.5": 0.2481,
+        "± 1 s.e.": 0.0375,
+        "AUC": 0.6554,
+        "average precision": 0.3898,
+        "coverage": 1.0
+      },
+      {
+        "presentation": "Three symbols, one event",
+        "patterns": 136,
+        "recall at precision 0.5": 0.4586,
+        "± 1 s.e.": 0.0432,
+        "AUC": 0.7008,
+        "average precision": 0.4673,
+        "coverage": 1.0
+      },
+      {
+        "presentation": "Six views (18 symbols observed, six patterns of three learned)",
+        "patterns": 787,
+        "recall at precision 0.5": 0.4887,
+        "± 1 s.e.": 0.0433,
+        "AUC": 0.7121,
+        "average precision": 0.4949,
+        "coverage": 0.995
+      },
+      {
+        "presentation": "Logistic regression, tuned, all 23 columns",
+        "patterns": null,
+        "recall at precision 0.5": 0.4962,
+        "± 1 s.e.": 0.0434,
+        "AUC": 0.7367,
+        "average precision": 0.5269,
+        "coverage": 1.0
+      },
+      {
+        "presentation": "Gradient boosting, tuned, all 23 columns",
+        "patterns": null,
+        "recall at precision 0.5": 0.5865,
+        "± 1 s.e.": 0.0427,
+        "AUC": 0.7441,
+        "average precision": 0.5336,
+        "coverage": 1.0
+      }
+    ],
+    "recall_threshold_check": [
+      {
+        "recall_threshold": 0.2,
+        "median patterns voting": 12,
+        "clients answered": 300,
+        "recall at precision 0.5": 0.4615,
+        "AUC": 0.7121,
+        "ms": 21.3
+      },
+      {
+        "recall_threshold": 0.05,
+        "median patterns voting": 519,
+        "clients answered": 300,
+        "recall at precision 0.5": 0.4615,
+        "AUC": 0.7084,
+        "ms": 59.5
+      }
+    ],
+    "scorecard_test": [
+      {
+        "model": "KATO, six views, KATO's vote",
+        "recall at precision 0.5": 0.5053,
+        "± 1 s.e.": 0.0112,
+        "AUC": 0.7575,
+        "average precision": 0.5221,
+        "coverage": 0.9999
+      },
+      {
+        "model": "Logistic regression, 8,000 clients, all 23 columns",
+        "recall at precision 0.5": 0.5555,
+        "± 1 s.e.": 0.0111,
+        "AUC": 0.7601,
+        "average precision": 0.5284,
+        "coverage": 1.0
+      },
+      {
+        "model": "Gradient boosting, 8,000 clients, all 23 columns",
+        "recall at precision 0.5": 0.5801,
+        "± 1 s.e.": 0.0111,
+        "AUC": 0.7744,
+        "average precision": 0.5465,
+        "coverage": 1.0
+      },
+      {
+        "model": "Logistic regression, 8,000 clients, without sex, education, marriage, age",
+        "recall at precision 0.5": 0.553,
+        "± 1 s.e.": 0.0111,
+        "AUC": 0.7583,
+        "average precision": 0.5267,
+        "coverage": 1.0
+      },
+      {
+        "model": "Gradient boosting, 8,000 clients, without sex, education, marriage, age",
+        "recall at precision 0.5": 0.5776,
+        "± 1 s.e.": 0.0111,
+        "AUC": 0.7734,
+        "average precision": 0.5471,
+        "coverage": 1.0
+      },
+      {
+        "model": "Logistic regression, 21,000 clients, all 23 columns",
+        "recall at precision 0.5": 0.5555,
+        "± 1 s.e.": 0.0111,
+        "AUC": 0.7629,
+        "average precision": 0.5311,
+        "coverage": 1.0
+      },
+      {
+        "model": "Gradient boosting, 21,000 clients, all 23 columns",
+        "recall at precision 0.5": 0.5912,
+        "± 1 s.e.": 0.011,
+        "AUC": 0.7813,
+        "average precision": 0.5531,
+        "coverage": 1.0
+      },
+      {
+        "model": "Gradient boosting, 8,000 clients, the facts in KATO's symbols",
+        "recall at precision 0.5": 0.5118,
+        "± 1 s.e.": 0.0112,
+        "AUC": 0.7646,
+        "average precision": 0.5321,
+        "coverage": 1.0
+      }
+    ],
+    "recall_at_other_precisions": [
+      {
+        "model": "KATO, six views, KATO's vote",
+        "recall at precision 0.40": 0.6454,
+        "recall at precision 0.45": 0.6017,
+        "recall at precision 0.50": 0.5053,
+        "recall at precision 0.55": 0.4696,
+        "recall at precision 0.60": 0.4114
+      },
+      {
+        "model": "Logistic regression",
+        "recall at precision 0.40": 0.665,
+        "recall at precision 0.45": 0.6037,
+        "recall at precision 0.50": 0.5555,
+        "recall at precision 0.55": 0.4872,
+        "recall at precision 0.60": 0.4259
+      },
+      {
+        "model": "Gradient boosting",
+        "recall at precision 0.40": 0.7022,
+        "recall at precision 0.45": 0.6344,
+        "recall at precision 0.50": 0.5801,
+        "recall at precision 0.55": 0.5073,
+        "recall at precision 0.60": 0.4455
+      }
+    ],
+    "scorecard_test_sample": [
+      {
+        "model": "KATO, three symbols, one event",
+        "recall at precision 0.5": 0.509,
+        "± 1 s.e.": 0.0194,
+        "AUC": 0.767,
+        "average precision": 0.5259,
+        "coverage": 1.0
+      },
+      {
+        "model": "KATO, six views, KATO's vote",
+        "recall at precision 0.5": 0.5271,
+        "± 1 s.e.": 0.0194,
+        "AUC": 0.7793,
+        "average precision": 0.542,
+        "coverage": 1.0
+      },
+      {
+        "model": "Logistic regression, 8,000 clients, all 23 columns",
+        "recall at precision 0.5": 0.6145,
+        "± 1 s.e.": 0.0189,
+        "AUC": 0.7787,
+        "average precision": 0.5687,
+        "coverage": 1.0
+      },
+      {
+        "model": "Gradient boosting, 8,000 clients, all 23 columns",
+        "recall at precision 0.5": 0.634,
+        "± 1 s.e.": 0.0187,
+        "AUC": 0.7905,
+        "average precision": 0.5856,
+        "coverage": 1.0
+      },
+      {
+        "model": "Logistic regression, 8,000 clients, without sex, education, marriage, age",
+        "recall at precision 0.5": 0.613,
+        "± 1 s.e.": 0.0189,
+        "AUC": 0.7748,
+        "average precision": 0.5661,
+        "coverage": 1.0
+      },
+      {
+        "model": "Gradient boosting, 8,000 clients, without sex, education, marriage, age",
+        "recall at precision 0.5": 0.619,
+        "± 1 s.e.": 0.0188,
+        "AUC": 0.7886,
+        "average precision": 0.5779,
+        "coverage": 1.0
+      },
+      {
+        "model": "Logistic regression, 21,000 clients, all 23 columns",
+        "recall at precision 0.5": 0.6145,
+        "± 1 s.e.": 0.0189,
+        "AUC": 0.7805,
+        "average precision": 0.5673,
+        "coverage": 1.0
+      },
+      {
+        "model": "Gradient boosting, 21,000 clients, all 23 columns",
+        "recall at precision 0.5": 0.6446,
+        "± 1 s.e.": 0.0186,
+        "AUC": 0.7986,
+        "average precision": 0.5812,
+        "coverage": 1.0
+      },
+      {
+        "model": "Gradient boosting, 8,000 clients, the facts in KATO's symbols",
+        "recall at precision 0.5": 0.6265,
+        "± 1 s.e.": 0.0188,
+        "AUC": 0.7846,
+        "average precision": 0.5644,
+        "coverage": 1.0
+      }
+    ],
+    "yes_or_no_test": [
+      {
+        "read-out": "KATO, six views, the top prediction",
+        "flagged": 1068,
+        "share flagged": 0.1187,
+        "caught": 701,
+        "false alarms": 367,
+        "missed": 1290,
+        "cleared": 6642,
+        "precision": 0.6564,
+        "recall": 0.3521
+      },
+      {
+        "read-out": "KATO, six views, KATO's vote (its first entry)",
+        "flagged": 1076,
+        "share flagged": 0.1196,
+        "caught": 710,
+        "false alarms": 366,
+        "missed": 1281,
+        "cleared": 6643,
+        "precision": 0.6599,
+        "recall": 0.3566
+      },
+      {
+        "read-out": "Rule: \"late in September\"",
+        "flagged": 2007,
+        "share flagged": 0.223,
+        "caught": 1002,
+        "false alarms": 1005,
+        "missed": 989,
+        "cleared": 6004,
+        "precision": 0.4993,
+        "recall": 0.5033
+      }
+    ],
+    "cut_off_from_validation": [
+      {
+        "model": "KATO, six views, KATO's vote",
+        "cut-off from validation": 0.3366,
+        "flagged": 2279,
+        "share flagged": 0.2532,
+        "caught": 1108,
+        "false alarms": 1171,
+        "missed": 883,
+        "cleared": 5838,
+        "precision": 0.4862,
+        "recall": 0.5565
+      },
+      {
+        "model": "Logistic regression, 8,000 clients, all 23 columns",
+        "cut-off from validation": 0.2705,
+        "flagged": 1897,
+        "share flagged": 0.2108,
+        "caught": 1016,
+        "false alarms": 881,
+        "missed": 975,
+        "cleared": 6128,
+        "precision": 0.5356,
+        "recall": 0.5103
+      },
+      {
+        "model": "Gradient boosting, 8,000 clients, all 23 columns",
+        "cut-off from validation": 0.267,
+        "flagged": 2113,
+        "share flagged": 0.2348,
+        "caught": 1089,
+        "false alarms": 1024,
+        "missed": 902,
+        "cleared": 5985,
+        "precision": 0.5154,
+        "recall": 0.547
+      }
+    ],
+    "one_event_or_six": [
+      {
+        "presentation": "The 24 symbols in one event",
+        "recall at precision 0.5": 0.4127,
+        "± 1 s.e.": 0.0191,
+        "AUC": 0.7341,
+        "average precision": 0.4724,
+        "coverage": 1.0
+      },
+      {
+        "presentation": "The same symbols as six events, April to September",
+        "recall at precision 0.5": 0.5527,
+        "± 1 s.e.": 0.0193,
+        "AUC": 0.7654,
+        "average precision": 0.5357,
+        "coverage": 1.0
+      },
+      {
+        "presentation": "For reference: the six views of section 6",
+        "recall at precision 0.5": 0.5271,
+        "± 1 s.e.": 0.0194,
+        "AUC": 0.7793,
+        "average precision": 0.542,
+        "coverage": 1.0
+      }
+    ],
+    "as_the_sequence_runs": [
+      {
+        "months seen": "April",
+        "KATO, one knowledge base": 0.2581,
+        "Logistic regression, refitted": 0.2387,
+        "Gradient boosting, refitted": 0.2516,
+        "Logistic regression, all 9,000 test clients": 0.2341,
+        "Gradient boosting, all 9,000 test clients": 0.2421
+      },
+      {
+        "months seen": "April to May",
+        "KATO, one knowledge base": 0.2613,
+        "Logistic regression, refitted": 0.2903,
+        "Gradient boosting, refitted": 0.2645,
+        "Logistic regression, all 9,000 test clients": 0.2783,
+        "Gradient boosting, all 9,000 test clients": 0.2727
+      },
+      {
+        "months seen": "April to June",
+        "KATO, one knowledge base": 0.2806,
+        "Logistic regression, refitted": 0.3097,
+        "Gradient boosting, refitted": 0.329,
+        "Logistic regression, all 9,000 test clients": 0.3064,
+        "Gradient boosting, all 9,000 test clients": 0.3104
+      },
+      {
+        "months seen": "April to July",
+        "KATO, one knowledge base": 0.3548,
+        "Logistic regression, refitted": 0.3581,
+        "Gradient boosting, refitted": 0.3839,
+        "Logistic regression, all 9,000 test clients": 0.3656,
+        "Gradient boosting, all 9,000 test clients": 0.3677
+      },
+      {
+        "months seen": "April to August",
+        "KATO, one knowledge base": 0.4129,
+        "Logistic regression, refitted": 0.4387,
+        "Gradient boosting, refitted": 0.4516,
+        "Logistic regression, all 9,000 test clients": 0.4264,
+        "Gradient boosting, all 9,000 test clients": 0.4696
+      },
+      {
+        "months seen": "April to September",
+        "KATO, one knowledge base": 0.4516,
+        "Logistic regression, refitted": 0.5581,
+        "Gradient boosting, refitted": 0.5677,
+        "Logistic regression, all 9,000 test clients": 0.5555,
+        "Gradient boosting, all 9,000 test clients": 0.5801
+      }
+    ],
+    "take_a_view_out": [
+      {
+        "step": "six views",
+        "patterns": 787,
+        "responses identical to the first row": 300,
+        "largest change in a vote": 0.0
+      },
+      {
+        "step": "the seventh view learned, and observed",
+        "patterns": 871,
+        "responses identical to the first row": 0,
+        "largest change in a vote": 0.121452
+      },
+      {
+        "step": "its patterns retired",
+        "patterns": 871,
+        "responses identical to the first row": 0,
+        "largest change in a vote": 0.000328
+      },
+      {
+        "step": "its patterns purged",
+        "patterns": 787,
+        "responses identical to the first row": 300,
+        "largest change in a vote": 0.0
+      }
+    ]
+  },
+  "calls": {
+    "total": 91751,
+    "by_kind": {
+      "clear_all": 10,
+      "clear_stm": 25027,
+      "close_session": 57,
+      "configure": 42,
+      "create_session": 57,
+      "learn_many": 414,
+      "observe": 31016,
+      "observe_sequence": 1500,
+      "pattern": 1109,
+      "pattern_count": 6,
+      "predictions": 32511,
+      "purge": 1,
+      "retire": 1
+    },
+    "elapsed_ms": {
+      "clear_all": 1862.6,
+      "clear_stm": 162211.8,
+      "close_session": 322.7,
+      "configure": 230.1,
+      "create_session": 430.6,
+      "learn_many": 762727.3,
+      "observe": 262527.8,
+      "observe_sequence": 11188.2,
+      "pattern": 12906.4,
+      "pattern_count": 49.3,
+      "predictions": 1923787.5,
+      "purge": 3387.6,
+      "retire": 7.3
+    }
+  },
+  "fingerprint": "90dbb29bf93021198193db6577240767dbc7462d45e796f6801a33480bfcbd30",
+  "section_fingerprints": {
+    "dataset": "1558a3d14ab905e03502d54643fb54f16fb399f1ef36c92066d1b85a38e6b91c",
+    "config": "47f629d31921db129c8287fd2153c473dbd226ce6090f1544b92d8a8fae1eae1",
+    "beats": "3204ff447f497629cc51b71c1bc21611dc717eabd12e32710e09335e827496a4",
+    "metrics": "175673e84bcf6d582f0443dff9b241324c1a030f0b859677609ba0775e155686",
+    "tables": "865d0a1aea6ae3533449232560a6f47dbd7f95a699da73c4f2da1c18f465134b"
+  }
+}
