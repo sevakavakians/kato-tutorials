@@ -37,7 +37,7 @@ The first `docker compose up` downloads about 640 MB of images, which take about
 | 0 | [Install KATO and Hello World](lessons/00-hello-world/) | Install KATO, start it, learn a pattern and predict from it | None |
 | 1 | [Your First Traceable Prediction](lessons/01-first-traceable-prediction/lesson.ipynb) | Observe, learn, predict, and read the prediction object | Palmer Penguins (CC0) |
 | 2 | [Strings, Vectors, or Both?](lessons/02-strings-vectors-or-both/lesson.ipynb) | Give KATO a number as binned symbols or as a vector matched through its nearest stored neighbors | Palmer Penguins (CC0) |
-| 3 | [Encoding Is the Model](lessons/03-encoding-is-the-model/lesson.ipynb) | Turn a table row into symbols, and choose which symbols share a pattern and which share an event | Default of Credit Card Clients (UCI, CC BY 4.0) |
+| 3 | [Encoding Is the Model](lessons/03-encoding-is-the-model/lesson.ipynb) | Turn a table row into symbols, choose which symbols share a pattern and which share an event, and choose how the ensemble is read | Default of Credit Card Clients (UCI, CC BY 4.0) |
 
 Each lesson folder holds the notebook with its outputs saved, the lesson brief, the data with its license and citation, and `run.json`: the record of the executed run that the lesson's article and video quote.
 

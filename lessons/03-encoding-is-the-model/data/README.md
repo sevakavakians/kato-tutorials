@@ -2,7 +2,9 @@
 
 ## `default_of_credit_card_clients.csv`
 
-30,000 credit card clients of a bank in Taiwan: their credit limit, a few facts about the person, six months of repayment status, bills and payments (April to September 2005), and whether they defaulted on the next month's payment. 6,636 of them did (22.1%).
+30,000 cardholders of a bank in Taiwan: their credit limit, a few facts about the person, six months of repayment status, bills and payments (April to September 2005), and whether they defaulted on the next month's payment. 6,636 of them did (22.1%).
+
+The publisher calls each row a client. This lesson says **cardholder**, because in this series a client is the program that calls KATO.
 
 | | |
 | --- | --- |
@@ -41,9 +43,9 @@
 The file holds values that the description above does not cover. The lesson does not guess what they mean.
 
 - **Repayment status** takes -2 and 0 as well. They are the two commonest values: two thirds of all repayment codes are one or the other.
-- **`EDUCATION`** takes 0, 5 and 6 (345 clients).
-- **`MARRIAGE`** takes 0 (54 clients).
+- **`EDUCATION`** takes 0, 5 and 6 (345 cardholders).
+- **`MARRIAGE`** takes 0 (54 cardholders).
 
 The lesson uses each repayment code as a symbol exactly as it stands, so a code needs no meaning to be matched. Its one derived count, "months late", counts codes of 1 or more, which the publisher does define.
 
-Bills can be negative (a credit balance): 1,930 clients have at least one. 35 rows are duplicates of another row apart from `ID`.
+Bills can be negative (a credit balance): 1,930 cardholders have at least one. 35 rows are duplicates of another row apart from `ID`.
