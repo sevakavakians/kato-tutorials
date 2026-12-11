@@ -36,6 +36,7 @@ VOLATILE = {
     "session_id", "unique_id", "time", "time_ms", "ms", "elapsed_ms", "uptime_seconds",
     "created_at", "expires_at", "started_at", "finished_at", "timestamp", "worker_pid",
     "last_collection",
+    "megabytes",        # the size of an answer on the wire: its clock fields vary in length
 }
 _PACKAGES = ("requests", "numpy", "pandas", "scikit-learn", "matplotlib", "poc-chart", "kato-tutorials")
 

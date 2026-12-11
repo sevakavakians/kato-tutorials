@@ -43,6 +43,7 @@ def test_run_fingerprint_ignores_clocks_and_session_ids(tmp_path):
         run.call("observe", {}, {}, ms)
         run.beat("first", "A prediction", response={"session_id": session_id, "time": ms, "predictions": [{"name": "abc"}]})
         run.metric("accuracy", 0.5, split="test")
+        run.metric("whole_answer", 1200, unit="predictions", megabytes=ms / 2, ms=ms)        # sizes and clocks are kept, not hashed
         return run
 
     one, two = make("session-1", 3.0), make("session-2", 9.0)
