@@ -217,9 +217,9 @@ With 23 symbols a cell holds one cardholder, and KATO's own vote rests on 2.4 pr
 
 ## Cold open (proposed; Sevak's to approve)
 
-"Thirty thousand credit card holders. One in five will default next month. I gave KATO every column of every row, and at the point where half of its alarms were right, it caught one defaulter in five. Then I left KATO exactly as it was. No new setting, and no retraining. I changed how each cardholder was written down. On the same cardholders, it now catches three in five."
+"Thirty thousand credit card holders. One in five will default next month. I gave KATO every column of every row, as symbols. At the point where half of its alarms were right, it caught one defaulter in five. Then I changed no setting, and gave KATO the same cardholders to learn. I changed only how each cardholder was written down. Asked about the same cardholders as before, it now catches three in five."
 
-Both numbers are from the same 1,500 learned and 600 validation cardholders (20% and 59%, table `same_cardholders_every_way`: the full pattern by KATO's own vote, and the six views). The cold open stops there on purpose: at that size the table cannot tell the views from the baselines. The test scorecard is told in its own chapter, as measured: level with a tuned logistic regression, behind gradient boosting. In the narration KATO is always followed by a space.
+Both numbers are from the same 1,500 learned and 600 validation cardholders (20% and 61%, table `same_cardholders_every_way`: the full pattern and the three symbols, both read by KATO's own vote at `recall_threshold` 0.1). The six views also catch three in five there (59%), but they ran at `recall_threshold` 0.2, so "no setting" would not hold for them. The cold open stops there on purpose: at that size the table cannot tell these encodings from the baselines. The test scorecard is told in its own chapter, as measured: level with a tuned logistic regression, behind gradient boosting. In the narration KATO is always followed by a space.
 
 ## Edit without retraining: take a view out
 
@@ -252,7 +252,7 @@ Logistic regression (amounts scaled, codes one-hot) and gradient boosting (sciki
 
 | Chapter | Notebook section | In `run.json` |
 | --- | --- | --- |
-| Cold open | 2, 6, 7 | table `same_cardholders_every_way` |
+| Cold open | 2, 5, 7 | table `same_cardholders_every_way` |
 | A cardholder becomes symbols: the full pattern | 1, 2 | beats `learn_many_raw`, `full_pattern`; metrics `full_pattern_median_symbols_matched_by_top`, `full_pattern_votes_almost_certain` |
 | Reading the ensemble: three read-outs, and the neighbor comparison | 3 | beat `one_ensemble_three_ways`; tables `temperature_sweep_full_pattern`, `neighbor_model_same_symbols`, `yes_or_no_full_pattern` |
 | What to write down: what recurs, cells, views | 4 to 7 | table `most_telling_runs`, metric `matches_node`; beat `a_cell`; tables `largest_cells_three_symbols`, `bin_sweep_three_symbols`, `same_cardholders_every_way`, `neighbor_model_eight_symbols` |
