@@ -2,7 +2,7 @@
 
 **Video title:** Encoding Is the Model | Beyond the Next Token: KATO Series
 
-Revision 4, signed off by Sevak on 2026-12-11. Every number below comes from the executed run recorded in [`run.json`](run.json): KATO 8.1.0 (`ghcr.io/sevakavakians/kato:8.1.0`), on a 2-core, 8 GB machine. The whole notebook takes about 86 minutes there and makes 171,460 calls to KATO.
+Revision 4, signed off by Sevak on 2026-12-11. Every number below comes from the executed run recorded in [`run.json`](run.json): KATO 8.1.0 (`ghcr.io/sevakavakians/kato:8.1.0`), on a 2-core, 8 GB machine. The whole notebook takes 75 to 85 minutes there (86 on the run recorded in `run.json`, 76 on the fresh-clone run that reproduced it) and makes 171,460 calls to KATO.
 
 ## The lesson in one table
 
@@ -219,7 +219,7 @@ With 23 symbols a cell holds one cardholder, and KATO's own vote rests on 2.4 pr
 
 "Thirty thousand credit card holders. One in five will default next month. I gave KATO every column of every row, as symbols. At the point where half of its alarms were right, it caught one defaulter in five. Then I changed no setting, and gave KATO the same cardholders to learn. I changed only how each cardholder was written down. Asked about the same cardholders as before, it now catches three in five."
 
-Both numbers are from the same 1,500 learned and 600 validation cardholders (20% and 61%, table `same_cardholders_every_way`: the full pattern and the three symbols, both read by KATO's own vote at `recall_threshold` 0.1). The six views also catch three in five there (59%), but they ran at `recall_threshold` 0.2, so "no setting" would not hold for them. The cold open stops there on purpose: at that size the table cannot tell these encodings from the baselines. The test scorecard is told in its own chapter, as measured: level with a tuned logistic regression, behind gradient boosting. In the narration KATO is always followed by a space.
+Both numbers are from the same 1,500 learned and 600 validation cardholders (20% and 61%, table `same_cardholders_every_way`: the full pattern and the three symbols, both read by KATO's own vote at `recall_threshold` 0.1). The six views also catch three in five there (59%), but they ran at `recall_threshold` 0.2, so "no setting" would not hold for them. The cold open stops there on purpose: at that size the table cannot tell these encodings from the baselines. With 8,000 learned cardholders the same three symbols catch 50.6% of the defaulters among the validation cardholders (AUC 0.760, against 0.768 on the small sample), and the video says so where the full size begins. The test scorecard is told in its own chapter, as measured: level with a tuned logistic regression, behind gradient boosting. In the narration KATO is always followed by a space.
 
 ## Edit without retraining: take a view out
 
@@ -276,7 +276,7 @@ Three read-outs, a discovery step, a ladder, a sequence and an edit are a lot fo
 
 ## Open after the run
 
-1. **Run time.** The notebook takes 86 minutes on 2 cores (171,460 calls). The estimate given before the rebuild was 65 to 75. The largest parts are section 8 (four knowledge bases taught and 4,000 validation cardholders asked five times, about 28 minutes), the month-by-month study with its twelve refits (about 13), the two scorings of the test cardholders (about 12) and the whole ensembles of section 2 (about 9). What to cut, if anything, is Sevak's call.
+1. **Run time.** The notebook takes 75 to 85 minutes on 2 cores (86 on the run recorded in `run.json`, 76 on the fresh-clone run that reproduced it; 171,460 calls). The estimate given before the rebuild was 65 to 75. The largest parts are section 8 (four knowledge bases taught and 4,000 validation cardholders asked five times, about 28 minutes of the first run), the month-by-month study with its twelve refits (about 13), the two scorings of the test cardholders (about 12) and the whole ensembles of section 2 (about 9). What to cut, if anything, is Sevak's call.
 2. **The vote at a temperature at full size** is not measured (the signed-off scope shows it with 1,500 learned cardholders). There it has the best AUC of the small table, so a viewer may ask how it does with 8,000. Measuring it on 600 validation cardholders would lengthen the run by an estimated 10 to 20 minutes.
 3. **Row 4 of the ladder** shows no gain on validation. It is reported as it fell. The final configuration was fixed before the test cardholders were scored the second time, and it is not changed.
 4. **The cold open** above, and its three-in-five claim at the small scale.
