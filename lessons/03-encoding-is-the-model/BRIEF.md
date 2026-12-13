@@ -215,7 +215,7 @@ A pattern is a cell you can count. Cardholder 17619 is flagged by KATO's own vot
 
 With 23 symbols a cell holds one cardholder, and KATO's own vote rests on 2.4 predictions. With three symbols the target's cell holds 34 learned cardholders, 24 of whom defaulted, and KATO's two frequencies equal the data's counts. The encoding chooses which cardholders are counted together, and that choice is the model.
 
-## Cold open (proposed; Sevak's to approve)
+## Cold open (approved by Sevak, 2026-12-13)
 
 "Thirty thousand credit card holders. One in five will default next month. I gave KATO every column of every row, as symbols. At the point where half of its alarms were right, it caught one defaulter in five. Then I changed no setting, and gave KATO the same cardholders to learn. I changed only how each cardholder was written down. Asked about the same cardholders as before, it now catches three in five."
 
@@ -273,11 +273,11 @@ Three read-outs, a discovery step, a ladder, a sequence and an edit are a lot fo
 6. **The full pattern's explanation carries the neighbor comparison** (Sevak, 2026-12-11).
 7. **Brief revision 4** (Sevak, 2026-12-11, 13:15): the vote at a temperature goes into the lesson and the video; the matches node goes in as a discovery step; the month-by-month study stays; the test cardholders are scored a second time with the eight views, and both scorings are shown.
 8. **Chosen by Claude, his to overrule:** the cut-off read from each model's test curve, with one table that fixes it on validation; baselines with and without the person columns; two sessions at once with `process_predictions` off when asking; quartiles for every amount; temperature 6; runs shared by at least 5 cardholders in the matches node; the three-symbol row at full size as the ladder's first step; the neighbor model's rows on the eight symbols.
+9. **After the reproduction** (Sevak, 2026-12-13): nothing is cut from the notebook; the cold open is approved as revised; the script and the article are not trimmed.
 
-## Open after the run
+## After the run
 
-1. **Run time.** The notebook takes 75 to 85 minutes on 2 cores (86 on the run recorded in `run.json`, 76 on the fresh-clone run that reproduced it; 171,460 calls). The estimate given before the rebuild was 65 to 75. The largest parts are section 8 (four knowledge bases taught and 4,000 validation cardholders asked five times, about 28 minutes of the first run), the month-by-month study with its twelve refits (about 13), the two scorings of the test cardholders (about 12) and the whole ensembles of section 2 (about 9). What to cut, if anything, is Sevak's call.
-2. **The vote at a temperature at full size** is not measured (the signed-off scope shows it with 1,500 learned cardholders). There it has the best AUC of the small table, so a viewer may ask how it does with 8,000. Measuring it on 600 validation cardholders would lengthen the run by an estimated 10 to 20 minutes.
-3. **Row 4 of the ladder** shows no gain on validation. It is reported as it fell. The final configuration was fixed before the test cardholders were scored the second time, and it is not changed.
-4. **The cold open** above, and its three-in-five claim at the small scale.
-5. **The Season 1 Plan's row for Lesson 3** gets a suggested edit after this pull request, to match revision 4.
+1. **Run time.** The notebook takes 75 to 85 minutes on 2 cores (86 on the run recorded in `run.json`, 76 on the fresh-clone run that reproduced it; 171,460 calls). The estimate given before the rebuild was 65 to 75. The largest parts are section 8 (four knowledge bases taught and 4,000 validation cardholders asked five times, about 28 minutes of the first run), the month-by-month study with its twelve refits (about 13), the two scorings of the test cardholders (about 12) and the whole ensembles of section 2 (about 9). Nothing is cut (decision 9).
+2. **Row 4 of the ladder** shows no gain on validation. It is reported as it fell. The final configuration was fixed before the test cardholders were scored the second time, and it is not changed.
+3. **Open: the vote at a temperature at full size** is not measured (the signed-off scope shows it with 1,500 learned cardholders). There it has the best AUC of the small table, so a viewer may ask how it does with 8,000. Measuring it on 600 validation cardholders would lengthen the run by an estimated 10 to 20 minutes. It is left out unless Sevak asks for it.
+4. **Open: the Season 1 Plan's row for Lesson 3** is not edited. A suggested edit to match revision 4 is offered, not made.
