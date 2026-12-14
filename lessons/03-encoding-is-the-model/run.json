@@ -1,8 +1,8 @@
 {
   "schema": "kato-tutorials.run/1",
   "lesson": "03-encoding-is-the-model",
-  "started_at": "2026-12-11T19:42:58+00:00",
-  "finished_at": "2026-12-11T21:08:53+00:00",
+  "started_at": "2026-12-14T17:06:52+00:00",
+  "finished_at": "2026-12-14T18:15:23+00:00",
   "environment": {
     "kato_version_reported": "8.1.0",
     "kato_image_pinned": "ghcr.io/sevakavakians/kato:8.1.0",
@@ -38,7 +38,7 @@
     "bins": 4,
     "temperature": 6,
     "recall_threshold": {
-      "full pattern": 0.1,
+      "23 symbols": 0.1,
       "three symbols": 0.1,
       "first views": 0.2,
       "views": 0.1,
@@ -223,7 +223,7 @@
         "retired": false
       }
     },
-    "full_pattern": {
+    "profile_pattern_23": {
       "title": "One cardholder as 23 symbols, and its best match",
       "cardholder_id": 7400,
       "defaulted": true,
@@ -714,7 +714,7 @@
         ],
         "chance_posterior": 1.6440424663545337e-20,
         "ends_here": 0.0,
-        "session_id": "session-3823f16b2ccc458eb86ff63abf964714-1797018734136",
+        "session_id": "session-28870942ef4a4d27aa96c4ffb7ca5a5a-1797268613801",
         "processor_id": null,
         "count": 1305,
         "time": null,
@@ -763,71 +763,8 @@
         34.3758
       ]
     },
-    "matches_node_one_cardholder": {
-      "title": "The recurring runs one cardholder holds",
-      "cardholder_id": 7400,
-      "runs": [
-        {
-          "run": "AGE|q1 BILL_AMT1|q3 BILL_AMT2|q3 BILL_AMT3|q3 BILL_AMT4|q3 BILL_AMT5|q3 BILL_AMT6|q3 EDUCATION|1",
-          "matched": "8 of 8",
-          "says": "default|no",
-          "cardholders": 4,
-          "potential": 24.57
-        },
-        {
-          "run": "AGE|q1 BILL_AMT1|q3 BILL_AMT2|q3 BILL_AMT3|q3 BILL_AMT4|q3 BILL_AMT5|q3 BILL_AMT6|q3 EDUCATION|1",
-          "matched": "8 of 8",
-          "says": "default|yes",
-          "cardholders": 2,
-          "potential": 24.1
-        },
-        {
-          "run": "AGE|q1 BILL_AMT1|q3 BILL_AMT2|q3 BILL_AMT3|q3 BILL_AMT4|q3 BILL_AMT5|q3 BILL_AMT6|q3",
-          "matched": "7 of 7",
-          "says": "default|no",
-          "cardholders": 23,
-          "potential": 23.62
-        },
-        {
-          "run": "AGE|q1 BILL_AMT1|q3 BILL_AMT2|q3 BILL_AMT3|q3 BILL_AMT4|q3 BILL_AMT5|q3 BILL_AMT6|q3",
-          "matched": "7 of 7",
-          "says": "default|yes",
-          "cardholders": 10,
-          "potential": 23.05
-        },
-        {
-          "run": "BILL_AMT1|q3 BILL_AMT2|q3 BILL_AMT3|q3 BILL_AMT4|q3 BILL_AMT5|q3 BILL_AMT6|q3 EDUCATION|1",
-          "matched": "7 of 7",
-          "says": "default|no",
-          "cardholders": 7,
-          "potential": 22.74
-        },
-        {
-          "run": "BILL_AMT1|q3 BILL_AMT2|q3 BILL_AMT3|q3 BILL_AMT4|q3 BILL_AMT5|q3 BILL_AMT6|q3 EDUCATION|1",
-          "matched": "7 of 7",
-          "says": "default|yes",
-          "cardholders": 3,
-          "potential": 22.17
-        },
-        {
-          "run": "AGE|q1 BILL_AMT1|q3 BILL_AMT2|q3 BILL_AMT3|q3 BILL_AMT4|q3 BILL_AMT5|q3 BILL_AMT6|q3 EDUCATION|2",
-          "matched": "7 of 8",
-          "says": "default|no",
-          "cardholders": 5,
-          "potential": 22.15
-        },
-        {
-          "run": "AGE|q1 BILL_AMT1|q3 BILL_AMT2|q3 BILL_AMT3|q3 BILL_AMT4|q3 BILL_AMT5|q3 BILL_AMT6|q3 EDUCATION|2",
-          "matched": "7 of 8",
-          "says": "default|yes",
-          "cardholders": 4,
-          "potential": 22.0
-        }
-      ],
-      "vote": 0.386657971603041
-    },
-    "a_cell": {
-      "title": "The target's cell with three symbols",
+    "same_profile_data": {
+      "title": "The learned cardholders with the target's profile data, three symbols",
       "cardholder_id": 7400,
       "symbols": [
         "PAY_0|2",
@@ -1060,14 +997,14 @@
         ],
         "chance_posterior": 0.0016491220680009701,
         "ends_here": 0.0,
-        "session_id": "session-853412906126493cb259944f2988a6f5-1797018888890",
+        "session_id": "session-3efb0f805a584ad5aaf35d749c4db3e5-1797268645962",
         "processor_id": null,
         "count": 3,
         "time": null,
         "unique_id": null
       }
     },
-    "cells_behind_one_answer": {
+    "patterns_behind_one_answer": {
       "title": "The patterns that voted for one flagged cardholder",
       "cardholder_id": 17619,
       "symbols": [
@@ -1096,7 +1033,7 @@
         "by_headroom|months_late|2",
         "by_headroom|headroom|q1"
       ],
-      "cells": [
+      "by_view": [
         {
           "view": "by_august_payment",
           "default|yes": 17,
@@ -3357,7 +3294,7 @@
         ],
         "chance_posterior": 1.0,
         "ends_here": 0.0,
-        "session_id": "session-d5ee352e1af14d11a6a2d44f89791096-1797023110169",
+        "session_id": "session-476cfe8ec90a4c34a7b89997d7408896-1797271947890",
         "processor_id": null,
         "count": 125,
         "time": null,
@@ -3714,7 +3651,7 @@
         ],
         "chance_posterior": 1.0,
         "ends_here": 0.0,
-        "session_id": "session-d5ee352e1af14d11a6a2d44f89791096-1797023110169",
+        "session_id": "session-476cfe8ec90a4c34a7b89997d7408896-1797271947890",
         "processor_id": null,
         "count": 125,
         "time": null,
@@ -3994,7 +3931,7 @@
           ],
           "chance_posterior": 1.3577862155485176e-05,
           "ends_here": 0.0,
-          "session_id": "session-98b40c6cf7fc449894cd407625763e6e-1797023236918",
+          "session_id": "session-d5aeaaac06c3417dba093c74b86bf40b-1797272058766",
           "processor_id": null,
           "count": 3,
           "time": null,
@@ -4263,7 +4200,7 @@
           ],
           "chance_posterior": 0.504564252266465,
           "ends_here": 0.0,
-          "session_id": "session-98b40c6cf7fc449894cd407625763e6e-1797023236918",
+          "session_id": "session-d5aeaaac06c3417dba093c74b86bf40b-1797272058766",
           "processor_id": null,
           "count": 3,
           "time": null,
@@ -4562,7 +4499,7 @@
           ],
           "chance_posterior": 0.9999863507376555,
           "ends_here": 0.0,
-          "session_id": "session-98b40c6cf7fc449894cd407625763e6e-1797023236918",
+          "session_id": "session-d5aeaaac06c3417dba093c74b86bf40b-1797272058766",
           "processor_id": null,
           "count": 3,
           "time": null,
@@ -4891,7 +4828,7 @@
           ],
           "chance_posterior": 0.9999999998649578,
           "ends_here": 0.0,
-          "session_id": "session-98b40c6cf7fc449894cd407625763e6e-1797023236918",
+          "session_id": "session-d5aeaaac06c3417dba093c74b86bf40b-1797272058766",
           "processor_id": null,
           "count": 3,
           "time": null,
@@ -5250,7 +5187,7 @@
           ],
           "chance_posterior": 0.999999999999994,
           "ends_here": 0.0,
-          "session_id": "session-98b40c6cf7fc449894cd407625763e6e-1797023236918",
+          "session_id": "session-d5aeaaac06c3417dba093c74b86bf40b-1797272058766",
           "processor_id": null,
           "count": 3,
           "time": null,
@@ -5639,7 +5576,7 @@
           ],
           "chance_posterior": 1.0,
           "ends_here": 0.0,
-          "session_id": "session-98b40c6cf7fc449894cd407625763e6e-1797023236918",
+          "session_id": "session-d5aeaaac06c3417dba093c74b86bf40b-1797272058766",
           "processor_id": null,
           "count": 3,
           "time": null,
@@ -5663,55 +5600,57 @@
   },
   "metrics": [
     {
-      "name": "full_pattern_whole_answer",
+      "name": "profile_pattern_23_whole_answer",
       "value": 1312,
       "unit": "predictions in a whole answer, median",
       "megabytes": 3.51,
-      "ms": 424,
+      "ms": 580,
       "n": 600
     },
     {
-      "name": "full_pattern_median_symbols_matched_by_top",
+      "name": "profile_pattern_23_median_symbols_matched_by_top",
       "value": 19.0,
       "of": 23,
       "n": 600
     },
     {
-      "name": "full_pattern_largest_top_frequency",
+      "name": "profile_pattern_23_largest_top_frequency",
       "value": 5
     },
     {
-      "name": "full_pattern_votes_almost_certain",
+      "name": "profile_pattern_23_votes_almost_certain",
       "value": 0.1017,
       "below": 0.001,
       "above": 0.999,
       "n": 600
     },
     {
-      "name": "matches_node",
-      "value": 1074,
-      "learned": 7228,
+      "name": "matched_symbols",
+      "value": 89,
       "cardholders": 1250,
-      "distinct_runs": 4648,
-      "recurring_runs": 581,
-      "shared_by_at_least": 5,
-      "top_predictions": 5,
+      "defaulted": 287,
+      "counted_for_at_least": 5,
       "blocks": 6,
       "average_default_rate": 0.2296,
-      "status_runs_in_the_ten": 8
+      "statuses_in_the_ten": 8,
+      "also_in_the_ten_of_the_rows": 8,
+      "most_telling_symbol": "PAY_0|2",
+      "cardholders_with_it_in_their_row": 117,
+      "of_whom_defaulted": 89
     },
     {
-      "name": "three_symbols_cells",
+      "name": "three_symbols_profile_data",
       "value": 81,
+      "unit": "different sets of three symbols among the learned cardholders",
       "learned": 1500,
-      "half_of_the_cardholders_sit_in_a_cell_of_at_least": 91
+      "median_learned_cardholders_with_the_same_profile_data": 91
     },
     {
       "name": "small_views_answer",
       "value": 12,
       "unit": "patterns voting, median",
       "unanswered": 6,
-      "ms": 32,
+      "ms": 26,
       "n": 600
     },
     {
@@ -5719,7 +5658,7 @@
       "value": 744,
       "unit": "predictions in a whole answer, median",
       "megabytes": 1.35,
-      "ms": 198,
+      "ms": 148,
       "n": 600
     },
     {
@@ -5849,7 +5788,7 @@
       "value": 48000,
       "distinct": 1863,
       "cardholders": 8000,
-      "ms": 260248.43418999988
+      "ms": 271708.7661470005
     },
     {
       "name": "six_events_minus_one_event",
@@ -5885,7 +5824,7 @@
     }
   ],
   "tables": {
-    "temperature_sweep_full_pattern": [
+    "temperature_sweep_profile_pattern_23": [
       {
         "temperature": 1,
         "recall at precision 0.5": 0.203,
@@ -5985,7 +5924,7 @@
         "coverage": 1.0
       }
     ],
-    "yes_or_no_full_pattern": [
+    "yes_or_no_profile_pattern_23": [
       {
         "read-out": "the top prediction",
         "flagged": 132,
@@ -6031,99 +5970,206 @@
         "recall": 0.5639
       }
     ],
-    "most_telling_runs": [
+    "what_the_best_match_shared": [
       {
-        "run": "PAY_5|2 PAY_6|2",
-        "symbols": 2,
-        "cardholders": 12,
-        "defaulted": 11,
-        "share that defaulted": 0.917,
-        "telling": 2.381,
-        "only repayment statuses": true
+        "column": "AGE",
+        "best match shares the cardholder's symbol": 0.582,
+        "the same, among the cardholders who defaulted": 0.564
       },
       {
-        "run": "PAY_0|2 PAY_2|2",
-        "symbols": 2,
-        "cardholders": 10,
-        "defaulted": 9,
-        "share that defaulted": 0.9,
-        "telling": 2.12,
-        "only repayment statuses": true
+        "column": "PAY_0",
+        "best match shares the cardholder's symbol": 0.81,
+        "the same, among the cardholders who defaulted": 0.666
       },
       {
-        "run": "BILL_AMT1|q1 BILL_AMT2|q1 BILL_AMT3|q1 BILL_AMT4|q2 BILL_AMT5|q2 BILL_AMT6|q2",
-        "symbols": 6,
-        "cardholders": 5,
-        "defaulted": 5,
-        "share that defaulted": 1.0,
-        "telling": 1.723,
-        "only repayment statuses": false
+        "column": "PAY_AMT6",
+        "best match shares the cardholder's symbol": 0.716,
+        "the same, among the cardholders who defaulted": 0.672
       },
       {
-        "run": "PAY_0|2 PAY_2|2 PAY_3|2 PAY_4|2",
-        "symbols": 4,
-        "cardholders": 5,
-        "defaulted": 5,
-        "share that defaulted": 1.0,
-        "telling": 1.723,
-        "only repayment statuses": true
+        "column": "EDUCATION",
+        "best match shares the cardholder's symbol": 0.694,
+        "the same, among the cardholders who defaulted": 0.676
       },
       {
-        "run": "PAY_2|2 PAY_3|2 PAY_4|2 PAY_5|2 PAY_6|2",
-        "symbols": 5,
-        "cardholders": 15,
-        "defaulted": 10,
-        "share that defaulted": 0.667,
-        "telling": 1.694,
-        "only repayment statuses": true
+        "column": "SEX",
+        "best match shares the cardholder's symbol": 0.718,
+        "the same, among the cardholders who defaulted": 0.69
       },
       {
-        "run": "PAY_2|2 PAY_3|2",
-        "symbols": 2,
-        "cardholders": 13,
-        "defaulted": 9,
-        "share that defaulted": 0.692,
-        "telling": 1.667,
-        "only repayment statuses": true
+        "column": "PAY_AMT1",
+        "best match shares the cardholder's symbol": 0.766,
+        "the same, among the cardholders who defaulted": 0.721
       },
       {
-        "run": "PAY_0|2 PAY_2|2 PAY_3|2 PAY_4|2 PAY_5|2 PAY_6|2",
-        "symbols": 6,
-        "cardholders": 7,
-        "defaulted": 6,
-        "share that defaulted": 0.857,
-        "telling": 1.66,
-        "only repayment statuses": true
+        "column": "PAY_AMT3",
+        "best match shares the cardholder's symbol": 0.771,
+        "the same, among the cardholders who defaulted": 0.742
       },
       {
-        "run": "PAY_4|2 PAY_5|2 PAY_6|2",
-        "symbols": 3,
-        "cardholders": 7,
-        "defaulted": 6,
-        "share that defaulted": 0.857,
-        "telling": 1.66,
-        "only repayment statuses": true
+        "column": "LIMIT_BAL",
+        "best match shares the cardholder's symbol": 0.703,
+        "the same, among the cardholders who defaulted": 0.746
       },
       {
-        "run": "PAY_3|0 PAY_4|0 PAY_5|0 PAY_6|0",
-        "symbols": 4,
-        "cardholders": 41,
-        "defaulted": 19,
-        "share that defaulted": 0.463,
-        "telling": 1.494,
-        "only repayment statuses": true
+        "column": "PAY_AMT5",
+        "best match shares the cardholder's symbol": 0.734,
+        "the same, among the cardholders who defaulted": 0.756
       },
       {
-        "run": "BILL_AMT1|q3 BILL_AMT2|q3 BILL_AMT3|q3 BILL_AMT4|q3 BILL_AMT5|q3 BILL_AMT6|q3 EDUCATION|2 LIMIT_BAL|q1",
-        "symbols": 8,
-        "cardholders": 6,
-        "defaulted": 5,
-        "share that defaulted": 0.833,
-        "telling": 1.478,
-        "only repayment statuses": false
+        "column": "PAY_AMT2",
+        "best match shares the cardholder's symbol": 0.777,
+        "the same, among the cardholders who defaulted": 0.763
+      },
+      {
+        "column": "MARRIAGE",
+        "best match shares the cardholder's symbol": 0.802,
+        "the same, among the cardholders who defaulted": 0.777
+      },
+      {
+        "column": "PAY_AMT4",
+        "best match shares the cardholder's symbol": 0.793,
+        "the same, among the cardholders who defaulted": 0.78
+      },
+      {
+        "column": "PAY_6",
+        "best match shares the cardholder's symbol": 0.879,
+        "the same, among the cardholders who defaulted": 0.826
+      },
+      {
+        "column": "BILL_AMT1",
+        "best match shares the cardholder's symbol": 0.815,
+        "the same, among the cardholders who defaulted": 0.836
+      },
+      {
+        "column": "PAY_2",
+        "best match shares the cardholder's symbol": 0.906,
+        "the same, among the cardholders who defaulted": 0.843
+      },
+      {
+        "column": "PAY_4",
+        "best match shares the cardholder's symbol": 0.894,
+        "the same, among the cardholders who defaulted": 0.847
+      },
+      {
+        "column": "PAY_3",
+        "best match shares the cardholder's symbol": 0.902,
+        "the same, among the cardholders who defaulted": 0.857
+      },
+      {
+        "column": "PAY_5",
+        "best match shares the cardholder's symbol": 0.898,
+        "the same, among the cardholders who defaulted": 0.861
+      },
+      {
+        "column": "BILL_AMT6",
+        "best match shares the cardholder's symbol": 0.864,
+        "the same, among the cardholders who defaulted": 0.875
+      },
+      {
+        "column": "BILL_AMT3",
+        "best match shares the cardholder's symbol": 0.879,
+        "the same, among the cardholders who defaulted": 0.899
+      },
+      {
+        "column": "BILL_AMT5",
+        "best match shares the cardholder's symbol": 0.895,
+        "the same, among the cardholders who defaulted": 0.902
+      },
+      {
+        "column": "BILL_AMT2",
+        "best match shares the cardholder's symbol": 0.878,
+        "the same, among the cardholders who defaulted": 0.906
+      },
+      {
+        "column": "BILL_AMT4",
+        "best match shares the cardholder's symbol": 0.889,
+        "the same, among the cardholders who defaulted": 0.909
       }
     ],
-    "largest_cells_three_symbols": [
+    "most_telling_matched_symbols": [
+      {
+        "symbol": "PAY_0|2",
+        "cardholders": 59,
+        "defaulted": 48,
+        "share that defaulted": 0.814,
+        "telling": 4.489,
+        "a repayment status": true
+      },
+      {
+        "symbol": "PAY_2|2",
+        "cardholders": 121,
+        "defaulted": 73,
+        "share that defaulted": 0.603,
+        "telling": 4.107,
+        "a repayment status": true
+      },
+      {
+        "symbol": "PAY_6|2",
+        "cardholders": 86,
+        "defaulted": 52,
+        "share that defaulted": 0.605,
+        "telling": 3.481,
+        "a repayment status": true
+      },
+      {
+        "symbol": "PAY_4|2",
+        "cardholders": 97,
+        "defaulted": 56,
+        "share that defaulted": 0.577,
+        "telling": 3.421,
+        "a repayment status": true
+      },
+      {
+        "symbol": "PAY_3|2",
+        "cardholders": 118,
+        "defaulted": 63,
+        "share that defaulted": 0.534,
+        "telling": 3.307,
+        "a repayment status": true
+      },
+      {
+        "symbol": "PAY_5|2",
+        "cardholders": 85,
+        "defaulted": 48,
+        "share that defaulted": 0.565,
+        "telling": 3.092,
+        "a repayment status": true
+      },
+      {
+        "symbol": "PAY_0|0",
+        "cardholders": 569,
+        "defaulted": 70,
+        "share that defaulted": 0.123,
+        "telling": 2.543,
+        "a repayment status": true
+      },
+      {
+        "symbol": "PAY_2|0",
+        "cardholders": 626,
+        "defaulted": 101,
+        "share that defaulted": 0.161,
+        "telling": 1.716,
+        "a repayment status": true
+      },
+      {
+        "symbol": "LIMIT_BAL|q1",
+        "cardholders": 126,
+        "defaulted": 47,
+        "share that defaulted": 0.373,
+        "telling": 1.61,
+        "a repayment status": false
+      },
+      {
+        "symbol": "PAY_AMT5|q1",
+        "cardholders": 224,
+        "defaulted": 74,
+        "share that defaulted": 0.33,
+        "telling": 1.503,
+        "a repayment status": false
+      }
+    ],
+    "most_shared_profile_data_three_symbols": [
       {
         "status": "PAY_0|0",
         "late": "months_late|0",
@@ -6177,8 +6223,8 @@
       {
         "bins": 2,
         "patterns": 82,
-        "cells": 47,
-        "median cardholders in a cardholder's cell": 179,
+        "different sets of three symbols": 47,
+        "learned cardholders with the same profile data (median)": 179,
         "recall at precision 0.5": 0.6165,
         "± 1 s.e.": 0.0422,
         "AUC": 0.78,
@@ -6188,8 +6234,8 @@
       {
         "bins": 4,
         "patterns": 136,
-        "cells": 81,
-        "median cardholders in a cardholder's cell": 91,
+        "different sets of three symbols": 81,
+        "learned cardholders with the same profile data (median)": 91,
         "recall at precision 0.5": 0.609,
         "± 1 s.e.": 0.0423,
         "AUC": 0.7676,
@@ -6199,8 +6245,8 @@
       {
         "bins": 8,
         "patterns": 213,
-        "cells": 138,
-        "median cardholders in a cardholder's cell": 56,
+        "different sets of three symbols": 138,
+        "learned cardholders with the same profile data (median)": 56,
         "recall at precision 0.5": 0.5564,
         "± 1 s.e.": 0.0431,
         "AUC": 0.7144,
@@ -6210,8 +6256,8 @@
       {
         "bins": 32,
         "patterns": 424,
-        "cells": 321,
-        "median cardholders in a cardholder's cell": 17,
+        "different sets of three symbols": 321,
+        "learned cardholders with the same profile data (median)": 17,
         "recall at precision 0.5": 0.3759,
         "± 1 s.e.": 0.042,
         "AUC": 0.6285,
@@ -6221,8 +6267,8 @@
       {
         "bins": 128,
         "patterns": 738,
-        "cells": 627,
-        "median cardholders in a cardholder's cell": 4,
+        "different sets of three symbols": 627,
+        "learned cardholders with the same profile data (median)": 4,
         "recall at precision 0.5": 0.0677,
         "± 1 s.e.": 0.0218,
         "AUC": 0.6496,
@@ -6332,7 +6378,7 @@
     ],
     "same_cardholders_every_way": [
       {
-        "presentation": "Full pattern (23 symbols), KATO's own vote",
+        "presentation": "One profile pattern of 23 symbols, KATO's own vote",
         "patterns": 1464,
         "recall at precision 0.5": 0.203,
         "± 1 s.e.": 0.0349,
@@ -6341,7 +6387,7 @@
         "coverage": 1.0
       },
       {
-        "presentation": "Full pattern (23 symbols), vote at temperature 6",
+        "presentation": "One profile pattern of 23 symbols, vote at temperature 6",
         "patterns": 1464,
         "recall at precision 0.5": 0.4586,
         "± 1 s.e.": 0.0432,
@@ -6433,7 +6479,7 @@
         "AUC": 0.7604,
         "average precision": 0.4999,
         "coverage": 1.0,
-        "ms": 52
+        "ms": 27
       },
       {
         "step": "2. Six views (section 6), full matches only",
@@ -6445,7 +6491,7 @@
         "AUC": 0.7684,
         "average precision": 0.533,
         "coverage": 0.9995,
-        "ms": 42,
+        "ms": 29,
         "AUC gained on the row above": 0.008,
         "± 1 s.d.": 0.0036
       },
@@ -6459,7 +6505,7 @@
         "AUC": 0.7702,
         "average precision": 0.535,
         "coverage": 0.9995,
-        "ms": 45,
+        "ms": 24,
         "AUC gained on the row above": 0.0018,
         "± 1 s.d.": 0.0023
       },
@@ -6473,7 +6519,7 @@
         "AUC": 0.7697,
         "average precision": 0.5348,
         "coverage": 1.0,
-        "ms": 45,
+        "ms": 36,
         "AUC gained on the row above": -0.0005,
         "± 1 s.d.": 0.0006
       },
@@ -6487,7 +6533,7 @@
         "AUC": 0.7743,
         "average precision": 0.5383,
         "coverage": 1.0,
-        "ms": 53,
+        "ms": 44,
         "AUC gained on the row above": 0.0046,
         "± 1 s.d.": 0.0011
       }
@@ -6887,44 +6933,44 @@
     ]
   },
   "calls": {
-    "total": 171460,
+    "total": 171423,
     "by_kind": {
-      "clear_all": 14,
-      "clear_stm": 51299,
-      "close_session": 78,
-      "configure": 84,
-      "create_session": 78,
-      "learn_many": 823,
-      "observe": 57267,
+      "clear_all": 13,
+      "clear_stm": 51297,
+      "close_session": 76,
+      "configure": 82,
+      "create_session": 76,
+      "learn_many": 798,
+      "observe": 57266,
       "observe_sequence": 1500,
-      "pattern": 1547,
+      "pattern": 1546,
       "pattern_count": 6,
-      "predictions": 58762,
+      "predictions": 58761,
       "purge": 1,
       "retire": 1
     },
     "elapsed_ms": {
-      "clear_all": 4305.1,
-      "clear_stm": 527112.5,
-      "close_session": 739.5,
-      "configure": 642.5,
-      "create_session": 1057.9,
-      "learn_many": 1560698.4,
-      "observe": 706439.8,
-      "observe_sequence": 19804.9,
-      "pattern": 35705.8,
-      "pattern_count": 80.5,
-      "predictions": 5169836.4,
-      "purge": 4413.8,
-      "retire": 11.8
+      "clear_all": 3153.7,
+      "clear_stm": 400024.8,
+      "close_session": 524.4,
+      "configure": 487.5,
+      "create_session": 686.7,
+      "learn_many": 1321671.5,
+      "observe": 509855.2,
+      "observe_sequence": 13631.1,
+      "pattern": 21961.6,
+      "pattern_count": 99.4,
+      "predictions": 4000615.5,
+      "purge": 3212.6,
+      "retire": 7.9
     }
   },
-  "fingerprint": "12af4331a3ab6298c0d8f3d873d2ce584005cb83eb87f8e946b140446656749b",
+  "fingerprint": "0820ee6288887c45733156347f20854bd57b85a38a2b33542da536045138bba7",
   "section_fingerprints": {
     "dataset": "1558a3d14ab905e03502d54643fb54f16fb399f1ef36c92066d1b85a38e6b91c",
-    "config": "55588a70af0d5fd40ef9f9ffc99fa04f49a86d7624c00eb8dbe9c20136a5581d",
-    "beats": "96c63f20fbefad3036bfdec24dc664a41904009f94d8787d46109ff3fb646c38",
-    "metrics": "c2c86fa9b116ac497e3bb2427d34007c0982ff0b47e3f04ae9611b788b6189fc",
-    "tables": "dcd618a47e036e580a72542766ceb54c4a1bbf0affe6948a6470ae351a470f44"
+    "config": "aed957a3bddede51cfb0333b60375e9ae808a84ae51ac0ef33ac1f5467014667",
+    "beats": "2236500566c38a2035993bd7ab6a13ef3c589166363aab3696c881d4c5427191",
+    "metrics": "78bfe7cd4e34884d024dc0d3ab1ea4b637a0ae61a18c4d2719992821e60ac139",
+    "tables": "f96f3abc595e1116f9aaf14149aa7e8e0b8e27b76271cfb8cef8a716dbcb9bd5"
   }
 }
