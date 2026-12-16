@@ -1,6 +1,6 @@
 import pytest
 
-from kato_tutorials import KatoError, KatoSession, answer_from_top, answer_from_vote, bare, prefixed, stable
+from kato_tutorials import KatoError, KatoSession, Run, answer_from_top, answer_from_vote, ask_many, bare, prefixed, stable
 
 ADELIE = [["island|Torgersen", "sex|male", "mass|3750"], ["species|Adelie"]]
 GENTOO = [["island|Biscoe", "sex|male", "mass|5500"], ["species|Gentoo"]]
@@ -83,3 +83,48 @@ def test_two_sessions_on_one_node_share_patterns_but_not_stm(kato):
         kato.observe(ADELIE[0])
         assert other.stm() == []
         assert answer_from_top(other.predict([ADELIE[0]])) == "species|Adelie"
+
+
+def test_learn_many_gives_the_same_knowledge_base_as_one_pattern_per_call(kato):
+    patterns = [ADELIE, GENTOO, ADELIE, [["island|Dream", "sex|female", "mass|3500"], ["species|Chinstrap"]]]
+    names = kato.learn_many(patterns, per_call=3)
+    assert kato.config["max_pattern_length"] == 0 and kato.config["process_predictions"] is True
+    assert kato.stm() == []
+    with KatoSession(kato.node_id + "_one_by_one", recall_threshold=0.1) as other:
+        try:
+            assert names == [other.learn_pattern(p) for p in patterns]
+            assert kato.pattern_count() == other.pattern_count() == 3
+            assert kato.pattern(names[0])["frequency"] == other.pattern(names[0])["frequency"] == 2
+            for features in (ADELIE[0], GENTOO[0], ["island|Dream", "mass|5500"]):
+                assert stable(kato.predict([features])) == stable(other.predict([features]))
+        finally:
+            other.clear_all()
+
+
+def test_learn_many_refuses_patterns_of_different_lengths(kato):
+    with pytest.raises(ValueError):
+        kato.learn_many([ADELIE, [["a"], ["b"], ["c"]]])
+    assert kato.learn_many([]) == []
+
+
+def test_ask_many_answers_in_order_and_as_predict_does(kato, tmp_path):
+    kato.learn_many([ADELIE, GENTOO])
+    asked = [[ADELIE[0]], [GENTOO[0]], [["island|Ross"]], [ADELIE[0]], [GENTOO[0]]]
+    run = Run("test", tmp_path / "run.json")
+    answers = ask_many(kato.node_id, asked, sessions=2, run=run, recall_threshold=0.1)
+    assert [answer_from_top(a) for a in answers] == ["species|Adelie", "species|Gentoo", None, "species|Adelie", "species|Gentoo"]
+    assert [stable(a) for a in answers] == [stable(kato.predict(events)) for events in asked]
+    assert run.as_dict()["calls"]["by_kind"]["predictions"] == 5
+    assert kato.pattern_count() == 2
+    assert ask_many(kato.node_id, [], recall_threshold=0.1) == []
+    assert ask_many(kato.node_id, asked, keep=answer_from_vote, recall_threshold=0.1)[1] == "species|Gentoo"
+
+
+def test_ask_many_can_read_the_predictions_after_each_event(kato):
+    kato.learn_pattern([["a"], ["b"], ["c"]])
+    steps = ask_many(kato.node_id, [[["a"], ["b"]], [["a"]]], after_each_event=True, recall_threshold=0.1)
+    assert [len(s) for s in steps] == [2, 1]
+    assert steps[0][0]["predictions"][0]["future"] == [["b"], ["c"]]
+    assert steps[0][1]["predictions"][0]["future"] == [["c"]]
+    whole = ask_many(kato.node_id, [[["a"], ["b"]]], recall_threshold=0.1)[0]
+    assert stable(whole) == stable(steps[0][1])
