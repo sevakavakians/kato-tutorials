@@ -15,7 +15,7 @@ name: kato-tutorials
 
 services:
   kato:
-    image: ghcr.io/sevakavakians/kato:8.1.0
+    image: ghcr.io/sevakavakians/kato:9.0.0
     environment:
       - SERVICE_NAME=kato
       - CLICKHOUSE_HOST=clickhouse
@@ -55,7 +55,7 @@ services:
       start_period: 10s
 
   clickhouse:
-    image: clickhouse/clickhouse-server:26.11.8.18
+    image: clickhouse/clickhouse-server:26.11.13.2@sha256:f7a3ed608f6bed90979c88d4abf1e9383d2a07cb2520e8cf4e8462c388333ea0
     volumes:
       - clickhouse-data:/var/lib/clickhouse
       - ./stack/clickhouse/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
@@ -85,10 +85,11 @@ services:
       - /etc/redis/redis.conf
       - --maxmemory
       - 1gb
-      # Evict only keys that expire (cached predictions, idle sessions), never
-      # the pattern frequencies, emotives and metadata that have no other copy.
+      # Never evict: a full Redis refuses writes (KATO answers 503) instead of
+      # dropping pattern frequencies, emotives and metadata that have no other
+      # copy. KATO's /health reports an evicting policy as degraded.
       - --maxmemory-policy
-      - volatile-lru
+      - noeviction
       - --save
       - "900 1"
       - --save
