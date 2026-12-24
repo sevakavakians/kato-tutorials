@@ -2,7 +2,7 @@
 
 **Video title:** Strings, Vectors, or Both? | Beyond the Next Token: KATO Series
 
-Every number below comes from the executed run recorded in [`run.json`](run.json): KATO 8.1.0 (`ghcr.io/sevakavakians/kato:8.1.0`), `recall_threshold` 0.1, on a 2-core, 8 GB machine. The whole notebook takes about 20 minutes there and makes 29,304 calls to KATO.
+Every number below comes from the executed run recorded in [`run.json`](run.json): KATO 8.1.0 (`ghcr.io/sevakavakians/kato:8.1.0`), `recall_threshold` 0.1, on a 2-core, 8 GB machine. The whole notebook takes about 20 minutes there and makes 29,304 calls to KATO. On KATO 9.0.0 some of the vector results differ; the note in the notebook's first cell says which and why.
 
 ## The lesson in one table
 
