@@ -26,9 +26,9 @@ The first `docker compose up` downloads about 640 MB of images, which take about
 
 `docker compose down` stops the stack and keeps what KATO learned. `docker compose down -v` erases it.
 
-**Apple Silicon.** The stack pins KATO 8.1.0, whose images are built for ARM processors as well as Intel and AMD, so it runs natively on an M-series Mac. The lessons have not been timed there yet.
+**Apple Silicon.** The stack pins KATO 9.0.0, whose images are built for ARM processors as well as Intel and AMD, so it runs natively on an M-series Mac. The lessons have not been timed there yet.
 
-**Already running KATO?** The lessons talk to whatever answers at `http://localhost:8000`, or at `KATO_URL` if you set it, so you can skip `docker compose up` and use your own KATO, such as the one lesson 0 installs. That KATO and this stack both use port 8000: run one at a time. Each lesson's article and video quote the run recorded in its folder's `run.json`, which names the KATO release it ran on. This repository pins KATO 8.1.0 since Lesson 2. Lesson 1 was recorded on KATO 7.2.1, and its notebook, unchanged, gives exactly the same results on 8.1.0.
+**Already running KATO?** The lessons talk to whatever answers at `http://localhost:8000`, or at `KATO_URL` if you set it, so you can skip `docker compose up` and use your own KATO, such as the one lesson 0 installs. That KATO and this stack both use port 8000: run one at a time. Each lesson's article and video quote the run recorded in its folder's `run.json`, which names the KATO release it ran on. This repository pins KATO 9.0.0. The lessons need KATO 9.0 or later: KATO 9.0 keeps a node's vector settings on the node, set with `configure_node`.
 
 ## Lessons
 
@@ -55,8 +55,8 @@ Each lesson folder holds the notebook with its outputs saved, the lesson brief, 
 
 | Service | Image | Role |
 | --- | --- | --- |
-| KATO | `ghcr.io/sevakavakians/kato:8.1.0` | Learning and prediction |
-| ClickHouse | `clickhouse/clickhouse-server:26.11.8.18` | Learned patterns |
+| KATO | `ghcr.io/sevakavakians/kato:9.0.0` | Learning and prediction |
+| ClickHouse | `clickhouse/clickhouse-server:26.11.13.2` | Learned patterns |
 | Redis | `redis:7.4.12-alpine` | Sessions, pattern frequencies, emotives, metadata |
 | Qdrant | `qdrant/qdrant:v1.17.1` | Vectors |
 

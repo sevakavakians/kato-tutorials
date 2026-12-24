@@ -2,7 +2,7 @@
 
 **Video title:** Your First Traceable Prediction | Beyond the Next Token: KATO Series
 
-Every number below comes from the executed run recorded in [`run.json`](run.json): KATO 7.2.1 (`ghcr.io/sevakavakians/kato:7.2.1`), `recall_threshold` 0.1, `max_predictions` 100, on a 2-core, 8 GB machine.
+Every number below comes from the executed run recorded in [`run.json`](run.json): KATO 9.0.0 (`ghcr.io/sevakavakians/kato:9.0.0`), `recall_threshold` 0.1, `max_predictions` 100. The lesson was first recorded on KATO 7.2.1 on a 2-core, 8 GB machine.
 
 ## The lesson in one table
 
@@ -67,7 +67,7 @@ The vector gives up two things the lesson is built on, and the lesson shows both
 
 **Determinism.** All 103 complete responses are identical when asked twice in one session, and again from a new session on the same node.
 
-**Cost on 2 cores.** 239 penguins taught in 20 s, 103 predictions in 10 s, the whole notebook in about 7 minutes (11,930 calls to KATO).
+**Cost on 2 cores** (the first recording, on KATO 7.2.1). 239 penguins taught in 20 s, 103 predictions in 10 s, the whole notebook in about 7 minutes (11,930 calls to KATO; 11,931 on 9.0.0, which also reads the node's settings).
 
 ## The "aha" moment
 
