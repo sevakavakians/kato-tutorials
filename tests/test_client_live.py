@@ -83,3 +83,22 @@ def test_two_sessions_on_one_node_share_patterns_but_not_stm(kato):
         kato.observe(ADELIE[0])
         assert other.stm() == []
         assert answer_from_top(other.predict([ADELIE[0]])) == "species|Adelie"
+
+
+def test_a_node_setting_is_set_on_the_node(kato):
+    """KATO 9.0: the order inside an event, and the vector settings, belong to the node."""
+    assert kato.node_config()["sort_symbols"] is True
+    kato.configure_node(sort_symbols=False)
+    with KatoSession(kato.node_id) as other:
+        assert other.node_config()["sort_symbols"] is False, "every session of the node shares it"
+    kato.observe(["b", "c", "a"])
+    assert kato.stm() == [["b", "c", "a"]]
+    kato.configure_node(sort_symbols=None)
+    assert kato.node_config()["sources"]["sort_symbols"] == "default"
+
+
+def test_a_node_setting_sent_as_a_session_setting_is_refused_by_name(kato):
+    with pytest.raises(KatoError) as refused:
+        kato.configure(vector_search_limit=5)
+    assert refused.value.status == 400 and refused.value.code == "INVALID_CONFIGURATION"
+    assert "vector_search_limit" in refused.value.context["validation_errors"]

@@ -45,10 +45,21 @@ def prefixed(pattern_name: str) -> str:
 
 
 class KatoError(RuntimeError):
-    """KATO answered with an error status. ``detail`` holds its JSON answer."""
+    """KATO answered with an error status. ``detail`` holds its JSON answer.
+
+    KATO's error answer is ``{"error": {"code", "message", "context"}}``:
+    ``code`` is the stable name to branch on (``INVALID_CONFIGURATION``,
+    ``SESSION_NOT_FOUND``, ``RETIRED_PATTERN``, ...), ``message`` is for a
+    person and ``context`` says what the error is about.
+    """
 
     def __init__(self, status: int, detail: Any, method: str, path: str):
         self.status, self.detail, self.method, self.path = status, detail, method, path
+        error = detail.get("error") if isinstance(detail, Mapping) else None
+        error = error if isinstance(error, Mapping) else {}
+        self.code: str | None = error.get("code")
+        self.message: str | None = error.get("message")
+        self.context: dict = dict(error.get("context") or {})
         super().__init__(f"{method} {path} -> HTTP {status}: {detail}")
 
 
@@ -156,10 +167,35 @@ class KatoSession:
     # -- one method per endpoint -----------------------------------------
 
     def configure(self, **config: Any) -> dict:
-        """``POST /sessions/{id}/config``: change this session's configuration."""
+        """``POST /sessions/{id}/config``: change this session's configuration.
+
+        Only session settings are accepted. A node setting (``sort_symbols``,
+        ``vector_event_mode``, ``vector_search_limit``, ``max_persistence``)
+        is set with ``configure_node``; KATO refuses it, and any key that is
+        not a setting, with a 400 naming the key.
+        """
         answer = self._session("POST", "/config", {"config": config}, log="configure")
         self.config.update(config)
         return answer
+
+    def node_config(self) -> dict:
+        """``GET /sessions/{id}/node-config``: the settings of this session's **node**.
+
+        ``max_persistence``, ``sort_symbols``, ``vector_event_mode`` and
+        ``vector_search_limit``, shared by every session on the node because
+        they decide what the node stores; ``sources`` says, per setting,
+        whether the node set it or uses KATO's default.
+        """
+        return self._session("GET", "/node-config", log="node_config")
+
+    def configure_node(self, **settings: Any) -> dict:
+        """``POST /sessions/{id}/node-config``: change settings of this session's **node**.
+
+        Only the settings given change; ``None`` puts one back to KATO's
+        default. Node-wide and lasting: every session on the same ``node_id``
+        uses them, and they outlive the session and ``clear_all``.
+        """
+        return self._session("POST", "/node-config", settings, log="configure_node")
 
     def observe(
         self,
