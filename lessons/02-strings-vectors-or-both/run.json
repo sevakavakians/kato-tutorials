@@ -1,12 +1,12 @@
 {
   "schema": "kato-tutorials.run/1",
   "lesson": "02-strings-vectors-or-both",
-  "started_at": "2026-12-08T01:03:20+00:00",
-  "finished_at": "2026-12-08T01:24:42+00:00",
+  "started_at": "2026-12-23T19:14:21+00:00",
+  "finished_at": "2026-12-23T19:43:20+00:00",
   "environment": {
-    "kato_version_reported": "8.1.0",
-    "kato_image_pinned": "ghcr.io/sevakavakians/kato:8.1.0",
-    "python": "3.13.18",
+    "kato_version_reported": "9.0.0",
+    "kato_image_pinned": "ghcr.io/sevakavakians/kato:9.0.0",
+    "python": "3.14.2",
     "packages": {
       "requests": "2.34.2",
       "numpy": "2.5.5",
@@ -49,7 +49,7 @@
         "flipper_length_mm": 20.0,
         "body_mass_g": 1000.0
       },
-      "vector_search_limit_vector": 5,
+      "vector_search_limit_vector": 1,
       "vector_search_limit_both": 5
     },
     "vector_scale": {
@@ -71,19 +71,27 @@
       "strings": {
         "node_id": "lesson02_strings",
         "max_pattern_length": 0,
-        "persistence": 5,
         "recall_threshold": 0.1,
-        "indexer_type": "VI",
-        "vector_event_mode": "neighbors_plus_self",
-        "vector_search_limit": 3,
         "return_vector_search_results": true,
         "max_predictions": 10,
-        "sort_symbols": true,
         "process_predictions": true,
         "use_token_matching": true,
         "fuzzy_token_threshold": 0.0,
         "stm_mode": "CLEAR",
         "rank_sort_algo": "potential",
+        "potential_weights": [
+          0.5843639561444975,
+          -0.7701727284444962,
+          0.3874235103814889,
+          2.7551983021381603,
+          0.022364665110185304,
+          1.7897143000355997,
+          0.0632088710855439,
+          0.947709643038957,
+          6.037962738972206,
+          2.2050945031820732,
+          0.6797831284041117
+        ],
         "filter_pipeline": [],
         "jaccard_threshold": 0.3,
         "jaccard_min_overlap": 2,
@@ -93,24 +101,39 @@
         "minhash_num_hashes": 100,
         "bloom_false_positive_rate": 0.01,
         "max_candidates_per_stage": 100000,
-        "enable_filter_metrics": true
+        "persistence": 5,
+        "node": {
+          "status": "okay",
+          "max_persistence": 5,
+          "sort_symbols": true,
+          "vector_event_mode": "neighbors_plus_self",
+          "vector_search_limit": 3
+        }
       },
       "vector": {
         "node_id": "lesson02_vector",
         "max_pattern_length": 0,
-        "persistence": 5,
         "recall_threshold": 0.1,
-        "indexer_type": "VI",
-        "vector_event_mode": "neighbors_plus_self",
-        "vector_search_limit": 5,
         "return_vector_search_results": true,
         "max_predictions": 10,
-        "sort_symbols": true,
         "process_predictions": true,
         "use_token_matching": true,
         "fuzzy_token_threshold": 0.0,
         "stm_mode": "CLEAR",
         "rank_sort_algo": "potential",
+        "potential_weights": [
+          0.5843639561444975,
+          -0.7701727284444962,
+          0.3874235103814889,
+          2.7551983021381603,
+          0.022364665110185304,
+          1.7897143000355997,
+          0.0632088710855439,
+          0.947709643038957,
+          6.037962738972206,
+          2.2050945031820732,
+          0.6797831284041117
+        ],
         "filter_pipeline": [],
         "jaccard_threshold": 0.3,
         "jaccard_min_overlap": 2,
@@ -120,24 +143,39 @@
         "minhash_num_hashes": 100,
         "bloom_false_positive_rate": 0.01,
         "max_candidates_per_stage": 100000,
-        "enable_filter_metrics": true
+        "persistence": 5,
+        "node": {
+          "status": "okay",
+          "max_persistence": 5,
+          "sort_symbols": true,
+          "vector_event_mode": "neighbors_plus_self",
+          "vector_search_limit": 1
+        }
       },
       "both": {
         "node_id": "lesson02_both",
         "max_pattern_length": 0,
-        "persistence": 5,
         "recall_threshold": 0.1,
-        "indexer_type": "VI",
-        "vector_event_mode": "neighbors_plus_self",
-        "vector_search_limit": 5,
         "return_vector_search_results": true,
         "max_predictions": 10,
-        "sort_symbols": true,
         "process_predictions": true,
         "use_token_matching": true,
         "fuzzy_token_threshold": 0.0,
         "stm_mode": "CLEAR",
         "rank_sort_algo": "potential",
+        "potential_weights": [
+          0.5843639561444975,
+          -0.7701727284444962,
+          0.3874235103814889,
+          2.7551983021381603,
+          0.022364665110185304,
+          1.7897143000355997,
+          0.0632088710855439,
+          0.947709643038957,
+          6.037962738972206,
+          2.2050945031820732,
+          0.6797831284041117
+        ],
         "filter_pipeline": [],
         "jaccard_threshold": 0.3,
         "jaccard_min_overlap": 2,
@@ -147,7 +185,14 @@
         "minhash_num_hashes": 100,
         "bloom_false_positive_rate": 0.01,
         "max_candidates_per_stage": 100000,
-        "enable_filter_metrics": true
+        "persistence": 5,
+        "node": {
+          "status": "okay",
+          "max_persistence": 5,
+          "sort_symbols": true,
+          "vector_event_mode": "neighbors_plus_self",
+          "vector_search_limit": 5
+        }
       }
     }
   },
@@ -177,32 +222,32 @@
         10
       ],
       "vector_search": {
-        "query_vctr_id": "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529",
+        "query_vctr_id": "VCTR|2a62d6933b252b7f3f5a8976c106485fa1f43f00",
         "requested_limit": 3,
         "search_performed": true,
         "metric": "euclidean",
         "score_direction": "lower_is_better",
         "matches": [
           {
-            "vctr_id": "VCTR|ce2054e68a6f2b8b36add30fa516115abbfcfa8b",
+            "vctr_id": "VCTR|bab7bfb3dcce969d4d9b7e4281eef0b40b4ce214",
             "rank": 1,
             "raw_score": 1.0636716,
             "source": "vector_index"
           },
           {
-            "vctr_id": "VCTR|4ac8c572327e7903fc8d36014b78a3eb0077d7fe",
+            "vctr_id": "VCTR|622c916cebcbd706ed70c01ad3170d25ff44ca9c",
             "rank": 2,
             "raw_score": 1.1966664,
             "source": "vector_index"
           },
           {
-            "vctr_id": "VCTR|1ae607a8fe9f4836e1f49e1f3f24d2325f3c3ff5",
+            "vctr_id": "VCTR|bf073999a77d611e8ea3044c90fd5a9dc3d00c6e",
             "rank": 3,
             "raw_score": 1.5101279,
             "source": "vector_index"
           },
           {
-            "vctr_id": "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529",
+            "vctr_id": "VCTR|2a62d6933b252b7f3f5a8976c106485fa1f43f00",
             "rank": 4,
             "raw_score": null,
             "source": "self_appended"
@@ -211,18 +256,18 @@
       },
       "stm": [
         [
-          "VCTR|1ae607a8fe9f4836e1f49e1f3f24d2325f3c3ff5",
-          "VCTR|4ac8c572327e7903fc8d36014b78a3eb0077d7fe",
-          "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529",
-          "VCTR|ce2054e68a6f2b8b36add30fa516115abbfcfa8b"
+          "VCTR|2a62d6933b252b7f3f5a8976c106485fa1f43f00",
+          "VCTR|622c916cebcbd706ed70c01ad3170d25ff44ca9c",
+          "VCTR|bab7bfb3dcce969d4d9b7e4281eef0b40b4ce214",
+          "VCTR|bf073999a77d611e8ea3044c90fd5a9dc3d00c6e"
         ]
       ],
       "owners": {
-        "VCTR|ce2054e68a6f2b8b36add30fa516115abbfcfa8b": 113,
-        "VCTR|2510163d939e900dcf04300be7673e32b3c6d84a": 11,
-        "VCTR|4c3c047faedcf6876b07dbbc7159228693c7c07f": 165,
-        "VCTR|1ae607a8fe9f4836e1f49e1f3f24d2325f3c3ff5": 62,
-        "VCTR|4ac8c572327e7903fc8d36014b78a3eb0077d7fe": 10
+        "VCTR|bab7bfb3dcce969d4d9b7e4281eef0b40b4ce214": 113,
+        "VCTR|939f545908b4fdf0d328c40e11e4cd4323763c60": 11,
+        "VCTR|38bb5596c9e3524352127880c9f53c731a31f265": 165,
+        "VCTR|bf073999a77d611e8ea3044c90fd5a9dc3d00c6e": 62,
+        "VCTR|622c916cebcbd706ed70c01ad3170d25ff44ca9c": 10
       }
     },
     "what_a_match_says": {
@@ -236,6 +281,12 @@
             "name": "b799791b9c648c0dd5e076b8012b6a1ee9490a03",
             "frequency": 2,
             "emotives": {},
+            "metadata": {
+              "penguin_id": [
+                "13",
+                "77"
+              ]
+            },
             "matches": [
               "bill_depth_mm|16",
               "bill_length_mm|40",
@@ -341,71 +392,58 @@
         "vector": {
           "prediction": {
             "type": "prototypical",
-            "name": "d0db392a81c27b2dc2a352f712d6c3eb62141d95",
+            "name": "d70d29e40654bfc898b12b168f636aac871dc359",
             "frequency": 1,
             "emotives": {},
+            "metadata": {
+              "penguin_id": [
+                "341"
+              ]
+            },
             "matches": [
-              "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
-              "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
-              "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23"
+              "VCTR|a63922e341426a51dcee46b009bad10645e9f1bd"
             ],
             "past": [],
             "present": [
               [
-                "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
-                "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
-                "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4",
-                "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
-                "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
-                "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23"
+                "VCTR|546a25b23de90d8e52064c6d2193a5471a796ca2",
+                "VCTR|a63922e341426a51dcee46b009bad10645e9f1bd"
               ]
             ],
             "missing": [
               [
-                "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
-                "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
-                "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4"
+                "VCTR|546a25b23de90d8e52064c6d2193a5471a796ca2"
               ]
             ],
             "extras": [
               [
-                "VCTR|65292d7691afa98de667317d6fb91b8c420f431a",
-                "VCTR|6d3cd41b9ae7cdcc25f9be64444542df413fb8ce",
-                "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529"
+                "VCTR|2a62d6933b252b7f3f5a8976c106485fa1f43f00"
               ]
             ],
             "fuzzy_matches": [],
             "anomalies": [
-              "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
-              "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
-              "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4",
-              "VCTR|65292d7691afa98de667317d6fb91b8c420f431a",
-              "VCTR|6d3cd41b9ae7cdcc25f9be64444542df413fb8ce",
-              "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529"
+              "VCTR|546a25b23de90d8e52064c6d2193a5471a796ca2",
+              "VCTR|2a62d6933b252b7f3f5a8976c106485fa1f43f00"
             ],
-            "potential": 10.99001544937575,
-            "evidence": 0.42857142857142855,
-            "similarity": 0.46153846153846156,
-            "fragmentation": 2.0,
+            "potential": 11.349180370028176,
+            "evidence": 0.3333333333333333,
+            "similarity": 0.4,
+            "fragmentation": 0.0,
             "snr": 0.3333333333333333,
-            "confluence": 45.523565260260185,
-            "predictive_information": 1.6588751573643967,
+            "confluence": 12.67406357724702,
+            "predictive_information": 3.9292269255866192,
             "sequence": [
               [
-                "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
-                "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
-                "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4",
-                "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
-                "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
-                "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23"
+                "VCTR|546a25b23de90d8e52064c6d2193a5471a796ca2",
+                "VCTR|a63922e341426a51dcee46b009bad10645e9f1bd"
               ],
               [
-                "species|Adelie"
+                "species|Chinstrap"
               ]
             ],
             "future": [
               [
-                "species|Adelie"
+                "species|Chinstrap"
               ]
             ],
             "confidence": 0.5,
@@ -416,81 +454,78 @@
             "weighted_confidence": null,
             "weighted_snr": null,
             "bayesian_prior": 0.0041841004184100415,
-            "bayesian_likelihood": -3.9747760347767738,
-            "good_odds": -11.875642842757522,
-            "bayesian_posterior": 0.0002660478190550154,
-            "entropy": 2.807354922057604,
-            "normalized_entropy": 0.3545148890617539,
-            "global_normalized_entropy": 0.18282980812884098,
-            "itfdf_similarity": 0.9938365599005836,
-            "tfidf_score": 0.8339571772170595
+            "bayesian_likelihood": 0.7659590060457546,
+            "good_odds": -7.134907801934994,
+            "bayesian_posterior": 0.007064796292487966,
+            "entropy": 1.584962500721156,
+            "normalized_entropy": 0.2001502555645407,
+            "global_normalized_entropy": 0.0771795322157619,
+            "itfdf_similarity": 0.19611613513818404,
+            "tfidf_score": 2.091787053041916
           },
           "source_penguin_ids": [
-            126
+            341
           ],
           "matched": [
             {
-              "symbol": "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
-              "penguin_id": 124
-            },
-            {
-              "symbol": "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
-              "penguin_id": 80
-            },
-            {
-              "symbol": "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23",
-              "penguin_id": 58
+              "symbol": "VCTR|a63922e341426a51dcee46b009bad10645e9f1bd",
+              "penguin_id": 341
             }
           ]
         },
         "both": {
           "prediction": {
             "type": "prototypical",
-            "name": "f105b8f634a74392352b77bb88e0f4da096cf041",
+            "name": "49b16a2bd9852d3422181079197db65eba5714a8",
             "frequency": 1,
             "emotives": {},
+            "metadata": {
+              "penguin_id": [
+                "126"
+              ]
+            },
             "matches": [
-              "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
-              "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
-              "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23",
+              "VCTR|035aa81c46ce3b0762a5dda7d962be8ea43abda1",
+              "VCTR|546a25b23de90d8e52064c6d2193a5471a796ca2",
+              "VCTR|f2f3b538af856edf79d1d7c67feaf33c44153c73",
               "island|Torgersen",
               "sex|male"
             ],
             "past": [],
             "present": [
               [
-                "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
-                "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
-                "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4",
-                "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
-                "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
-                "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23",
+                "VCTR|035aa81c46ce3b0762a5dda7d962be8ea43abda1",
+                "VCTR|1269a939a79216babb1c69f2a5b05404045be147",
+                "VCTR|546a25b23de90d8e52064c6d2193a5471a796ca2",
+                "VCTR|59c518441ac4f6251b764795031ca27478862632",
+                "VCTR|9bb0e206cdaa73e75325151df35038ffaabab8d4",
+                "VCTR|f2f3b538af856edf79d1d7c67feaf33c44153c73",
                 "island|Torgersen",
                 "sex|male"
               ]
             ],
             "missing": [
               [
-                "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
-                "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
-                "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4"
+                "VCTR|1269a939a79216babb1c69f2a5b05404045be147",
+                "VCTR|59c518441ac4f6251b764795031ca27478862632",
+                "VCTR|9bb0e206cdaa73e75325151df35038ffaabab8d4"
               ]
             ],
             "extras": [
               [
-                "VCTR|65292d7691afa98de667317d6fb91b8c420f431a",
-                "VCTR|6d3cd41b9ae7cdcc25f9be64444542df413fb8ce",
-                "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529"
+                "VCTR|2a62d6933b252b7f3f5a8976c106485fa1f43f00",
+                "VCTR|a63922e341426a51dcee46b009bad10645e9f1bd",
+                "VCTR|d1361543f7f2c229551ca2ce5501836f902a8e97"
               ]
             ],
             "fuzzy_matches": [],
             "anomalies": [
-              "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
-              "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
-              "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4",
-              "VCTR|65292d7691afa98de667317d6fb91b8c420f431a",
-              "VCTR|6d3cd41b9ae7cdcc25f9be64444542df413fb8ce",
-              "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529"
+              "VCTR|1269a939a79216babb1c69f2a5b05404045be147",
+              "VCTR|59c518441ac4f6251b764795031ca27478862632",
+              "VCTR|9bb0e206cdaa73e75325151df35038ffaabab8d4",
+              "VCTR|2a62d6933b252b7f3f5a8976c106485fa1f43f00",
+              "VCTR|a63922e341426a51dcee46b009bad10645e9f1bd",
+              "VCTR|d1361543f7f2c229551ca2ce5501836f902a8e97"
             ],
             "potential": 15.436758570633383,
             "evidence": 0.5555555555555556,
@@ -498,15 +533,15 @@
             "fragmentation": 2.0,
             "snr": 0.5384615384615384,
             "confluence": 58.0898910587579,
-            "predictive_information": 3.4592721594658653,
+            "predictive_information": 3.433985322925595,
             "sequence": [
               [
-                "VCTR|0a4e963140008d6065ad6bd0f3b9959b983ebe92",
-                "VCTR|297898dfa4a3d131261a8902b0c20852294b65d3",
-                "VCTR|336d5f5fe2cfd82f28b86cce1cb4e426b49f41a4",
-                "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
-                "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
-                "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23",
+                "VCTR|035aa81c46ce3b0762a5dda7d962be8ea43abda1",
+                "VCTR|1269a939a79216babb1c69f2a5b05404045be147",
+                "VCTR|546a25b23de90d8e52064c6d2193a5471a796ca2",
+                "VCTR|59c518441ac4f6251b764795031ca27478862632",
+                "VCTR|9bb0e206cdaa73e75325151df35038ffaabab8d4",
+                "VCTR|f2f3b538af856edf79d1d7c67feaf33c44153c73",
                 "island|Torgersen",
                 "sex|male"
               ],
@@ -529,27 +564,27 @@
             "bayesian_prior": 0.0041841004184100415,
             "bayesian_likelihood": 6.997910906363593,
             "good_odds": -0.9029559016171556,
-            "bayesian_posterior": 0.3484372171469851,
+            "bayesian_posterior": 0.34843721714698517,
             "entropy": 3.169925001442312,
             "normalized_entropy": 0.3988146129994952,
             "global_normalized_entropy": 0.2966932683258157,
             "itfdf_similarity": 0.9999480973126936,
-            "tfidf_score": 0.5751706136116862
+            "tfidf_score": 0.5751706136116863
           },
           "source_penguin_ids": [
             126
           ],
           "matched": [
             {
-              "symbol": "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
-              "penguin_id": 124
-            },
-            {
-              "symbol": "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
+              "symbol": "VCTR|035aa81c46ce3b0762a5dda7d962be8ea43abda1",
               "penguin_id": 80
             },
             {
-              "symbol": "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23",
+              "symbol": "VCTR|546a25b23de90d8e52064c6d2193a5471a796ca2",
+              "penguin_id": 124
+            },
+            {
+              "symbol": "VCTR|f2f3b538af856edf79d1d7c67feaf33c44153c73",
               "penguin_id": 58
             },
             {
@@ -603,76 +638,63 @@
               ]
             ]
           },
-          "predictions": 10,
+          "predictions": 1,
           "future_potentials": [
             {
               "next_event": [
                 "species|Gentoo"
               ],
               "probability": 1.0,
-              "supporting_patterns": 11
+              "supporting_patterns": 1
             }
           ],
-          "chance_posterior": 0.9894673055945106,
+          "chance_posterior": 0.9929352037075121,
           "top": {
             "type": "prototypical",
-            "name": "a55a0ef24531f2e58f7ffc2a6c7c25dfcba11fb9",
+            "name": "94a12d33a5b3c5bba2a6d1d1eae50675dfa1e91c",
             "frequency": 1,
             "emotives": {},
+            "metadata": {
+              "penguin_id": [
+                "186"
+              ]
+            },
             "matches": [
-              "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
-              "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
-              "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185"
+              "VCTR|5453c02aa581763def9a57d42767efd30e494b34"
             ],
             "past": [],
             "present": [
               [
-                "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
-                "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
-                "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
-                "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
-                "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2",
-                "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185"
+                "VCTR|5453c02aa581763def9a57d42767efd30e494b34",
+                "VCTR|77c0fedcb629dfcc212bbbde1f75016c80f7fe8c"
               ]
             ],
             "missing": [
               [
-                "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
-                "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
-                "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2"
+                "VCTR|77c0fedcb629dfcc212bbbde1f75016c80f7fe8c"
               ]
             ],
             "extras": [
               [
-                "VCTR|0127216c40ee5c7ec63dbd05eed3e9f6f0166d03",
-                "VCTR|d46d886ba506eae94e39aeaa3c53f1ce9b487a59",
-                "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f"
+                "VCTR|0cadf4a51522bf7864d3b4b49c9df3bffcdd1b87"
               ]
             ],
             "fuzzy_matches": [],
             "anomalies": [
-              "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
-              "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
-              "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2",
-              "VCTR|0127216c40ee5c7ec63dbd05eed3e9f6f0166d03",
-              "VCTR|d46d886ba506eae94e39aeaa3c53f1ce9b487a59",
-              "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f"
+              "VCTR|77c0fedcb629dfcc212bbbde1f75016c80f7fe8c",
+              "VCTR|0cadf4a51522bf7864d3b4b49c9df3bffcdd1b87"
             ],
-            "potential": 11.941008317340792,
-            "evidence": 0.42857142857142855,
-            "similarity": 0.46153846153846156,
-            "fragmentation": 2.0,
+            "potential": 11.158145586124636,
+            "evidence": 0.3333333333333333,
+            "similarity": 0.4,
+            "fragmentation": 0.0,
             "snr": 0.3333333333333333,
-            "confluence": 46.04761338145772,
-            "predictive_information": 3.3789344434622093,
+            "confluence": 12.539353268388766,
+            "predictive_information": 3.0575510225621585,
             "sequence": [
               [
-                "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
-                "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
-                "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
-                "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
-                "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2",
-                "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185"
+                "VCTR|5453c02aa581763def9a57d42767efd30e494b34",
+                "VCTR|77c0fedcb629dfcc212bbbde1f75016c80f7fe8c"
               ],
               [
                 "species|Gentoo"
@@ -691,55 +713,31 @@
             "weighted_confidence": null,
             "weighted_snr": null,
             "bayesian_prior": 0.0041841004184100415,
-            "bayesian_likelihood": 1.347152060110588,
-            "good_odds": -6.553714747870161,
-            "bayesian_posterior": 0.010532627534662924,
-            "entropy": 2.807354922057604,
-            "normalized_entropy": 0.3545148890617539,
-            "global_normalized_entropy": 0.179011297618619,
-            "itfdf_similarity": 0.940765238922125,
-            "tfidf_score": 0.844652036833336
+            "bayesian_likelihood": 0.7659590060457546,
+            "good_odds": -7.134907801934994,
+            "bayesian_posterior": 0.007064796292487966,
+            "entropy": 1.584962500721156,
+            "normalized_entropy": 0.2001502555645407,
+            "global_normalized_entropy": 0.08119184260086712,
+            "itfdf_similarity": 0.316227766016838,
+            "tfidf_score": 2.0768192409465547
           },
           "vector_search": {
-            "query_vctr_id": "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f",
-            "requested_limit": 5,
+            "query_vctr_id": "VCTR|0cadf4a51522bf7864d3b4b49c9df3bffcdd1b87",
+            "requested_limit": 1,
             "search_performed": true,
             "metric": "euclidean",
             "score_direction": "lower_is_better",
             "matches": [
               {
-                "vctr_id": "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
+                "vctr_id": "VCTR|5453c02aa581763def9a57d42767efd30e494b34",
                 "rank": 1,
                 "raw_score": 33.913048,
                 "source": "vector_index"
               },
               {
-                "vctr_id": "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185",
+                "vctr_id": "VCTR|0cadf4a51522bf7864d3b4b49c9df3bffcdd1b87",
                 "rank": 2,
-                "raw_score": 34.439903,
-                "source": "vector_index"
-              },
-              {
-                "vctr_id": "VCTR|0127216c40ee5c7ec63dbd05eed3e9f6f0166d03",
-                "rank": 3,
-                "raw_score": 34.44874,
-                "source": "vector_index"
-              },
-              {
-                "vctr_id": "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
-                "rank": 4,
-                "raw_score": 34.54733,
-                "source": "vector_index"
-              },
-              {
-                "vctr_id": "VCTR|d46d886ba506eae94e39aeaa3c53f1ce9b487a59",
-                "rank": 5,
-                "raw_score": 34.547478,
-                "source": "vector_index"
-              },
-              {
-                "vctr_id": "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f",
-                "rank": 6,
                 "raw_score": null,
                 "source": "self_appended"
               }
@@ -767,61 +765,66 @@
               "next_event": [
                 "species|Gentoo"
               ],
-              "probability": 0.9999999999999998,
+              "probability": 1.0000000000000002,
               "supporting_patterns": 11
             }
           ],
           "chance_posterior": 0.9999971788157959,
           "top": {
             "type": "prototypical",
-            "name": "31629da9871090572b5d1a31eb73f46fd41e9b01",
+            "name": "5e410be4bc361da7c64e3c04b4f4b00cd642b9ca",
             "frequency": 1,
             "emotives": {},
+            "metadata": {
+              "penguin_id": [
+                "186"
+              ]
+            },
             "matches": [
-              "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
-              "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
-              "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185"
+              "VCTR|5453c02aa581763def9a57d42767efd30e494b34",
+              "VCTR|e3052d25d026d9941f50316ccac0c24d02e2f31a",
+              "VCTR|f25c5dbdcc401b429b15f68264a3152b91f7a3f3"
             ],
             "past": [],
             "present": [
               [
-                "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
-                "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
-                "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
-                "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
-                "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2",
-                "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185",
+                "VCTR|5453c02aa581763def9a57d42767efd30e494b34",
+                "VCTR|77c0fedcb629dfcc212bbbde1f75016c80f7fe8c",
+                "VCTR|c0c5b6a7ad6f6f942b98073133999aa30b84bd80",
+                "VCTR|e3052d25d026d9941f50316ccac0c24d02e2f31a",
+                "VCTR|f25c5dbdcc401b429b15f68264a3152b91f7a3f3",
+                "VCTR|f7c877ffd7c289899ce3be694e64a03a17a52665",
                 "island|Biscoe",
                 "sex|male"
               ]
             ],
             "missing": [
               [
-                "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
-                "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
-                "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2",
+                "VCTR|77c0fedcb629dfcc212bbbde1f75016c80f7fe8c",
+                "VCTR|c0c5b6a7ad6f6f942b98073133999aa30b84bd80",
+                "VCTR|f7c877ffd7c289899ce3be694e64a03a17a52665",
                 "island|Biscoe",
                 "sex|male"
               ]
             ],
             "extras": [
               [
-                "VCTR|0127216c40ee5c7ec63dbd05eed3e9f6f0166d03",
-                "VCTR|d46d886ba506eae94e39aeaa3c53f1ce9b487a59",
-                "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f",
+                "VCTR|0cadf4a51522bf7864d3b4b49c9df3bffcdd1b87",
+                "VCTR|9ad33178e08e9119c6926d6d35bcea976ea92a6c",
+                "VCTR|eff8dea8b1c5f0f7589d9fbb33a6f475dbd8779e",
                 "island|Ross"
               ]
             ],
             "fuzzy_matches": [],
             "anomalies": [
-              "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
-              "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
-              "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2",
+              "VCTR|77c0fedcb629dfcc212bbbde1f75016c80f7fe8c",
+              "VCTR|c0c5b6a7ad6f6f942b98073133999aa30b84bd80",
+              "VCTR|f7c877ffd7c289899ce3be694e64a03a17a52665",
               "island|Biscoe",
               "sex|male",
-              "VCTR|0127216c40ee5c7ec63dbd05eed3e9f6f0166d03",
-              "VCTR|d46d886ba506eae94e39aeaa3c53f1ce9b487a59",
-              "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f",
+              "VCTR|0cadf4a51522bf7864d3b4b49c9df3bffcdd1b87",
+              "VCTR|9ad33178e08e9119c6926d6d35bcea976ea92a6c",
+              "VCTR|eff8dea8b1c5f0f7589d9fbb33a6f475dbd8779e",
               "island|Ross"
             ],
             "potential": 11.477666062261585,
@@ -829,16 +832,16 @@
             "similarity": 0.375,
             "fragmentation": 2.0,
             "snr": 0.2,
-            "confluence": 56.95097416723302,
-            "predictive_information": 3.5381636632809483,
+            "confluence": 56.950974167233014,
+            "predictive_information": 3.9569998060547107,
             "sequence": [
               [
-                "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
-                "VCTR|474f21d9691cc65b7a6ec1d1b6c873adf4b0a768",
-                "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
-                "VCTR|ab50b8832450942981f773f77ae6bef02fea3704",
-                "VCTR|b0456ee68c3c36e8385bfb05f4d2caa7137fecc2",
-                "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185",
+                "VCTR|5453c02aa581763def9a57d42767efd30e494b34",
+                "VCTR|77c0fedcb629dfcc212bbbde1f75016c80f7fe8c",
+                "VCTR|c0c5b6a7ad6f6f942b98073133999aa30b84bd80",
+                "VCTR|e3052d25d026d9941f50316ccac0c24d02e2f31a",
+                "VCTR|f25c5dbdcc401b429b15f68264a3152b91f7a3f3",
+                "VCTR|f7c877ffd7c289899ce3be694e64a03a17a52665",
                 "island|Biscoe",
                 "sex|male"
               ],
@@ -859,9 +862,9 @@
             "weighted_confidence": null,
             "weighted_snr": null,
             "bayesian_prior": 0.0041841004184100415,
-            "bayesian_likelihood": -10.534403953699147,
-            "good_odds": -18.435270761679895,
-            "bayesian_posterior": 2.821170262188239e-06,
+            "bayesian_likelihood": -10.534403953699144,
+            "good_odds": -18.43527076167989,
+            "bayesian_posterior": 2.8211702621882464e-06,
             "entropy": 3.169925001442312,
             "normalized_entropy": 0.3988146129994952,
             "global_normalized_entropy": 0.30522558816122514,
@@ -869,44 +872,44 @@
             "tfidf_score": 0.5611099112471815
           },
           "vector_search": {
-            "query_vctr_id": "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f",
+            "query_vctr_id": "VCTR|0cadf4a51522bf7864d3b4b49c9df3bffcdd1b87",
             "requested_limit": 5,
             "search_performed": true,
             "metric": "euclidean",
             "score_direction": "lower_is_better",
             "matches": [
               {
-                "vctr_id": "VCTR|8e52900f025d1ef6c96c36740b04695f0d127611",
+                "vctr_id": "VCTR|5453c02aa581763def9a57d42767efd30e494b34",
                 "rank": 1,
                 "raw_score": 33.913048,
                 "source": "vector_index"
               },
               {
-                "vctr_id": "VCTR|e01d7839acd83ba0eaf99a70c1246bbed8081185",
+                "vctr_id": "VCTR|e3052d25d026d9941f50316ccac0c24d02e2f31a",
                 "rank": 2,
                 "raw_score": 34.439903,
                 "source": "vector_index"
               },
               {
-                "vctr_id": "VCTR|0127216c40ee5c7ec63dbd05eed3e9f6f0166d03",
+                "vctr_id": "VCTR|9ad33178e08e9119c6926d6d35bcea976ea92a6c",
                 "rank": 3,
                 "raw_score": 34.44874,
                 "source": "vector_index"
               },
               {
-                "vctr_id": "VCTR|16ab94804e7100db17a6891ddc2f46014a52aa0b",
+                "vctr_id": "VCTR|f25c5dbdcc401b429b15f68264a3152b91f7a3f3",
                 "rank": 4,
                 "raw_score": 34.54733,
                 "source": "vector_index"
               },
               {
-                "vctr_id": "VCTR|d46d886ba506eae94e39aeaa3c53f1ce9b487a59",
+                "vctr_id": "VCTR|eff8dea8b1c5f0f7589d9fbb33a6f475dbd8779e",
                 "rank": 5,
                 "raw_score": 34.547478,
                 "source": "vector_index"
               },
               {
-                "vctr_id": "VCTR|e471c7e5b24119c4c5a342d14e7ea657977ec53f",
+                "vctr_id": "VCTR|0cadf4a51522bf7864d3b4b49c9df3bffcdd1b87",
                 "rank": 6,
                 "raw_score": null,
                 "source": "self_appended"
@@ -1166,39 +1169,33 @@
     },
     "bad_vector_record": {
       "title": "A bad vector record flips one answer",
-      "pattern_name": "PTRN|6725da806391dbad02ed60ea1dbcab12530f1d25",
+      "pattern_name": "PTRN|3e0397384f1e4bfa59ad63b6e7b44d67d0b494ae",
       "penguin_id": 132,
       "true_species": "Adelie",
       "answer": {
         "top": "species|Chinstrap",
         "vote": "species|Chinstrap",
-        "vote_probability": 0.9999799856517438
+        "vote_probability": 1.0
       },
       "nearest": {
-        "vctr_id": "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529",
+        "vctr_id": "VCTR|2a62d6933b252b7f3f5a8976c106485fa1f43f00",
         "rank": 1,
         "raw_score": 0.0,
         "source": "vector_index"
       },
-      "changed_penguin_ids": [
-        132
-      ],
+      "changed_penguin_ids": [],
       "pattern": {
-        "name": "PTRN|6725da806391dbad02ed60ea1dbcab12530f1d25",
+        "name": "PTRN|3e0397384f1e4bfa59ad63b6e7b44d67d0b494ae",
         "pattern_data": [
           [
-            "VCTR|3897dd3f8fd308fbcae23b15f89ea10e63538cde",
-            "VCTR|65292d7691afa98de667317d6fb91b8c420f431a",
-            "VCTR|6d3cd41b9ae7cdcc25f9be64444542df413fb8ce",
-            "VCTR|7a44d3b810e1f414604e087a80a305b48bd0e4ab",
-            "VCTR|a927952e63cb19d1348f0f88b11e8b199a82d529",
-            "VCTR|b7268c590be1d47d11c02fec8fab562e52c52d23"
+            "VCTR|2a62d6933b252b7f3f5a8976c106485fa1f43f00",
+            "VCTR|a63922e341426a51dcee46b009bad10645e9f1bd"
           ],
           [
             "species|Chinstrap"
           ]
         ],
-        "length": 7,
+        "length": 3,
         "frequency": 1,
         "emotives": [],
         "metadata": {
@@ -1214,7 +1211,7 @@
       "purge": {
         "status": "completed",
         "purged": [
-          "6725da806391dbad02ed60ea1dbcab12530f1d25"
+          "3e0397384f1e4bfa59ad63b6e7b44d67d0b494ae"
         ],
         "failed": {}
       },
@@ -1222,7 +1219,7 @@
       "identical_searches": 103,
       "n": 103,
       "nearest_after": {
-        "vctr_id": "VCTR|6d3cd41b9ae7cdcc25f9be64444542df413fb8ce",
+        "vctr_id": "VCTR|a63922e341426a51dcee46b009bad10645e9f1bd",
         "rank": 1,
         "raw_score": 0.6612769,
         "source": "vector_index"
@@ -1306,7 +1303,7 @@
         "setting": "1 neighbors",
         "value": 1.0,
         "validation accuracy, vote": 1.0,
-        "validation accuracy, top": 0.9861111111111112
+        "validation accuracy, top": 1.0
       },
       {
         "input": "vector",
@@ -1368,26 +1365,26 @@
         "accuracy": 0.9902912621359223
       },
       {
-        "model": "KATO, vector, 5 neighbors, top prediction",
+        "model": "KATO, vector, 1 neighbors, top prediction",
         "n": 103,
         "answered": 103,
         "abstained": 0,
-        "correct": 102,
-        "wrong": 1,
+        "correct": 100,
+        "wrong": 3,
         "coverage": 1.0,
-        "precision_when_answered": 0.9902912621359223,
-        "accuracy": 0.9902912621359223
+        "precision_when_answered": 0.970873786407767,
+        "accuracy": 0.970873786407767
       },
       {
-        "model": "KATO, vector, 5 neighbors, KATO's vote",
+        "model": "KATO, vector, 1 neighbors, KATO's vote",
         "n": 103,
         "answered": 103,
         "abstained": 0,
-        "correct": 103,
-        "wrong": 0,
+        "correct": 100,
+        "wrong": 3,
         "coverage": 1.0,
-        "precision_when_answered": 1.0,
-        "accuracy": 1.0
+        "precision_when_answered": 0.970873786407767,
+        "accuracy": 0.970873786407767
       },
       {
         "model": "KATO, vector + island and sex, 5 neighbors, top prediction",
@@ -1405,11 +1402,11 @@
         "n": 103,
         "answered": 103,
         "abstained": 0,
-        "correct": 103,
-        "wrong": 0,
+        "correct": 102,
+        "wrong": 1,
         "coverage": 1.0,
-        "precision_when_answered": 1.0,
-        "accuracy": 1.0
+        "precision_when_answered": 0.9902912621359223,
+        "accuracy": 0.9902912621359223
       },
       {
         "model": "Logistic regression (C=10)",
@@ -1449,7 +1446,7 @@
       {
         "input": "vector",
         "neighbors": 1,
-        "chosen on validation": false,
+        "chosen on validation": true,
         "correct, top prediction": 100,
         "correct, KATO's vote": 100,
         "coverage": 1.0
@@ -1465,9 +1462,9 @@
       {
         "input": "vector",
         "neighbors": 5,
-        "chosen on validation": true,
+        "chosen on validation": false,
         "correct, top prediction": 102,
-        "correct, KATO's vote": 103,
+        "correct, KATO's vote": 102,
         "coverage": 1.0
       },
       {
@@ -1483,7 +1480,7 @@
         "neighbors": 3,
         "chosen on validation": false,
         "correct, top prediction": 102,
-        "correct, KATO's vote": 103,
+        "correct, KATO's vote": 102,
         "coverage": 1.0
       },
       {
@@ -1491,7 +1488,7 @@
         "neighbors": 5,
         "chosen on validation": true,
         "correct, top prediction": 102,
-        "correct, KATO's vote": 103,
+        "correct, KATO's vote": 102,
         "coverage": 1.0
       }
     ],
@@ -1537,8 +1534,8 @@
         "neighbors": 3,
         "candidates": 141,
         "share a neighbor": 17,
-        "their share of the vote": 0.9259904693181454,
-        "KATO's vote": "species|Adelie (0.981)",
+        "their share of the vote": 0.9459473156613445,
+        "KATO's vote": "species|Adelie (0.986)",
         "top prediction": "species|Adelie"
       },
       {
@@ -1546,55 +1543,55 @@
         "neighbors": 5,
         "candidates": 145,
         "share a neighbor": 31,
-        "their share of the vote": 0.9940940363487182,
-        "KATO's vote": "species|Adelie (0.996)",
+        "their share of the vote": 0.9941372587086306,
+        "KATO's vote": "species|Adelie (0.997)",
         "top prediction": "species|Adelie"
       }
     ],
     "cutoff_scores": [
       {
-        "model": "KATO, vector, 5 neighbors, top prediction",
+        "model": "KATO, vector, 1 neighbors, top prediction",
         "n": 103,
         "answered": 103,
         "abstained": 0,
-        "correct": 102,
-        "wrong": 1,
+        "correct": 100,
+        "wrong": 3,
         "coverage": 1.0,
-        "precision_when_answered": 0.9902912621359223,
-        "accuracy": 0.9902912621359223
+        "precision_when_answered": 0.970873786407767,
+        "accuracy": 0.970873786407767
       },
       {
-        "model": "KATO, vector, 5 neighbors, top prediction, with the cutoff",
+        "model": "KATO, vector, 1 neighbors, top prediction, with the cutoff",
         "n": 103,
         "answered": 103,
         "abstained": 0,
-        "correct": 102,
-        "wrong": 1,
+        "correct": 100,
+        "wrong": 3,
         "coverage": 1.0,
-        "precision_when_answered": 0.9902912621359223,
-        "accuracy": 0.9902912621359223
+        "precision_when_answered": 0.970873786407767,
+        "accuracy": 0.970873786407767
       },
       {
-        "model": "KATO, vector, 5 neighbors, KATO's vote",
+        "model": "KATO, vector, 1 neighbors, KATO's vote",
         "n": 103,
         "answered": 103,
         "abstained": 0,
-        "correct": 103,
-        "wrong": 0,
+        "correct": 100,
+        "wrong": 3,
         "coverage": 1.0,
-        "precision_when_answered": 1.0,
-        "accuracy": 1.0
+        "precision_when_answered": 0.970873786407767,
+        "accuracy": 0.970873786407767
       },
       {
-        "model": "KATO, vector, 5 neighbors, KATO's vote, with the cutoff",
+        "model": "KATO, vector, 1 neighbors, KATO's vote, with the cutoff",
         "n": 103,
         "answered": 103,
         "abstained": 0,
-        "correct": 103,
-        "wrong": 0,
+        "correct": 100,
+        "wrong": 3,
         "coverage": 1.0,
-        "precision_when_answered": 1.0,
-        "accuracy": 1.0
+        "precision_when_answered": 0.970873786407767,
+        "accuracy": 0.970873786407767
       },
       {
         "model": "KATO, vector + island and sex, 5 neighbors, top prediction",
@@ -1623,40 +1620,40 @@
         "n": 103,
         "answered": 103,
         "abstained": 0,
-        "correct": 103,
-        "wrong": 0,
+        "correct": 102,
+        "wrong": 1,
         "coverage": 1.0,
-        "precision_when_answered": 1.0,
-        "accuracy": 1.0
+        "precision_when_answered": 0.9902912621359223,
+        "accuracy": 0.9902912621359223
       },
       {
         "model": "KATO, vector + island and sex, 5 neighbors, KATO's vote, with the cutoff",
         "n": 103,
         "answered": 103,
         "abstained": 0,
-        "correct": 103,
-        "wrong": 0,
+        "correct": 102,
+        "wrong": 1,
         "coverage": 1.0,
-        "precision_when_answered": 1.0,
-        "accuracy": 1.0
+        "precision_when_answered": 0.9902912621359223,
+        "accuracy": 0.9902912621359223
       }
     ],
     "learning_order": [
       {
-        "input": "vector, 5 neighbors",
+        "input": "vector, 1 neighbors",
         "learning": "default",
         "order": "as split",
         "same pattern names": 239,
-        "correct, top prediction": 102,
-        "correct, KATO's vote": 103
+        "correct, top prediction": 100,
+        "correct, KATO's vote": 100
       },
       {
-        "input": "vector, 5 neighbors",
+        "input": "vector, 1 neighbors",
         "learning": "default",
         "order": "reversed",
         "same pattern names": 0,
-        "correct, top prediction": 102,
-        "correct, KATO's vote": 102
+        "correct, top prediction": 100,
+        "correct, KATO's vote": 100
       },
       {
         "input": "vector + island and sex, 5 neighbors",
@@ -1678,13 +1675,13 @@
     "scaling": [
       {
         "vector": "scaled on the training penguins",
-        "correct, top prediction": 102,
-        "correct, KATO's vote": 103
+        "correct, top prediction": 100,
+        "correct, KATO's vote": 100
       },
       {
         "vector": "raw measurements",
-        "correct, top prediction": 74,
-        "correct, KATO's vote": 74
+        "correct, top prediction": 83,
+        "correct, KATO's vote": 84
       }
     ],
     "what_purge_removes": [
@@ -1710,11 +1707,11 @@
         "strings, top": 1.0,
         "strings, vote": 0.9902912621359223,
         "strings, coverage": 1.0,
-        "vector, top": 0.9902912621359223,
-        "vector, vote": 1.0,
+        "vector, top": 0.970873786407767,
+        "vector, vote": 0.970873786407767,
         "vector, coverage": 1.0,
         "both, top": 0.9902912621359223,
-        "both, vote": 1.0,
+        "both, vote": 0.9902912621359223,
         "both, coverage": 1.0,
         "Logistic regression": 1.0,
         "k-NN": 1.0,
@@ -1740,8 +1737,8 @@
         "strings, top": 0.9805825242718447,
         "strings, vote": 0.9805825242718447,
         "strings, coverage": 1.0,
-        "vector, top": 0.9805825242718447,
-        "vector, vote": 0.9805825242718447,
+        "vector, top": 0.970873786407767,
+        "vector, vote": 0.9902912621359223,
         "vector, coverage": 1.0,
         "both, top": 1.0,
         "both, vote": 1.0,
@@ -1755,8 +1752,8 @@
         "strings, top": 0.9514563106796117,
         "strings, vote": 0.9902912621359223,
         "strings, coverage": 1.0,
-        "vector, top": 0.9902912621359223,
-        "vector, vote": 0.9902912621359223,
+        "vector, top": 0.970873786407767,
+        "vector, vote": 0.970873786407767,
         "vector, coverage": 1.0,
         "both, top": 0.9902912621359223,
         "both, vote": 0.9902912621359223,
@@ -1770,10 +1767,10 @@
         "strings, top": 0.9902912621359223,
         "strings, vote": 0.9902912621359223,
         "strings, coverage": 1.0,
-        "vector, top": 0.9902912621359223,
-        "vector, vote": 0.9902912621359223,
+        "vector, top": 1.0,
+        "vector, vote": 1.0,
         "vector, coverage": 1.0,
-        "both, top": 1.0,
+        "both, top": 0.9902912621359223,
         "both, vote": 1.0,
         "both, coverage": 1.0,
         "Logistic regression": 1.0,
@@ -1787,11 +1784,11 @@
         "strings, top": 0.9844660194174757,
         "strings, vote": 0.9883495145631068,
         "strings, coverage": 1.0,
-        "vector, top": 0.9844660194174757,
-        "vector, vote": 0.9864077669902912,
+        "vector, top": 0.9766990291262136,
+        "vector, vote": 0.9805825242718447,
         "vector, coverage": 1.0,
-        "both, top": 0.9902912621359224,
-        "both, vote": 0.9922330097087378,
+        "both, top": 0.9883495145631068,
+        "both, vote": 0.9902912621359224,
         "both, coverage": 1.0,
         "Logistic regression": 0.9922330097087378,
         "k-NN": 0.9941747572815534,
@@ -1817,7 +1814,7 @@
         "strings, top": 1.0,
         "strings, vote": 0.9902912621359223,
         "strings, coverage": 1.0,
-        "vector, top": 0.9902912621359223,
+        "vector, top": 1.0,
         "vector, vote": 1.0,
         "vector, coverage": 1.0,
         "both, top": 1.0,
@@ -1830,15 +1827,17 @@
     ]
   },
   "calls": {
-    "total": 29304,
+    "total": 29322,
     "by_kind": {
       "clear_all": 46,
       "clear_stm": 12534,
       "close_session": 9,
-      "configure": 111,
+      "configure": 90,
+      "configure_node": 36,
       "create_session": 9,
       "finalize_training": 39,
       "learn_pattern": 8532,
+      "node_config": 3,
       "observe": 4002,
       "pattern": 5,
       "pattern_count": 9,
@@ -1847,27 +1846,29 @@
       "retire": 3
     },
     "elapsed_ms": {
-      "clear_all": 13699.1,
-      "clear_stm": 73618.8,
-      "close_session": 42.5,
-      "configure": 716.4,
-      "create_session": 65.7,
-      "finalize_training": 4183.9,
-      "learn_pattern": 857287.4,
-      "observe": 171886.3,
-      "pattern": 79.2,
-      "pattern_count": 97.5,
-      "predictions": 142221.3,
-      "purge": 4493.9,
-      "retire": 20.3
+      "clear_all": 8519.3,
+      "clear_stm": 92431.0,
+      "close_session": 93.7,
+      "configure": 643.5,
+      "configure_node": 1072.3,
+      "create_session": 291.4,
+      "finalize_training": 4263.7,
+      "learn_pattern": 1207751.5,
+      "node_config": 70.6,
+      "observe": 221965.8,
+      "pattern": 123.9,
+      "pattern_count": 126.4,
+      "predictions": 178137.9,
+      "purge": 4573.4,
+      "retire": 66.6
     }
   },
-  "fingerprint": "49620caafa40345c65047113590b39c3b25740ae1a7eee43e890f2bd62a1a6d1",
+  "fingerprint": "0d80036ec37b0d1f8245b079a58c6f44b29f9c7dce35bacca9fb975365f68315",
   "section_fingerprints": {
     "dataset": "e658ecffbc49112b45eae875ceb79028d65b3788802d8f489145717a85c4b7ee",
-    "config": "ffdb108071cb65dc42b5d00802e3dca0f2cc56ef113179758d8586fd22c71833",
-    "beats": "a7e8ab0c4e07df4401927f72ee1ef9db9b16d5d1ba11340405904f919c018500",
+    "config": "df3cf2836d530fc6ff5f95850acb256243aba5e5c94eadd6774440fcb88fcd98",
+    "beats": "745be0f4f22df024ea5d961b9731ccbed15737ac73111c6545fb415a05099eb4",
     "metrics": "e80c519a3662415c7491358202240136966e9311d57286eb9d681b35f433fa3c",
-    "tables": "a6f2ab48c2e762603e35d36339886d59db3c224c52999233865cbfe4fd2c7481"
+    "tables": "c733c6ee6ab27a81e78d1209711237ba5b7c21f2c8e4511fd5a80bbdf3310a21"
   }
 }
