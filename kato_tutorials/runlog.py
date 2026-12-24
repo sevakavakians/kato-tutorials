@@ -36,6 +36,7 @@ VOLATILE = {
     "session_id", "unique_id", "time", "time_ms", "ms", "elapsed_ms", "uptime_seconds",
     "created_at", "expires_at", "started_at", "finished_at", "timestamp", "worker_pid",
     "last_collection",
+    "megabytes",        # the size of an answer on the wire: its clock fields vary in length
 }
 _PACKAGES = ("requests", "numpy", "pandas", "scikit-learn", "matplotlib", "poc-chart", "kato-tutorials")
 
@@ -133,6 +134,11 @@ class Run:
         """Count one call to KATO. Full answers are kept only for named beats."""
         self._calls[kind] += 1
         self._call_ms[kind] += elapsed_ms
+
+    def add_calls(self, counts: Any, elapsed_ms: Any) -> None:
+        """Add calls counted elsewhere, such as by the sessions of ``ask_many``."""
+        self._calls.update(counts)
+        self._call_ms.update(elapsed_ms)
 
     # -- filled in by the notebook ---------------------------------------
 
