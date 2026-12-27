@@ -2,7 +2,7 @@
 
 **Video title:** Encoding Is the Model | Beyond the Next Token: KATO Series
 
-Revision 4, signed off by Sevak on 2026-12-11. Every number below comes from the executed run recorded in [`run.json`](run.json): KATO 8.1.0 (`ghcr.io/sevakavakians/kato:8.1.0`), on a 2-core, 8 GB machine. The whole notebook takes about 70 minutes there (69 on the run recorded in `run.json`, 68 on the fresh-clone run that reproduced it) and makes 171,423 calls to KATO.
+Revision 4, signed off by Sevak on 2026-12-11. Every number below comes from the executed run recorded in [`run.json`](run.json): KATO 8.1.0 (`ghcr.io/sevakavakians/kato:8.1.0`), on a 2-core, 8 GB machine. The whole notebook takes about 70 minutes there (69 on the run recorded in `run.json`, 68 on the fresh-clone run that reproduced it) and makes 171,423 calls to KATO. On KATO 9.0.0 every result from KATO is the same, and the neighbor model can give other numbers on another machine; the note in the notebook's first cell says which and why.
 
 ## The lesson in one table
 
